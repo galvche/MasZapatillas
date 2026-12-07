@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070709">
+    <title>VenSol · Mas Zapatillas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #070709;
+            --ink: #f6f6fa;
+            --muted: #b8b8cc;
+            --line: rgba(255, 255, 255, 0.12);
+            --line-strong: rgba(255, 255, 255, 0.25);
+            --glass: rgba(11, 11, 16, 0.52);
+            --red: #c11718;
+            --red-bright: #df1e20;
+            --coral: #ff6964;
+            --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            --serif: "Instrument Serif", Georgia, serif;
+            --max: 1220px;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --photo-url: url("https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=1600&q=85");
+            --photo-pos: 75% 50%;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .bg-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background: #070709;
+        }
+
+        .bg-stage__img {
+            position: absolute;
+            inset: -32px;
+            background-image: var(--photo-url);
+            background-size: cover;
+            background-position: var(--photo-pos);
+            opacity: 0.70;
+            filter: saturate(1.16) contrast(1.06) brightness(0.92);
+            transform: scale(1.03);
+        }
+
+        .bg-stage__veil {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 68% 58% at 76% 42%, rgba(193, 23, 24, 0.26), transparent 72%),
+                radial-gradient(ellipse 52% 46% at 22% 20%, rgba(255, 105, 100, 0.12), transparent 65%),
+                linear-gradient(90deg, rgba(7, 7, 10, 0.85) 0%, rgba(7, 7, 10, 0.54) 52%, rgba(7, 7, 10, 0.24) 100%),
+                linear-gradient(180deg, rgba(7, 7, 10, 0.45) 0%, rgba(7, 7, 10, 0.38) 55%, rgba(7, 7, 10, 0.82) 100%);
+        }
+
+        .header {
+            position: relative;
+            z-index: 30;
+            background: linear-gradient(180deg, rgba(7, 7, 10, 0.68) 0%, rgba(7, 7, 10, 0.08) 100%);
+        }
+
+        .header__inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 18px clamp(16px, 3vw, 32px) 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .header__left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 32px;
+            padding: 0 12px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: rgba(10, 10, 14, 0.42);
+            backdrop-filter: blur(10px);
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s var(--ease);
+        }
+
+        .btn-back:hover {
+            color: var(--ink);
+            background: rgba(255, 255, 255, 0.10);
+            transform: translateX(-2px);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .brand__mark {
+            height: 19px;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .brand__mark svg {
+            height: 100%;
+            width: auto;
+            display: block;
+        }
+
+        .brand__text strong {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: #ffffff;
+        }
+
+        .brand__text span {
+            display: block;
+            font-size: 9.5px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .btn-ghost {
+            height: 33px;
+            padding: 0 13px;
+            border-radius: 999px;
+            border: 1px solid var(--line-strong);
+            background: rgba(10, 10, 14, 0.42);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            height: 33px;
+            padding: 0 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 105, 100, 0.4);
+            background: var(--red);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--red-bright);
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: clamp(22px, 3.5vw, 38px) clamp(16px, 3vw, 32px) 64px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 8px;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 0.98;
+            letter-spacing: -0.04em;
+        }
+
+        .hero h1 em {
+            font-family: var(--serif);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .hero p {
+            margin: 10px 0 0;
+            max-width: 56ch;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .hero__note {
+            font-size: 12px !important;
+            color: var(--coral) !important;
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin: 22px 0 18px;
+        }
+
+        .kpi,
+        .box {
+            padding: 18px 20px;
+            border-radius: 18px;
+            background: var(--glass);
+            border: 1px solid var(--line);
+            backdrop-filter: blur(16px);
+            margin-bottom: 18px;
+        }
+
+        .kpi {
+            margin-bottom: 0;
+        }
+
+        .kpi span {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .kpi strong {
+            display: block;
+            margin-top: 8px;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .due-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .due-card {
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: rgba(7, 7, 11, 0.42);
+        }
+
+        .due-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .due-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--line);
+            color: var(--muted);
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .toolbar h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .tab-btn {
+            border: 1px solid var(--line);
+            background: rgba(7, 7, 11, 0.45);
+            color: var(--muted);
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tab-btn.is-active {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            align-items: end;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+
+        .field input,
+        .field select {
+            height: 37px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: rgba(7, 7, 11, 0.58);
+            color: var(--ink);
+            font-size: 13px;
+            padding: 0 11px;
+            outline: none;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            padding: 15px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: rgba(7, 7, 11, 0.45);
+        }
+
+        .card strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .card small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .card-amount {
+            margin-top: 10px;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--coral);
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            padding: 11px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--line);
+        }
+
+        th {
+            font-size: 10.5px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .table-foot {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        dialog.record-dialog {
+            border: 1px solid var(--line-strong);
+            border-radius: 18px;
+            background: #101016;
+            color: var(--ink);
+            max-width: 440px;
+            width: calc(100% - 32px);
+            padding: 22px;
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(4px);
+        }
+
+        .record-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 60;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(16, 16, 22, 0.92);
+            border: 1px solid var(--line-strong);
+            color: var(--ink);
+            font-size: 12px;
+            opacity: 0;
+            transform: translateY(6px);
+            pointer-events: none;
+            transition: all 0.22s var(--ease);
+        }
+
+        .toast.is-show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 860px) {
+
+            .kpis,
+            .due-grid,
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-stage" aria-hidden="true">
+        <div class="bg-stage__img"></div>
+        <div class="bg-stage__veil"></div>
+    </div>
+
+    <header class="header">
+        <div class="header__inner">
+            <div class="header__left">
+                <button class="btn-back" type="button" id="btnBack">← Volver</button>
+                <a class="brand" href="/">
+                    <span class="brand__mark" aria-hidden="true">
+                        <svg viewBox="12 65 182 70">
+                            <path
+                                d="M57 71h18l10 37 22-31V71l19 1 9 36 23-37h18l7 29-20-3-19 34h-21l2-8-5-2-7-25-20 35H74L62 96l-19 35H22l-7-29h17l4 6z"
+                                fill="currentColor"></path>
+                        </svg>
+                    </span>
+                    <span class="brand__text">
+                        <strong>Mas Zapatillas</strong>
+                        <span>VenSol · Tesorería</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <span class="eyebrow">MÓDULO · VENSOL</span>
+            <h1>VenSol <em>bajo control.</em></h1>
+            <p>Gestión administrativa, vencimientos y cobros/pagos en entorno local.</p>
+            <p class="hero__note">La consola SQL libre del programa antiguo no se incluye en el portal web.</p>
+        </section>
+
+        <section class="kpis" id="vensolKpis" aria-label="Indicadores de VenSol"></section>
+
+        <section class="box" aria-label="Resumen de vencimientos">
+            <div class="toolbar">
+                <div><span class="eyebrow">TESORERÍA</span>
+                    <h2>Vencimientos</h2>
+                </div>
+                <span id="vensolOverviewDate" style="font-size:12px;color:var(--muted)"></span>
+            </div>
+            <div class="due-grid">
+                <article class="due-card">
+                    <div class="due-head">
+                        <div><span class="eyebrow" style="margin:0">ATRASADOS</span><strong id="vensolOverdueCount"
+                                style="display:block;font-size:20px">0</strong></div>
+                        <b id="vensolOverdueTotal">0,00 €</b>
+                    </div>
+                    <div id="vensolOverdueItems"></div>
+                    <button type="button" class="btn-ghost" style="margin-top:12px" data-vensol-due="Vencido">Ver
+                        atrasados →</button>
+                </article>
+                <article class="due-card">
+                    <div class="due-head">
+                        <div><span class="eyebrow" style="margin:0">PRÓXIMOS 15 DÍAS</span><strong
+                                id="vensolUpcomingCount" style="display:block;font-size:20px">0</strong></div>
+                        <b id="vensolUpcomingTotal">0,00 €</b>
+                    </div>
+                    <div id="vensolUpcomingItems"></div>
+                    <button type="button" class="btn-ghost" style="margin-top:12px" data-vensol-due="Próximo">Ver
+                        próximos →</button>
+                </article>
+            </div>
+        </section>
+
+        <section class="box">
+            <div class="toolbar">
+                <div><span class="eyebrow">GESTIÓN ADMINISTRATIVA</span>
+                    <h2 id="vensolTitle">Vencimientos</h2>
+                </div>
+                <div class="toolbar-actions">
+                    <button class="btn-ghost" id="vensolExport" type="button">↓ CSV</button>
+                    <button class="btn-ghost" id="vensolExportXlsx" type="button">↓ Excel</button>
+                    <button class="btn-primary" id="vensolCreate" type="button">＋ Nuevo registro</button>
+                </div>
+            </div>
+
+            <nav class="tabs" id="vensolTabs" aria-label="Secciones de VenSol"></nav>
+
+            <div class="controls">
+                <div role="group" aria-label="Formato de la vista">
+                    <button type="button" class="btn-ghost active" data-vensol-mode="cards">▦ Tarjetas</button>
+                    <button type="button" class="btn-ghost" data-vensol-mode="table">☷ Tabla</button>
+                </div>
+                <label class="field"><span>Buscar en esta sección</span><input id="vensolSearch" type="search"
+                        placeholder="Escribe para filtrar"></label>
+                <label class="field hidden" id="vensolStatusFilterWrap"><span>Estado</span><select
+                        id="vensolStatusFilter">
+                        <option value="">Todos</option>
+                    </select></label>
+            </div>
+
+            <div class="cards" id="vensolCards"></div>
+            <div class="table-wrap hidden" id="vensolTableWrap">
+                <table>
+                    <thead id="vensolHead"></thead>
+                    <tbody id="vensolRows"></tbody>
+                </table>
+            </div>
+            <div class="table-foot"><span id="vensolCount">0 registros</span><span>Los cambios se guardan en este
+                    navegador</span></div>
+        </section>
+    </main>
+
+    <dialog class="record-dialog" id="recordDialog">
+        <form method="dialog" id="recordForm">
+            <span class="eyebrow">VENSOL</span>
+            <h2 id="recordDialogTitle" style="margin:0 0 12px">Nuevo registro</h2>
+            <div id="recordFields"></div>
+            <div class="record-actions">
+                <button class="btn-ghost" value="cancel" formnovalidate>Cancelar</button>
+                <button class="btn-primary" id="recordSave" type="button">Guardar registro</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div class="toast" id="moduleToast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            const TABS = ["Vencimientos", "Clientes", "Proveedores"];
+            let activeTab = "Vencimientos";
+            let mode = "cards";
+            let statusFilter = "";
+
+            const RECORDS = [
+                { id: 1, tab: "Vencimientos", title: "Factura #409 · Nike Iberia", sub: "Vence 2026-11-28", status: "Vencido", amount: 3420 },
+                { id: 2, tab: "Vencimientos", title: "Pagaré #118 · Adidas España", sub: "Vence 2026-12-14", status: "Próximo", amount: 2150 },
+                { id: 3, tab: "Vencimientos", title: "Remesa #77 · Deportes Bahía", sub: "Vence 2026-12-19", status: "Próximo", amount: 1680 },
+                { id: 4, tab: "Clientes", title: "Deportes Bahía Cádiz", sub: "CIF B11904421 · Crédito 30d", status: "Activo", amount: 8900 },
+                { id: 5, tab: "Proveedores", title: "Nike Iberia SL", sub: "Fabricante calzado · Almacén 06", status: "Activo", amount: 14200 }
+            ];
+
+            const eur = (n) => `${Number(n).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+            const toast = (msg) => {
+                const el = document.getElementById("moduleToast");
+                el.textContent = msg; el.classList.add("is-show");
+                clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("is-show"), 1300);
+            };
+
+            document.getElementById("vensolOverviewDate").textContent = new Date().toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" });
+
+            function renderOverview() {
+                const overdue = RECORDS.filter((r) => r.tab === "Vencimientos" && r.status === "Vencido");
+                const upcoming = RECORDS.filter((r) => r.tab === "Vencimientos" && r.status === "Próximo");
+                document.getElementById("vensolOverdueCount").textContent = String(overdue.length);
+                document.getElementById("vensolOverdueTotal").textContent = eur(overdue.reduce((a, b) => a + b.amount, 0));
+                document.getElementById("vensolOverdueItems").innerHTML = overdue.map((r) => `<div class="due-item"><span>${r.title}</span><strong>${eur(r.amount)}</strong></div>`).join("");
+
+                document.getElementById("vensolUpcomingCount").textContent = String(upcoming.length);
+                document.getElementById("vensolUpcomingTotal").textContent = eur(upcoming.reduce((a, b) => a + b.amount, 0));
+                document.getElementById("vensolUpcomingItems").innerHTML = upcoming.map((r) => `<div class="due-item"><span>${r.title}</span><strong>${eur(r.amount)}</strong></div>`).join("");
+
+                document.getElementById("vensolKpis").innerHTML = `
+          <article class="kpi"><span>PENDIENTE VENCIDO</span><strong>${eur(overdue.reduce((a, b) => a + b.amount, 0))}</strong></article>
+          <article class="kpi"><span>PRÓXIMOS 15 DÍAS</span><strong>${eur(upcoming.reduce((a, b) => a + b.amount, 0))}</strong></article>
+          <article class="kpi"><span>REGISTROS TOTALES</span><strong>${RECORDS.length}</strong></article>
+        `;
+            }
+
+            function renderTabs() {
+                const wrap = document.getElementById("vensolTabs");
+                wrap.innerHTML = TABS.map((t) => `<button type="button" class="tab-btn ${t === activeTab ? "is-active" : ""}" data-tab="${t}">${t}</button>`).join("");
+                wrap.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
+                    activeTab = b.getAttribute("data-tab");
+                    statusFilter = "";
+                    document.getElementById("vensolStatusFilter").value = "";
+                    render();
+                }));
+            }
+
+            function render() {
+                renderOverview();
+                renderTabs();
+                document.getElementById("vensolTitle").textContent = activeTab;
+                const statusWrap = document.getElementById("vensolStatusFilterWrap");
+                statusWrap.classList.toggle("hidden", activeTab !== "Vencimientos");
+
+                const q = document.getElementById("vensolSearch").value.trim().toLowerCase();
+                const rows = RECORDS.filter((r) => {
+                    if (r.tab !== activeTab) return false;
+                    if (statusFilter && r.status !== statusFilter) return false;
+                    if (q && !`${r.title} ${r.sub} ${r.status}`.toLowerCase().includes(q)) return false;
+                    return true;
+                });
+
+                document.getElementById("vensolCount").textContent = `${rows.length} registros`;
+                document.getElementById("vensolCards").classList.toggle("hidden", mode !== "cards");
+                document.getElementById("vensolTableWrap").classList.toggle("hidden", mode !== "table");
+
+                document.getElementById("vensolCards").innerHTML = rows.map((r) => (
+                    `<article class="card"><span class="eyebrow" style="margin:0 0 4px">${r.status}</span><strong>${r.title}</strong><small>${r.sub}</small><div class="card-amount">${eur(r.amount)}</div></article>`
+                )).join("") || `<p style="color:var(--muted)">Sin registros en esta vista.</p>`;
+
+                document.getElementById("vensolHead").innerHTML = `<tr><th>Concepto</th><th>Detalle</th><th>Estado</th><th>Importe</th></tr>`;
+                document.getElementById("vensolRows").innerHTML = rows.map((r) => (
+                    `<tr><td><strong>${r.title}</strong></td><td>${r.sub}</td><td>${r.status}</td><td>${eur(r.amount)}</td></tr>`
+                )).join("");
+            }
+
+            document.getElementById("btnBack").addEventListener("click", () => window.history.length > 1 ? window.history.back() : (window.location.href = "/"));
+            document.getElementById("vensolSearch").addEventListener("input", render);
+            document.getElementById("vensolStatusFilter").innerHTML = `<option value="">Todos</option><option value="Vencido">Vencido</option><option value="Próximo">Próximo</option>`;
+            document.getElementById("vensolStatusFilter").addEventListener("change", (e) => { statusFilter = e.target.value; render(); });
+            document.querySelectorAll("[data-vensol-mode]").forEach((b) => b.addEventListener("click", () => { mode = b.getAttribute("data-vensol-mode"); render(); }));
+            document.querySelectorAll("[data-vensol-due]").forEach((b) => b.addEventListener("click", () => {
+                activeTab = "Vencimientos";
+                statusFilter = b.getAttribute("data-vensol-due");
+                document.getElementById("vensolStatusFilter").value = statusFilter;
+                render();
+            }));
+
+            const dlg = document.getElementById("recordDialog");
+            document.getElementById("vensolCreate").addEventListener("click", () => {
+                document.getElementById("recordFields").innerHTML = `
+          <label class="field" style="margin-bottom:10px"><span>Concepto</span><input id="newTitle" required placeholder="Ej. Factura #420"></label>
+          <label class="field" style="margin-bottom:10px"><span>Detalle</span><input id="newSub" placeholder="Ej. Vence 2026-12-22"></label>
+          <label class="field"><span>Importe (€)</span><input id="newAmt" type="number" step="0.01" value="500"></label>
+        `;
+                dlg.showModal();
+            });
+            document.getElementById("recordSave").addEventListener("click", () => {
+                const title = document.getElementById("newTitle").value.trim();
+                if (!title) return;
+                RECORDS.unshift({
+                    id: Date.now(),
+                    tab: activeTab,
+                    title,
+                    sub: document.getElementById("newSub").value.trim() || "Registro local",
+                    status: activeTab === "Vencimientos" ? (statusFilter || "Próximo") : "Activo",
+                    amount: parseFloat(document.getElementById("newAmt").value) || 0
+                });
+                dlg.close();
+                render();
+                toast("Registro guardado");
+            });
+
+            document.getElementById("vensolExport").addEventListener("click", () => toast("CSV preparado en local"));
+            document.getElementById("vensolExportXlsx").addEventListener("click", () => toast("Excel preparado en local"));
+
+            render();
+        })();
+    </script>
+</body>
+
+</html>

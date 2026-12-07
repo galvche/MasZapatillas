@@ -1,0 +1,2265 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080b">
+  <meta name="description"
+    content="Mas Zapatillas Group — Consultoría de Marketing Digital, Paid Media, SEO y CRO. Estrategia directa y medible para hacer crecer tu negocio.">
+  <title>Mas Zapatillas Group — Marketing Digital &amp; Crecimiento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08080b;
+      --surface: #111116;
+      --surface-hover: #17171f;
+      --text: #f4f4f7;
+      --muted: #9d9db0;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-hi: rgba(255, 255, 255, 0.2);
+      --accent: #c11718;
+      --accent-soft: #ff6b66;
+      --accent-bg: rgba(193, 23, 24, 0.14);
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+      --mono: "JetBrains Mono", monospace;
+      --max: 1120px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: transparent;
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 3px;
+    }
+
+    /* CURSOR PERSONALIZADO CON PUNTO BLANCO + ANILLO REACTIVO + ETIQUETA */
+    @media (hover: hover) and (pointer: fine) {
+
+      html.has-custom-cursor,
+      html.has-custom-cursor * {
+        cursor: none !important;
+      }
+    }
+
+    .mz-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(-120px, -120px, 0);
+      transition: opacity 0.16s ease;
+      will-change: transform, opacity;
+    }
+
+    .mz-cursor.is-visible {
+      opacity: 1;
+    }
+
+    .mz-cursor__ring {
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      margin-top: -17px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      background: rgba(8, 8, 11, 0.25);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      transition:
+        width 0.24s var(--ease),
+        height 0.24s var(--ease),
+        margin 0.24s var(--ease),
+        border-color 0.24s ease,
+        background 0.24s ease,
+        border-radius 0.24s var(--ease);
+    }
+
+    .mz-cursor__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+      transition: transform 0.22s var(--ease), background 0.22s ease, width 0.22s ease, height 0.22s ease;
+    }
+
+    .mz-cursor__label {
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.22s var(--ease);
+    }
+
+    .mz-cursor.is-interactive .mz-cursor__ring {
+      width: 48px;
+      height: 48px;
+      margin-left: -24px;
+      margin-top: -24px;
+      border-color: rgba(255, 107, 102, 0.78);
+      background: rgba(193, 23, 24, 0.16);
+    }
+
+    .mz-cursor.is-interactive .mz-cursor__dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-soft);
+      transform: scale(1.15);
+    }
+
+    .mz-cursor.has-label .mz-cursor__ring {
+      width: auto;
+      height: 32px;
+      padding: 0 13px;
+      margin-left: 0;
+      margin-top: -16px;
+      border-radius: 999px;
+      border-color: rgba(255, 107, 102, 0.85);
+      background: rgba(193, 23, 24, 0.94);
+      box-shadow: 0 10px 26px rgba(193, 23, 24, 0.35);
+    }
+
+    .mz-cursor.has-label .mz-cursor__dot {
+      display: none;
+    }
+
+    .mz-cursor.has-label .mz-cursor__label {
+      position: static;
+      transform: none;
+      background: transparent;
+      padding: 0;
+      font-size: 10.5px;
+      opacity: 1;
+    }
+
+    .mz-cursor.is-down .mz-cursor__ring {
+      transform: scale(0.9);
+    }
+
+    /* FONDO FOTOGRÁFICO DE INTERNET EN ROTACIÓN */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #08080b;
+    }
+
+    .ambient-layer {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      filter: saturate(0.95) contrast(1.06) brightness(0.72);
+      transform: scale(1.03);
+      transition: opacity 2.2s var(--ease), transform 14s linear;
+      will-change: opacity, transform;
+    }
+
+    .ambient-layer.is-active {
+      opacity: 0.58;
+      transform: scale(1.08);
+    }
+
+    .ambient-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(193, 23, 24, 0.2), transparent 58%),
+        linear-gradient(180deg,
+          rgba(8, 8, 11, 0.52) 0%,
+          rgba(8, 8, 11, 0.36) 50%,
+          rgba(8, 8, 11, 0.72) 100%);
+    }
+
+    .site-nav,
+    main,
+    .site-footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* CABECERA LIMPIA CON TRANSPARENCIA SUAVE AL BAJAR */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(8, 8, 11, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background 0.28s var(--ease), border-color 0.28s var(--ease), backdrop-filter 0.28s var(--ease);
+    }
+
+    .site-nav.is-scrolled {
+      background: rgba(8, 8, 11, 0.42);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 32px);
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand svg {
+      height: 28px;
+      width: auto;
+      color: #fff;
+      transition: color 0.25s ease;
+    }
+
+    .brand:hover svg {
+      color: var(--accent-soft);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .brand-text small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .nav-menu a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.is-active {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 17px;
+    }
+
+    /* BOTONES LIMPIOS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line-hi);
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.22s var(--ease), background 0.22s ease, border-color 0.22s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.36);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn--primary {
+      background: var(--accent);
+      border-color: rgba(255, 130, 126, 0.35);
+    }
+
+    .btn--primary:hover {
+      background: #d61c1d;
+      border-color: rgba(255, 150, 146, 0.55);
+    }
+
+    .btn--lg {
+      height: 48px;
+      padding: 0 26px;
+      font-size: 14px;
+    }
+
+    /* HERO CENTRADO Y CON AIRE */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(88px, 13vh, 152px) clamp(20px, 4vw, 32px) clamp(72px, 10vh, 116px);
+      text-align: center;
+    }
+
+    h1.orbit-title {
+      margin: 0 auto 24px;
+      max-width: 17ch;
+      font-size: clamp(40px, 6.2vw, 72px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+    }
+
+    .editorial-italic {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--accent-soft);
+    }
+
+    .hero-sub {
+      margin: 0 auto 38px;
+      max-width: 56ch;
+      font-size: clamp(16px, 1.8vw, 18.5px);
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 72px;
+    }
+
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      max-width: 780px;
+      margin: 0 auto;
+      padding-top: 36px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .hero-proof strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .hero-proof span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* ANIMACIÓN DE TÍTULOS LETRA A LETRA */
+    .orbit-word {
+      display: inline-flex;
+      white-space: nowrap;
+    }
+
+    .orbit-char {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(9px);
+      transform: translate3d(0, 12px, 0);
+      transition:
+        opacity 0.5s var(--ease),
+        filter 0.58s var(--ease),
+        transform 0.54s var(--ease);
+      transition-delay: calc(var(--c, 0) * 22ms);
+      will-change: transform, opacity, filter;
+    }
+
+    .orbit-char.is-revealed {
+      opacity: 1;
+      filter: blur(0);
+      transform: translate3d(0, 0, 0);
+    }
+
+    .orbit-space {
+      display: inline-block;
+      width: 0.27em;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+      transition: opacity 0.65s var(--ease), transform 0.7s var(--ease);
+      transition-delay: var(--d, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* SECCIONES */
+    .section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(80px, 11vh, 136px) clamp(20px, 4vw, 32px) 0;
+    }
+
+    .section-head {
+      max-width: 60ch;
+      margin-bottom: 52px;
+    }
+
+    .section-head--center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 16px;
+      font-size: clamp(30px, 4.4vw, 48px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    /* SERVICIOS */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      padding: 36px 32px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(17, 17, 22, 0.84);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      transition: border-color 0.25s ease, transform 0.28s var(--ease), background 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 107, 102, 0.35);
+      background: rgba(23, 23, 31, 0.94);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 107, 102, 0.12);
+    }
+
+    .service-num {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--accent-soft);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .service-card h3 {
+      margin: 0 0 12px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .service-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .service-list {
+      list-style: none;
+      margin: 0;
+      padding: 20px 0 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 9px;
+      font-size: 13px;
+      color: #d8d8e6;
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .service-list li::before {
+      content: "—";
+      color: var(--accent-soft);
+      font-family: var(--mono);
+    }
+
+    /* NOTA DE CRITERIO */
+    .note-box {
+      padding: clamp(36px, 5vw, 60px);
+      border-radius: 26px;
+      border: 1px solid var(--line-hi);
+      background:
+        radial-gradient(circle at 90% 15%, rgba(193, 23, 24, 0.16), transparent 45%),
+        rgba(17, 17, 22, 0.88);
+      backdrop-filter: blur(12px);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .note-box blockquote {
+      margin: 0 0 22px;
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .note-author {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .note-author strong {
+      color: var(--text);
+      display: block;
+    }
+
+    .note-pillars {
+      display: grid;
+      gap: 18px;
+      padding-left: 36px;
+      border-left: 1px solid var(--line);
+    }
+
+    .note-pillar strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    .note-pillar span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* PASOS */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .step-item {
+      padding: 32px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(17, 17, 22, 0.78);
+      backdrop-filter: blur(8px);
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      margin-bottom: 18px;
+    }
+
+    .step-item h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .step-item p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* CASOS */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .case-card {
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: rgba(17, 17, 22, 0.88);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s ease, transform 0.28s var(--ease);
+    }
+
+    .case-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 107, 102, 0.38);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    .case-thumb {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #14141b;
+    }
+
+    .case-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.65s var(--ease);
+    }
+
+    .case-card:hover .case-thumb svg {
+      transform: scale(1.03);
+    }
+
+    .case-content {
+      padding: 30px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .case-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .case-content h3 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .case-content p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .case-metrics {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .case-metrics strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .case-metrics span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* MODALIDADES */
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .model-card {
+      padding: 40px 36px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: rgba(17, 17, 22, 0.86);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .model-card--featured {
+      border-color: rgba(255, 107, 102, 0.42);
+      background:
+        radial-gradient(circle at 85% 10%, rgba(193, 23, 24, 0.2), transparent 50%),
+        rgba(17, 17, 22, 0.9);
+    }
+
+    .model-tag {
+      align-self: flex-start;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #e4e4f0;
+    }
+
+    .model-card--featured .model-tag {
+      background: var(--accent-bg);
+      color: var(--accent-soft);
+    }
+
+    .model-card h3 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .model-card>div>p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .model-features {
+      list-style: none;
+      margin: 0;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      gap: 12px;
+      font-size: 14px;
+      color: #e2e2ee;
+    }
+
+    .model-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .model-features li::before {
+      content: "✓";
+      color: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    /* FAQ */
+    .faq-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(17, 17, 22, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 22px 26px;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item[open] {
+      border-color: var(--line-hi);
+    }
+
+    .faq-item summary {
+      font-size: 16px;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 20px;
+      color: var(--accent-soft);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin: 14px 0 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* CIERRE */
+    .closing {
+      max-width: var(--max);
+      margin: clamp(88px, 12vh, 144px) auto clamp(72px, 10vh, 112px);
+      padding: 0 clamp(20px, 4vw, 32px);
+    }
+
+    .closing-card {
+      padding: clamp(44px, 6vw, 72px) clamp(28px, 5vw, 56px);
+      border-radius: 28px;
+      border: 1px solid var(--line-hi);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(193, 23, 24, 0.24), transparent 58%),
+        rgba(17, 17, 22, 0.9);
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+
+    .closing-card h2 {
+      margin: 0 auto 16px;
+      max-width: 18ch;
+      font-size: clamp(32px, 4.6vw, 52px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+    }
+
+    .closing-card p {
+      margin: 0 auto 32px;
+      max-width: 50ch;
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .closing-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* MODAL EDITORIAL / EXPEDIENTE DE ESTUDIO */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(4, 4, 7, 0.82);
+      backdrop-filter: blur(12px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-sheet {
+      width: min(560px, 100%);
+      max-height: calc(100dvh - 40px);
+      overflow-y: auto;
+      overflow-x: clip;
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background:
+        radial-gradient(circle at 92% 6%, rgba(193, 23, 24, 0.22), transparent 46%),
+        linear-gradient(180deg, #14141c 0%, #0d0d13 100%);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
+      padding: 32px 34px 30px;
+      position: relative;
+      transform: translateY(14px) scale(0.99);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .modal-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 34px;
+      right: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 107, 102, 0.65), transparent);
+    }
+
+    .modal-overlay.is-open .modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-topmeta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-right: 52px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-code {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .modal-title {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3.6vw, 34px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      padding-right: 36px;
+    }
+
+    .modal-title em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent-soft);
+      font-size: 1.08em;
+    }
+
+    .modal-lead {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 13px;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease);
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 107, 102, 0.5);
+      transform: rotate(90deg);
+    }
+
+    .brief-form {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .brief-field {
+      display: grid;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .brief-field label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #d6d6e4;
+      letter-spacing: -0.01em;
+    }
+
+    .field-idx {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--accent-soft);
+      opacity: 0.9;
+    }
+
+    .brief-field input,
+    .brief-field select,
+    .brief-field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(8, 8, 12, 0.65);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .brief-field input::placeholder,
+    .brief-field textarea::placeholder {
+      color: rgba(157, 157, 176, 0.62);
+    }
+
+    .brief-field select option {
+      background: #14141b;
+    }
+
+    .brief-field input:focus,
+    .brief-field select:focus,
+    .brief-field textarea:focus {
+      border-color: rgba(255, 107, 102, 0.72);
+      background: rgba(18, 18, 26, 0.88);
+      box-shadow: 0 0 0 3px rgba(193, 23, 24, 0.16);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .brief-chips {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .brief-chip {
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: center;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
+    }
+
+    .brief-chip:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .brief-chip.is-selected {
+      background: linear-gradient(180deg, rgba(193, 23, 24, 0.28), rgba(193, 23, 24, 0.14));
+      border-color: rgba(255, 107, 102, 0.72);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .brief-summary {
+      border-radius: 15px;
+      border: 1px solid rgba(255, 107, 102, 0.28);
+      background: rgba(10, 10, 15, 0.85);
+      padding: 13px 15px;
+    }
+
+    .brief-summary__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .brief-copy-btn {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .brief-copy-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .brief-summary pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #e4e4f2;
+    }
+
+    .brief-feedback {
+      margin: 0;
+      min-height: 18px;
+      font-size: 12.5px;
+      color: #6ee7b7;
+    }
+
+    .brief-footer-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .mz-select {
+      position: relative;
+      width: 100%;
+    }
+
+    .mz-select__trigger {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(8, 8, 12, 0.65);
+      color: var(--text);
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mz-select__trigger:hover,
+    .mz-select.is-open .mz-select__trigger {
+      border-color: rgba(255, 107, 102, 0.55);
+      background: rgba(18, 18, 26, 0.88);
+    }
+
+    .mz-select.is-open .mz-select__trigger {
+      box-shadow: 0 0 0 3px rgba(193, 23, 24, 0.16);
+    }
+
+    .mz-select__value {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mz-select__chev {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--accent-soft);
+      line-height: 1;
+      transition: transform 0.22s var(--ease);
+      flex-shrink: 0;
+    }
+
+    .mz-select.is-open .mz-select__chev {
+      transform: rotate(180deg);
+    }
+
+    .mz-select__menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      z-index: 30;
+      padding: 6px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(180deg, #171721 0%, #101017 100%);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72);
+      display: none;
+      gap: 4px;
+    }
+
+    .mz-select.is-open .mz-select__menu {
+      display: grid;
+    }
+
+    .mz-select__option {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .mz-select__option small {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .mz-select__option:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .mz-select__option.is-selected {
+      background: rgba(193, 23, 24, 0.2);
+      border-color: rgba(255, 107, 102, 0.55);
+      color: #fff;
+    }
+
+    .mz-select__option.is-selected small {
+      color: var(--accent-soft);
+    }
+
+    .contact-strip {
+      margin-top: 4px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .contact-strip>div {
+      min-width: 0;
+    }
+
+    .contact-strip span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-strip a,
+    .contact-strip strong {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 12px;
+      word-break: break-word;
+    }
+
+    .contact-strip a:hover {
+      color: var(--accent-soft);
+    }
+
+    @media (max-width: 560px) {
+      .contact-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* FOOTER */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: rgba(8, 8, 11, 0.88);
+      padding: 40px clamp(20px, 4vw, 32px);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 920px) {
+
+      .services-grid,
+      .steps-grid,
+      .cases-grid,
+      .models-grid,
+      .note-box {
+        grid-template-columns: 1fr;
+      }
+
+      .note-pillars {
+        padding-left: 0;
+        padding-top: 24px;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .hero-proof {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 720px) {
+
+      body,
+      body * {
+        cursor: auto;
+      }
+
+      .mz-cursor {
+        display: none;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 76px;
+        left: 0;
+        right: 0;
+        display: none;
+        padding: 20px 24px;
+        background: #0e0e13;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-menu.is-open {
+        display: grid;
+        gap: 14px;
+      }
+
+      .mobile-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .brief-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brief-chips {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .brief-actions {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- CURSOR PERSONALIZADO CON PUNTO BLANCO Y ANILLO -->
+  <div class="mz-cursor" id="mzCursor" aria-hidden="true">
+    <div class="mz-cursor__ring">
+      <span class="mz-cursor__dot"></span>
+      <span class="mz-cursor__label" id="mzCursorLabel"></span>
+    </div>
+  </div>
+
+  <!-- FONDO DE FOTOGRAFÍAS DE INTERNET EN ROTACIÓN SUAVE -->
+  <div class="ambient-bg" id="ambientBg" aria-hidden="true">
+    <div class="ambient-layer is-active"
+      style="background-image: url('https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=1800&q=80');">
+    </div>
+    <div class="ambient-layer"
+      style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1800&q=80');">
+    </div>
+    <div class="ambient-layer"
+      style="background-image: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1800&q=80');">
+    </div>
+  </div>
+  <div class="ambient-scrim" aria-hidden="true"></div>
+
+  <!-- CABECERA LIMPIA -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Mas Zapatillas Group inicio">
+        <svg viewBox="10 66 178 70" aria-hidden="true">
+          <path
+            d="M57 71h18l10 37 22-31V71l19 1 9 36 23-37h18l7 29-20-3-19 34h-21l2-8-5-2-7-25-20 35H74L62 96l-19 35H22l-7-29h17l4 6z"
+            fill="currentColor" />
+        </svg>
+        <div class="brand-text">
+          <strong>Mas Zapatillas Group</strong>
+          <small>Marketing Digital</small>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" type="button" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+      <nav class="nav-menu" id="navLinks" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#metodo">Cómo trabajamos</a>
+        <a href="#casos">Ejemplos</a>
+        <a href="#modalidades">Modalidades</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn--primary" type="button" data-open-brief="Diagnóstico inicial">
+          Hablemos
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO CONCISO Y CON AIRE -->
+    <section class="hero">
+      <h1 class="orbit-title">
+        Marketing digital pensado para generar <span class="editorial-italic">ventas reales.</span>
+      </h1>
+
+      <p class="hero-sub reveal" style="--d:120ms">
+        Ayudamos a marcas y negocios a captar clientes de calidad, mejorar la conversión de su web y tomar decisiones
+        con
+        datos claros, sin ruido ni estructuras innecesarias.
+      </p>
+
+      <div class="hero-cta reveal" style="--d:200ms">
+        <button class="btn btn--primary btn--lg" type="button" data-open-brief="Diagnóstico de proyecto">
+          Solicitar diagnóstico
+        </button>
+        <a class="btn btn--lg" href="#servicios">
+          Ver servicios
+        </a>
+      </div>
+
+      <div class="hero-proof reveal" style="--d:280ms">
+        <div>
+          <strong>ADN Retail desde 1984</strong>
+          <span>Entendemos el margen y la rotación de producto</span>
+        </div>
+        <div>
+          <strong>Ejecución directa</strong>
+          <span>Sin intermediarios ni presentaciones eternas</span>
+        </div>
+        <div>
+          <strong>Foco en retorno</strong>
+          <span>Medición limpia desde el primer día</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="section" id="servicios">
+      <div class="section-head reveal">
+        <span class="eyebrow">Servicios</span>
+        <h2 class="orbit-title">Todo lo necesario para <span class="editorial-italic">escalar</span> con orden.</h2>
+        <p>Tres frentes claros que puedes activar por separado o de forma conjunta según el momento de tu negocio.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card reveal" style="--d:60ms">
+          <div>
+            <span class="service-num">01</span>
+            <h3>Paid Media &amp; Creatividad</h3>
+            <p>Campañas en Meta y Google estructuradas por rentabilidad real, con piezas creativas renovadas cada semana
+              para evitar el desgaste de audiencia.</p>
+          </div>
+          <ul class="service-list">
+            <li>Meta Ads &amp; Google Search / Shopping</li>
+            <li>Testeo continuo de creatividades</li>
+            <li>Control diario de CPA y margen</li>
+          </ul>
+        </article>
+
+        <article class="service-card reveal" style="--d:140ms">
+          <div>
+            <span class="service-num">02</span>
+            <h3>CRO &amp; Conversión Web</h3>
+            <p>Detectamos dónde se pierden tus visitas antes de comprar o contactar y simplificamos el recorrido para
+              aprovechar mejor el tráfico que ya tienes.</p>
+          </div>
+          <ul class="service-list">
+            <li>Auditoría de fricciones en móvil</li>
+            <li>Optimización de landings y fichas</li>
+            <li>Analítica y eventos verificados</li>
+          </ul>
+        </article>
+
+        <article class="service-card reveal" style="--d:220ms">
+          <div>
+            <span class="service-num">03</span>
+            <h3>SEO &amp; Demanda Orgánica</h3>
+            <p>Construimos visibilidad sostenible alrededor de las búsquedas con mayor intención comercial para reducir
+              la dependencia exclusiva del pago por clic.</p>
+          </div>
+          <ul class="service-list">
+            <li>Arquitectura web y categorías</li>
+            <li>Contenidos orientados a intención</li>
+            <li>Seguimiento mensual de tracción</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- NOTA DE CRITERIO -->
+    <section class="section">
+      <div class="note-box reveal">
+        <div>
+          <span class="eyebrow">Nuestro criterio</span>
+          <blockquote>
+            “No creemos en inflar métricas de vanidad ni en complicar lo simple. Si una acción no acerca ventas, mejora
+            el margen o aclara el mensaje, no se hace.”
+          </blockquote>
+          <div class="note-author">
+            <strong>Equipo Mas Zapatillas Group</strong>
+            <span>Estrategia Digital &amp; Retail Omnicanal</span>
+          </div>
+        </div>
+
+        <div class="note-pillars">
+          <div class="note-pillar">
+            <strong>Comunicación directa</strong>
+            <span>Trato cercano con quien ejecuta el trabajo, sin capas de gestión innecesarias.</span>
+          </div>
+          <div class="note-pillar">
+            <strong>Prioridad por impacto</strong>
+            <span>Atacamos primero el cuello de botella que más frena tus resultados hoy.</span>
+          </div>
+          <div class="note-pillar">
+            <strong>Transparencia total</strong>
+            <span>Sabes en todo momento qué se está probando, por qué y qué retorno deja.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO TRABAJAMOS -->
+    <section class="section" id="metodo">
+      <div class="section-head reveal">
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2 class="orbit-title">Un proceso <span class="editorial-italic">claro</span> de principio a fin.</h2>
+        <p>Sin reuniones interminables. Definimos prioridades, ejecutamos rápido y ajustamos sobre datos reales.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-item reveal" style="--d:60ms">
+          <span class="step-badge">Paso 01</span>
+          <h3>Diagnóstico inicial</h3>
+          <p>Revisamos tus campañas, tu web y tus números actuales para detectar oportunidades inmediatas y fugas de
+            inversión.</p>
+        </div>
+
+        <div class="step-item reveal" style="--d:140ms">
+          <span class="step-badge">Paso 02</span>
+          <h3>Plan y puesta en marcha</h3>
+          <p>Lanzamos las primeras mejoras, creatividades y ajustes de medición en cuestión de días, priorizando lo de
+            mayor impacto.</p>
+        </div>
+
+        <div class="step-item reveal" style="--d:220ms">
+          <span class="step-badge">Paso 03</span>
+          <h3>Optimización continua</h3>
+          <p>Revisamos resultados cada semana, escalamos lo que funciona y cortamos rápido lo que no aporta
+            rentabilidad.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EJEMPLOS DE APLICACIÓN -->
+    <section class="section" id="casos">
+      <div class="section-head reveal">
+        <span class="eyebrow">Casos de referencia</span>
+        <h2 class="orbit-title">Cómo abordamos <span class="editorial-italic">crecimiento</span> y conversión.</h2>
+        <p>Escenarios reales de trabajo enfocados en margen, rotación y reducción de fricción antes de escalar
+          inversión.</p>
+      </div>
+
+      <div class="cases-grid">
+        <article class="case-card reveal" style="--d:60ms">
+          <div class="case-thumb"
+            style="padding:26px;display:grid;align-content:space-between;background:radial-gradient(circle at 85% 15%, rgba(193, 23, 24, 0.24), transparent 55%), linear-gradient(160deg, #161620 0%, #0e0e14 100%);border-bottom:1px solid var(--line);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <span style="font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:#ff8a86;">META + GOOGLE ·
+                ROTACIÓN SEMANAL</span>
+              <span
+                style="font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,0.06);color:#d8d8e6;">MARGEN
+                + CPA</span>
+            </div>
+            <div
+              style="display:grid;grid-template-columns:repeat(6,1fr);align-items:end;gap:10px;height:132px;padding-top:16px;">
+              <div style="height:36%;border-radius:8px 8px 3px 3px;background:rgba(255,255,255,0.12);"></div>
+              <div style="height:48%;border-radius:8px 8px 3px 3px;background:rgba(255,255,255,0.16);"></div>
+              <div style="height:44%;border-radius:8px 8px 3px 3px;background:rgba(255,255,255,0.14);"></div>
+              <div style="height:68%;border-radius:8px 8px 3px 3px;background:rgba(255,107,102,0.42);"></div>
+              <div style="height:82%;border-radius:8px 8px 3px 3px;background:rgba(255,107,102,0.68);"></div>
+              <div
+                style="height:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#ff6b66 0%,#c11718 100%);box-shadow:0 8px 24px rgba(193,23,24,0.4);">
+              </div>
+            </div>
+          </div>
+          <div class="case-content">
+            <span class="case-meta">Paid Media &amp; Creatividad</span>
+            <h3>Lanzamiento de colección con rotación creativa semanal</h3>
+            <p><strong>Reto:</strong> fatiga rápida de anuncios y campañas mezclando productos de distinto margen.
+              <strong>Palanca:</strong> segmentación por rentabilidad, pruebas creativas semanales y corte rápido de
+              piezas sin retorno.</p>
+            <div class="case-metrics">
+              <div><strong>+38%</strong><span>Ventas atribuidas</span></div>
+              <div><strong>−19%</strong><span>Coste por adquisición</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card reveal" style="--d:150ms">
+          <div class="case-thumb"
+            style="padding:26px;display:grid;align-content:space-between;background:radial-gradient(circle at 18% 85%, rgba(193, 23, 24, 0.2), transparent 55%), linear-gradient(160deg, #161620 0%, #0e0e14 100%);border-bottom:1px solid var(--line);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <span style="font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:#ff8a86;">CRO · CHECKOUT
+                MÓVIL</span>
+              <span
+                style="font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,0.06);color:#d8d8e6;">CONVERSIÓN</span>
+            </div>
+            <div
+              style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch;height:132px;padding-top:16px;">
+              <div
+                style="border-radius:14px;padding:12px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);display:flex;flex-direction:column;justify-content:space-between;">
+                <span style="font-family:var(--mono);font-size:10px;color:#9d9db0;">01 · FICHA</span>
+                <strong style="font-size:15px;">Talla y envío</strong>
+              </div>
+              <div
+                style="border-radius:14px;padding:12px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);display:flex;flex-direction:column;justify-content:space-between;">
+                <span style="font-family:var(--mono);font-size:10px;color:#9d9db0;">02 · CARRITO</span>
+                <strong style="font-size:15px;">Sin distracciones</strong>
+              </div>
+              <div
+                style="border-radius:14px;padding:12px;border:1px solid rgba(255,107,102,0.5);background:rgba(193,23,24,0.16);display:flex;flex-direction:column;justify-content:space-between;">
+                <span style="font-family:var(--mono);font-size:10px;color:#ff8a86;">03 · PAGO</span>
+                <strong style="font-size:15px;color:#fff;">Cierre directo</strong>
+              </div>
+            </div>
+          </div>
+          <div class="case-content">
+            <span class="case-meta">CRO &amp; Experiencia Web</span>
+            <h3>Simplificación del embudo de compra en móvil</h3>
+            <p><strong>Reto:</strong> tráfico móvil con buena visita pero caída antes del pago.
+              <strong>Palanca:</strong> claridad en envíos y devoluciones, menos pasos intermedios y validación de
+              eventos clave.</p>
+            <div class="case-metrics">
+              <div><strong>+24%</strong><span>Conversión móvil</span></div>
+              <div><strong>14 días</strong><span>Implementación</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODALIDADES -->
+    <section class="section" id="modalidades">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">Modalidades</span>
+        <h2 class="orbit-title">Dos formas sencillas de <span class="editorial-italic">empezar.</span></h2>
+        <p>Sin permanencias forzadas ni letra pequeña. Elige el formato que mejor encaje con tu momento.</p>
+      </div>
+
+      <div class="models-grid">
+        <article class="model-card reveal" style="--d:60ms">
+          <span class="model-tag">Acompañamiento continuo</span>
+          <div>
+            <h3>Partner de Crecimiento Mensual</h3>
+            <p>Para marcas que buscan un equipo externo gestionando y optimizando sus canales semana a semana.</p>
+          </div>
+          <ul class="model-features">
+            <li>Gestión y optimización continua de campañas</li>
+            <li>Iteración creativa y mejora constante de conversión</li>
+            <li>Seguimiento semanal claro y directo</li>
+            <li>Sin contratos de permanencia rígidos</li>
+          </ul>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);"><strong>Ideal si:</strong> ya tienes demanda o
+            producto validado y buscas escalar con control de margen.</p>
+          <button class="btn btn--primary btn--lg" type="button" data-open-brief="Partner Mensual">
+            Consultar disponibilidad
+          </button>
+        </article>
+
+        <article class="model-card model-card--featured reveal" style="--d:150ms">
+          <span class="model-tag">Proyecto cerrado</span>
+          <div>
+            <h3>Auditoría &amp; Sprint de Lanzamiento</h3>
+            <p>Para poner orden en tu ecosistema digital, preparar una campaña clave o desbloquear tu embudo actual.</p>
+          </div>
+          <ul class="model-features">
+            <li>Diagnóstico completo de cuentas, web y medición</li>
+            <li>Hoja de ruta priorizada por impacto en ventas</li>
+            <li>Implementación inicial lista para operar</li>
+            <li>Alcance y plazo cerrados desde el inicio</li>
+          </ul>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);"><strong>Ideal si:</strong> necesitas limpiar
+            medición, detectar fugas o preparar una campaña clave.</p>
+          <button class="btn btn--lg" type="button" data-open-brief="Auditoría y Sprint">
+            Solicitar propuesta cerrada
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section class="section" id="faq">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="orbit-title">Preguntas <span class="editorial-italic">frecuentes.</span></h2>
+      </div>
+
+      <div class="faq-wrap reveal" style="--d:80ms">
+        <details class="faq-item">
+          <summary>¿Podemos empezar por un área concreta antes de ampliar?</summary>
+          <p>Sí. Es lo más habitual: comenzamos atacando el frente con mayor retorno inmediato (por ejemplo, campañas de
+            captación o conversión en web) y ampliamos cuando los números acompañan.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Qué necesitáis de nuestra parte para arrancar?</summary>
+          <p>Una primera conversación de 20 minutos para entender tus objetivos y acceso de lectura a tus cuentas o web
+            actuales para preparar un diagnóstico realista.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>¿Cómo es el seguimiento durante el trabajo?</summary>
+          <p>Directo y sin burocracia: tienes visibilidad clara de las acciones en marcha, los aprendizajes de cada
+            semana y los indicadores que realmente importan para tu negocio.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="closing" id="contacto">
+      <div class="closing-card reveal">
+        <span class="eyebrow">¿Empezamos?</span>
+        <h2 class="orbit-title">Cuéntanos qué quieres <span class="editorial-italic">impulsar.</span></h2>
+        <p>Revisamos tu contexto, te decimos con franqueza dónde está el mayor palanca de mejora y definimos un plan
+          concreto — sin compromiso ni propuestas genéricas.</p>
+        <div class="closing-actions">
+          <button class="btn btn--primary btn--lg" type="button" data-open-brief="Consulta inicial">
+            Escribirnos ahora
+          </button>
+          <a class="btn btn--lg" href="mailto:marketing@maszapatillas.com">
+            marketing@maszapatillas.com
+          </a>
+        </div>
+        <p style="margin:20px 0 0;font-family:var(--mono);font-size:12px;color:var(--muted);">
+          Tel. +34 956 000 000 · Cádiz, Andalucía
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2026 Mas Zapatillas Group · Marketing Digital</div>
+      <div class="footer-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#metodo">Cómo trabajamos</a>
+        <a href="#modalidades">Modalidades</a>
+        <a href="mailto:marketing@maszapatillas.com">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE CONTACTO SIMPLE Y DIRECTO -->
+  <div class="modal-overlay" id="briefModal" role="dialog" aria-modal="true" aria-labelledby="briefModalTitle">
+    <div class="modal-sheet">
+      <button class="modal-close" type="button" id="closeBriefBtn" aria-label="Cerrar">✕</button>
+      <div class="modal-topmeta">
+        <span class="eyebrow" style="margin-bottom:0">Mas Zapatillas Group</span>
+        <span class="modal-code">CONTACTO DIRECTO</span>
+      </div>
+      <h3 class="modal-title" id="briefModalTitle">Cuéntanos, <em>sin rodeos</em></h3>
+      <p class="modal-lead">Déjanos tus datos y en qué te gustaría que te echemos una mano. Tampoco hace falta tenerlo
+        todo claro desde el primer día.</p>
+
+      <form class="brief-form" id="briefForm" novalidate>
+        <div class="brief-grid">
+          <div class="brief-field">
+            <label for="briefName">Nombre o marca</label>
+            <input id="briefName" type="text" placeholder="Ej. Carlos · Marca X" required>
+          </div>
+          <div class="brief-field">
+            <label for="briefEmail">Correo o teléfono</label>
+            <input id="briefEmail" type="text" placeholder="carlos@marca.com o +34 600..." required>
+          </div>
+        </div>
+
+        <div class="brief-field">
+          <label for="briefNotes">¿En qué podemos ayudarte?</label>
+          <textarea id="briefNotes" rows="3"
+            placeholder="Cuéntanos brevemente qué tienes entre manos o qué te preocupa hoy..."></textarea>
+        </div>
+
+        <p class="brief-feedback" id="briefFeedback" role="status" aria-live="polite"></p>
+
+        <div class="brief-actions" style="display:grid;grid-template-columns:1.25fr 1fr;gap:10px;">
+          <button class="btn btn--primary btn--lg" style="width:100%" type="submit">
+            Enviar mensaje
+          </button>
+          <a class="btn btn--lg" style="width:100%" id="briefMailtoFallback" href="mailto:marketing@maszapatillas.com">
+            Abrir correo
+          </a>
+        </div>
+
+        <div class="contact-strip">
+          <div>
+            <span>Correo</span>
+            <a href="mailto:marketing@maszapatillas.com">marketing@maszapatillas.com</a>
+          </div>
+          <div>
+            <span>Teléfono</span>
+            <a href="tel:+34956000000">+34 956 000 000</a>
+          </div>
+          <div>
+            <span>Ubicación</span>
+            <strong>Cádiz · Andalucía</strong>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* MENÚ MÓVIL */
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn?.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    navLinks?.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        menuBtn?.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* ANIMACIÓN DE TÍTULOS LETRA A LETRA */
+    function prepareOrbitTitles() {
+      document.querySelectorAll(".orbit-title").forEach((title) => {
+        if (title.dataset.orbitPrepared === "true") return;
+        title.dataset.orbitPrepared = "true";
+
+        let charIndex = 0;
+        const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        while (walker.nextNode()) {
+          if (walker.currentNode.nodeValue && walker.currentNode.nodeValue.trim().length > 0) {
+            textNodes.push(walker.currentNode);
+          }
+        }
+
+        textNodes.forEach((node) => {
+          const isItalic = node.parentElement && node.parentElement.classList.contains("editorial-italic");
+          const italicClass = isItalic ? " editorial-italic" : "";
+          const parts = node.nodeValue.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              const sp = document.createElement("span");
+              sp.className = "orbit-space";
+              sp.innerHTML = "&nbsp;";
+              frag.appendChild(sp);
+            } else {
+              const w = document.createElement("span");
+              w.className = `orbit-word${italicClass}`;
+              [...part].forEach((ch) => {
+                const c = document.createElement("span");
+                c.className = `orbit-char${italicClass}`;
+                c.style.setProperty("--c", String(charIndex++));
+                c.textContent = ch;
+                w.appendChild(c);
+              });
+              frag.appendChild(w);
+            }
+          });
+
+          node.parentNode.replaceChild(frag, node);
+        });
+      });
+    }
+
+    function initReveals() {
+      prepareOrbitTitles();
+      const revealEls = [...document.querySelectorAll(".reveal")];
+      const orbitTitles = [...document.querySelectorAll(".orbit-title")];
+
+      function revealTitle(el) {
+        el.querySelectorAll(".orbit-char").forEach((c) => c.classList.add("is-revealed"));
+      }
+
+      function checkVisible() {
+        const vh = window.innerHeight || 900;
+        revealEls.forEach((el) => {
+          if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top < vh * 0.94) {
+            el.classList.add("is-visible");
+          }
+        });
+        orbitTitles.forEach((t) => {
+          if (t.getBoundingClientRect().top < vh * 0.94) {
+            revealTitle(t);
+          }
+        });
+      }
+
+      requestAnimationFrame(checkVisible);
+      window.addEventListener("scroll", () => requestAnimationFrame(checkVisible), { passive: true });
+      window.addEventListener("resize", () => requestAnimationFrame(checkVisible), { passive: true });
+    }
+
+    /* MODAL DE CONTACTO */
+    const briefModal = document.getElementById("briefModal");
+    const closeBriefBtn = document.getElementById("closeBriefBtn");
+    const briefModalTitle = document.getElementById("briefModalTitle");
+    const briefForm = document.getElementById("briefForm");
+    const briefFeedback = document.getElementById("briefFeedback");
+
+    function openBriefModal(title) {
+      if (!briefModal) return;
+      if (briefModalTitle && title) briefModalTitle.innerHTML = `${title.split(" ")[0]} <em>${title.split(" ").slice(1).join(" ") || "directo"}</em>`;
+      briefModal.classList.add("is-open");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeBriefModal() {
+      if (!briefModal) return;
+      briefModal.classList.remove("is-open");
+      document.body.classList.remove("modal-open");
+    }
+
+    document.querySelectorAll("[data-open-brief]").forEach((btn) => {
+      btn.addEventListener("click", () => openBriefModal(btn.dataset.openBrief));
+    });
+    closeBriefBtn?.addEventListener("click", closeBriefModal);
+    briefModal?.addEventListener("click", (e) => {
+      if (e.target === briefModal) closeBriefModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeBriefModal();
+    });
+
+    briefForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("briefName")?.value.trim();
+      const contact = document.getElementById("briefEmail")?.value.trim();
+      const notes = document.getElementById("briefNotes")?.value.trim();
+
+      if (!name || !contact) {
+        if (briefFeedback) {
+          briefFeedback.style.color = "var(--accent-soft)";
+          briefFeedback.textContent = "Déjanos tu nombre o marca y un correo o teléfono para poder responderte.";
+        }
+        return;
+      }
+
+      const messageBody = [
+        `Nombre / Marca: ${name}`,
+        `Contacto: ${contact}`,
+        notes ? `Consulta: ${notes}` : null
+      ].filter(Boolean).join("\n");
+
+      const subject = encodeURIComponent(`Contacto web · ${name}`);
+      const body = encodeURIComponent(`Hola,\n\n${messageBody}`);
+      const mailtoLink = document.getElementById("briefMailtoFallback");
+      if (mailtoLink) {
+        mailtoLink.href = `mailto:marketing@maszapatillas.com?subject=${subject}&body=${body}`;
+      }
+
+      if (briefFeedback) {
+        briefFeedback.style.color = "#6ee7b7";
+        briefFeedback.textContent = "Listo. Si quieres, pulsa «Abrir correo» para enviarlo directo o escríbenos a marketing@maszapatillas.com.";
+      }
+    });
+
+    /* DESPLEGABLE PERSONALIZADO DE MOMENTO */
+    (function initCustomStageSelect() {
+      const wrap = document.getElementById("briefStageSelect");
+      const trigger = document.getElementById("briefStageTrigger");
+      const menu = document.getElementById("briefStageMenu");
+      const valueEl = document.getElementById("briefStageValue");
+      const hiddenInput = document.getElementById("briefStage");
+      if (!wrap || !trigger || !menu || !valueEl || !hiddenInput) return;
+
+      const options = [...menu.querySelectorAll(".mz-select__option")];
+
+      function setOpen(isOpen) {
+        wrap.classList.toggle("is-open", isOpen);
+        trigger.setAttribute("aria-expanded", String(isOpen));
+      }
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setOpen(!wrap.classList.contains("is-open"));
+      });
+
+      options.forEach((opt) => {
+        opt.addEventListener("click", () => {
+          const val = opt.dataset.value || "";
+          hiddenInput.value = val;
+          valueEl.textContent = val;
+          options.forEach((o) => {
+            const selected = o === opt;
+            o.classList.toggle("is-selected", selected);
+            o.setAttribute("aria-selected", String(selected));
+          });
+          setOpen(false);
+          trigger.focus();
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!wrap.contains(e.target)) setOpen(false);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setOpen(false);
+      });
+    })();
+
+    /* ROTACIÓN SUAVE DE FONDO EMBEBIDO */
+    (function initAmbientLayers() {
+      const layers = [...document.querySelectorAll("#ambientBg .ambient-layer")];
+      if (layers.length < 2) return;
+      let idx = 0;
+
+      setInterval(() => {
+        const next = (idx + 1) % layers.length;
+        layers[next].style.transition = "none";
+        layers[next].style.transform = "scale(1.03)";
+        void layers[next].offsetWidth;
+        layers[next].style.transition = "opacity 2s var(--ease), transform 14s linear";
+
+        layers[idx].classList.remove("is-active");
+        layers[next].classList.add("is-active");
+        idx = next;
+      }, 6500);
+    })();
+
+    /* PUNTERO ICÓNICO CON INERCIA Y ESTADOS CONTEXTUALES */
+    (function initIconicCursor() {
+      const hasFinePointer = !window.matchMedia || window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const cursor = document.getElementById("mzCursor");
+      const labelEl = document.getElementById("mzCursorLabel");
+      if (!hasFinePointer || !cursor) return;
+
+      document.documentElement.classList.add("has-custom-cursor");
+
+      let targetX = -120;
+      let targetY = -120;
+      let currentX = -120;
+      let currentY = -120;
+      let active = false;
+
+      function getContextState(el) {
+        if (!el || !(el instanceof Element)) return { interactive: false, label: "" };
+        if (el.closest(".case-card")) return { interactive: true, label: "VER CASO" };
+        if (el.closest("[data-open-brief]")) return { interactive: true, label: "HABLEMOS" };
+        if (el.closest("a, button, summary, input, select, textarea, .service-card, .model-card")) {
+          return { interactive: true, label: "" };
+        }
+        return { interactive: false, label: "" };
+      }
+
+      function syncContext(target) {
+        const state = getContextState(target);
+        cursor.classList.toggle("is-interactive", state.interactive);
+        if (state.label && labelEl) {
+          labelEl.textContent = state.label;
+          cursor.classList.add("has-label");
+        } else {
+          if (labelEl) labelEl.textContent = "";
+          cursor.classList.remove("has-label");
+        }
+      }
+
+      function handleMove(e) {
+        if (typeof e.clientX !== "number" || typeof e.clientY !== "number") return;
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!active) {
+          currentX = targetX;
+          currentY = targetY;
+          active = true;
+          cursor.classList.add("is-visible");
+        }
+        syncContext(e.target);
+      }
+
+      window.addEventListener("pointermove", handleMove, { passive: true });
+      window.addEventListener("mousemove", handleMove, { passive: true });
+
+      window.addEventListener("pointerdown", () => cursor.classList.add("is-down"), { passive: true });
+      window.addEventListener("pointerup", () => cursor.classList.remove("is-down"), { passive: true });
+      document.addEventListener("mouseleave", () => {
+        active = false;
+        cursor.classList.remove("is-visible");
+      });
+      window.addEventListener("blur", () => {
+        active = false;
+        cursor.classList.remove("is-visible");
+      });
+
+      function tick() {
+        currentX += (targetX - currentX) * 0.24;
+        currentY += (targetY - currentY) * 0.24;
+        cursor.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    /* TRANSPARENCIA PROGRESIVA DE LA BARRA SUPERIOR AL BAJAR */
+    (function initHeaderScrollTransparency() {
+      const header = document.querySelector(".site-nav");
+      if (!header) return;
+      function updateHeader() {
+        header.classList.toggle("is-scrolled", window.scrollY > 36);
+      }
+      updateHeader();
+      window.addEventListener("scroll", updateHeader, { passive: true });
+    })();
+
+    initReveals();
+  </script>
+</body>
+
+</html>

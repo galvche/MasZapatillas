@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tarjeta de contacto · Mas Zapatillas Group</title>
+    <style>
+        :root {
+            --bg-stage: #111114;
+            --paper-pure: #ffffff;
+            --paper-pure-shade: #f3f3f5;
+            --ink: #111114;
+            --muted: #55555c;
+            --red: #d4191a;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: var(--font-sans);
+            color: #ffffff;
+            background:
+                radial-gradient(ellipse 65% 45% at 50% 48%, rgba(255, 255, 255, 0.035), transparent 70%),
+                var(--bg-stage);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 18px 44px;
+            gap: 22px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .ctrl-btn {
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.05);
+            color: #dcdce2;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        }
+
+        .ctrl-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .ctrl-btn.is-active {
+            background: var(--red);
+            border-color: rgba(255, 118, 114, 0.65);
+            color: #ffffff;
+        }
+
+        .stage {
+            width: min(520px, 94vw);
+            aspect-ratio: 85.6 / 54;
+            perspective: 1600px;
+        }
+
+        .card-tilt {
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.14s ease-out;
+            will-change: transform;
+        }
+
+        .card-flip {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        .card-flip.is-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            overflow: hidden;
+            color: var(--ink);
+            background-color: var(--paper-pure);
+            box-shadow:
+                0 1px 2px rgba(0, 0, 0, 0.45),
+                0 20px 42px rgba(0, 0, 0, 0.7),
+                0 4px 10px rgba(0, 0, 0, 0.35),
+                inset 0 0 0 1px rgba(17, 17, 20, 0.08);
+        }
+
+        .card-face::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background-color: var(--red);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .paper-grain {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            opacity: 0.65;
+            mix-blend-mode: multiply;
+            z-index: 2;
+        }
+
+        .raking-light {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 4;
+            background: radial-gradient(circle 240px at var(--lx, 65%) var(--ly, 25%),
+                    rgba(255, 255, 255, 0.36),
+                    rgba(255, 255, 255, 0.08) 45%,
+                    transparent 100%);
+            transition: opacity 0.2s ease;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        .deboss-shape {
+            fill: var(--paper-pure-shade);
+            filter: url(#deboss-filter);
+        }
+
+        .ink-red {
+            color: var(--red);
+        }
+
+        /* ANVERSO */
+        .front-content {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            padding: clamp(25px, 5.8%, 37px) clamp(24px, 6%, 38px) clamp(20px, 5%, 32px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Golpe seco en la mitad derecha con margen limpio frente al bloque izquierdo */
+        .deboss-mark {
+            position: absolute;
+            right: clamp(20px, 4.8%, 32px);
+            top: 50%;
+            transform: translateY(-48%);
+            width: clamp(122px, 27.5%, 154px);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.92;
+        }
+
+        .deboss-mark svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: stretch;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .brand-logo svg {
+            height: 100%;
+            min-height: 28px;
+            max-height: 36px;
+            width: auto;
+            display: block;
+        }
+
+        .brand-copy {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand-name {
+            margin: 0;
+            font-size: clamp(12.5px, 2.8vw, 15.5px);
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            line-height: 1.15;
+        }
+
+        .brand-sub {
+            margin: 3px 0 0;
+            font-family: var(--font-mono);
+            font-size: clamp(8px, 1.8vw, 9.5px);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .identity-block {
+            max-width: 60%;
+        }
+
+        .identity-name {
+            margin: 0;
+            font-size: clamp(17px, 3.8vw, 22px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+
+        .identity-role {
+            margin: 4px 0 0;
+            font-size: clamp(10.5px, 2.25vw, 12.5px);
+            color: var(--muted);
+        }
+
+        .bottom-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-mono);
+            font-size: clamp(8px, 1.8vw, 9.5px);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* REVERSO AFINADO */
+        .back-content {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            padding: clamp(26px, 6%, 38px) clamp(26px, 5.8%, 38px);
+            display: grid;
+            grid-template-columns: 0.96fr 1px 1.04fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .back-divider {
+            width: 1px;
+            height: 54%;
+            background-color: rgba(17, 17, 20, 0.12);
+            justify-self: center;
+        }
+
+        .back-statement {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-right: 4px;
+        }
+
+        .back-kicker {
+            font-family: var(--font-mono);
+            font-size: clamp(8px, 1.75vw, 9.5px);
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .back-quote {
+            margin: 0;
+            font-size: clamp(13.5px, 2.85vw, 16.5px);
+            font-weight: 700;
+            line-height: 1.26;
+            letter-spacing: -0.015em;
+        }
+
+        .contact-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: clamp(9px, 2vw, 11px);
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5px;
+        }
+
+        .contact-key {
+            font-family: var(--font-mono);
+            font-size: clamp(7.5px, 1.65vw, 9px);
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .contact-val {
+            font-size: clamp(10.5px, 2.25vw, 12.5px);
+            font-weight: 600;
+            color: var(--ink);
+            text-decoration: none;
+            line-height: 1.25;
+        }
+
+        .contact-val--url {
+            font-size: clamp(9.5px, 1.92vw, 11px);
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        .contact-val:hover {
+            color: var(--red);
+        }
+
+        .hint {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.45);
+            text-align: center;
+        }
+
+        body.is-loupe .card-face {
+            transform: scale(1.03);
+        }
+
+        body.is-loupe .paper-grain {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <filter id="deboss-filter" x="-15%" y="-15%" width="130%" height="130%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="blur" />
+                <feOffset in="blur" dx="-1.4" dy="-1.4" result="darkOffset" />
+                <feFlood flood-color="rgba(17, 17, 20, 0.32)" result="darkColor" />
+                <feComposite in="darkColor" in2="darkOffset" operator="in" result="darkShadow" />
+
+                <feOffset in="blur" dx="1.5" dy="1.5" result="lightOffset" />
+                <feFlood flood-color="rgba(255, 255, 255, 0.96)" result="lightColor" />
+                <feComposite in="lightColor" in2="lightOffset" operator="in" result="lightHighlight" />
+
+                <feMerge>
+                    <feMergeNode in="darkShadow" />
+                    <feMergeNode in="lightHighlight" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
+        </defs>
+    </svg>
+
+    <div class="controls">
+        <button type="button" class="ctrl-btn is-active" id="btnFront">Anverso</button>
+        <button type="button" class="ctrl-btn" id="btnBack">Reverso</button>
+        <button type="button" class="ctrl-btn" id="btnFlip">Girar tarjeta</button>
+        <button type="button" class="ctrl-btn" id="btnLoupe">Detalle papel y golpe seco</button>
+    </div>
+
+    <div class="stage" id="stage">
+        <div class="card-tilt" id="cardTilt">
+            <div class="card-flip" id="cardFlip" title="Haz clic para girar la tarjeta">
+                <div class="raking-light" id="rakingLight"></div>
+
+                <!-- ANVERSO -->
+                <section class="card-face card-front" aria-label="Anverso de la tarjeta">
+                    <img class="paper-grain" alt="" aria-hidden="true">
+
+                    <div class="deboss-mark" aria-hidden="true">
+                        <svg viewBox="10 66 178 70">
+                            <path class="deboss-shape"
+                                d="M57 71h18l10 37 22-31V71l19 1 9 36 23-37h18l7 29-20-3-19 34h-21l2-8-5-2-7-25-20 35H74L62 96l-19 35H22l-7-29h17l4 6z" />
+                        </svg>
+                    </div>
+
+                    <div class="front-content">
+                        <div class="brand-row">
+                            <div class="brand-logo" aria-hidden="true">
+                                <svg viewBox="10 66 178 70">
+                                    <path fill="#d4191a"
+                                        d="M57 71h18l10 37 22-31V71l19 1 9 36 23-37h18l7 29-20-3-19 34h-21l2-8-5-2-7-25-20 35H74L62 96l-19 35H22l-7-29h17l4 6z" />
+                                </svg>
+                            </div>
+                            <div class="brand-copy">
+                                <h1 class="brand-name">Mas Zapatillas Group</h1>
+                                <p class="brand-sub ink-red">Paid Media · CRO · Crecimiento</p>
+                            </div>
+                        </div>
+
+                        <div class="identity-block">
+                            <p class="identity-name">Verónica Fueyo</p>
+                            <p class="identity-role">Captación, conversión y rendimiento en e-commerce</p>
+                        </div>
+
+                        <div class="bottom-line">
+                            <span>Cádiz · ES</span>
+                            <span class="ink-red">Desde 1984</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- REVERSO -->
+                <section class="card-face card-back" aria-label="Reverso de la tarjeta">
+                    <img class="paper-grain" alt="" aria-hidden="true">
+
+                    <div class="back-content">
+                        <div class="back-statement">
+                            <div class="back-kicker ink-red">Enfoque</div>
+                            <p class="back-quote">Menos ruido y métricas de vanidad. Más margen y ventas reales.</p>
+                        </div>
+
+                        <div class="back-divider" aria-hidden="true"></div>
+
+                        <ul class="contact-list">
+                            <li class="contact-item">
+                                <span class="contact-key ink-red">Tel</span>
+                                <a class="contact-val" href="tel:+34600123456">+34 600 123 456</a>
+                            </li>
+                            <li class="contact-item">
+                                <span class="contact-key ink-red">Web</span>
+                                <a class="contact-val" href="https://maszapatillas.com" target="_blank"
+                                    rel="noopener">maszapatillas.com</a>
+                            </li>
+                            <li class="contact-item">
+                                <span class="contact-key ink-red">LinkedIn</span>
+                                <a class="contact-val contact-val--url"
+                                    href="https://www.linkedin.com/company/maszapatillas-group/" target="_blank"
+                                    rel="noopener">linkedin.com/company/maszapatillas-group</a>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <p class="hint">Mueve el cursor para ver la luz rasante · Haz clic en la tarjeta para girar</p>
+
+    <script>
+        function createPurePaperTexture() {
+            const c = document.createElement("canvas");
+            c.width = 520;
+            c.height = 328;
+            const ctx = c.getContext("2d");
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, c.width, c.height);
+
+            for (let i = 0; i < 3800; i++) {
+                const x = Math.random() * c.width;
+                const y = Math.random() * c.height;
+                const r = Math.random() * 1.05 + 0.2;
+                const dark = Math.random() > 0.45;
+                ctx.fillStyle = dark
+                    ? `rgba(25, 25, 30, ${Math.random() * 0.05 + 0.01})`
+                    : `rgba(255, 255, 255, ${Math.random() * 0.25 + 0.08})`;
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.lineWidth = 0.6;
+            for (let i = 0; i < 240; i++) {
+                const x = Math.random() * c.width;
+                const y = Math.random() * c.height;
+                const len = Math.random() * 9 + 4;
+                const ang = Math.random() * Math.PI * 2;
+                const bend = (Math.random() - 0.5) * 3.5;
+                ctx.strokeStyle = Math.random() > 0.5
+                    ? `rgba(25, 25, 30, ${Math.random() * 0.04 + 0.012})`
+                    : `rgba(255, 255, 255, ${Math.random() * 0.2 + 0.06})`;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.quadraticCurveTo(
+                    x + Math.cos(ang) * len * 0.5 - Math.sin(ang) * bend,
+                    y + Math.sin(ang) * len * 0.5 + Math.cos(ang) * bend,
+                    x + Math.cos(ang) * len,
+                    y + Math.sin(ang) * len
+                );
+                ctx.stroke();
+            }
+
+            return c.toDataURL("image/png");
+        }
+
+        const grainUrl = createPurePaperTexture();
+        document.querySelectorAll(".paper-grain").forEach((img) => {
+            img.src = grainUrl;
+        });
+
+        const stage = document.getElementById("stage");
+        const cardTilt = document.getElementById("cardTilt");
+        const cardFlip = document.getElementById("cardFlip");
+        const rakingLight = document.getElementById("rakingLight");
+        const btnFront = document.getElementById("btnFront");
+        const btnBack = document.getElementById("btnBack");
+        const btnFlip = document.getElementById("btnFlip");
+        const btnLoupe = document.getElementById("btnLoupe");
+
+        let isFlipped = false;
+
+        function syncFaceButtons() {
+            btnFront.classList.toggle("is-active", !isFlipped);
+            btnBack.classList.toggle("is-active", isFlipped);
+            cardFlip.classList.toggle("is-flipped", isFlipped);
+        }
+
+        function flipCard(targetState) {
+            isFlipped = typeof targetState === "boolean" ? targetState : !isFlipped;
+            syncFaceButtons();
+        }
+
+        cardFlip.addEventListener("click", (e) => {
+            if (e.target.closest("a")) return;
+            flipCard();
+        });
+
+        btnFront.addEventListener("click", () => flipCard(false));
+        btnBack.addEventListener("click", () => flipCard(true));
+        btnFlip.addEventListener("click", () => flipCard());
+
+        btnLoupe.addEventListener("click", () => {
+            const active = document.body.classList.toggle("is-loupe");
+            btnLoupe.classList.toggle("is-active", active);
+        });
+
+        stage.addEventListener("mousemove", (e) => {
+            const rect = stage.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width;
+            const ny = (e.clientY - rect.top) / rect.height;
+            const rotY = (nx - 0.5) * 16;
+            const rotX = (0.5 - ny) * 14;
+
+            cardTilt.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+            rakingLight.style.setProperty("--lx", `${(nx * 100).toFixed(1)}%`);
+            rakingLight.style.setProperty("--ly", `${(ny * 100).toFixed(1)}%`);
+        });
+
+        stage.addEventListener("mouseleave", () => {
+            cardTilt.style.transform = "rotateX(0deg) rotateY(0deg)";
+            rakingLight.style.setProperty("--lx", "65%");
+            rakingLight.style.setProperty("--ly", "25%");
+        });
+    </script>
+</body>
+
+</html>

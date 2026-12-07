@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08080c" />
+  <title>Brand Book &amp; Design System · Mas Zapatillas (Edición Libro)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS — MAS ZAPATILLAS / MAS ZAPATILLAS GROUP
+       ========================================================================== */
+    :root {
+      --bg: #08080c;
+      --surface: #111118;
+      --surface-2: #171722;
+      --ink: #f5f5f9;
+      --muted: #b4b4c8;
+      --line: rgba(255, 255, 255, 0.14);
+      --line-strong: rgba(255, 255, 255, 0.28);
+
+      --red: #c11718;
+      --red-bright: #e01d1f;
+      --light-red: #d91618;
+      --light-red-bright: #eb1c1e;
+      --card-red: #d4191a;
+      --coral: #ff6964;
+      --mint: #38d399;
+      --amber: #fbbf24;
+
+      --paper: #16161f;
+      --paper-pure: #ffffff;
+      --paper-pure-shade: #f3f3f5;
+      --paper-elevated: rgba(249, 248, 252, 0.90);
+      --paper-ink: #111118;
+      --paper-muted: #3c3c50;
+      --paper-line: rgba(17, 17, 24, 0.16);
+      --paper-line-strong: rgba(17, 17, 24, 0.30);
+
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-input: 10px;
+      --radius-card: 16px;
+      --radius-plate: 24px;
+      --radius-pill: 999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: var(--sans);
+      color: var(--ink);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.65s var(--ease), color 0.45s var(--ease);
+    }
+
+    body.is-light-plate {
+      background-color: var(--paper);
+      color: var(--paper-ink);
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.92em;
+    }
+
+    /* ==========================================================================
+       2. FONDO FOTOGRÁFICO A PANTALLA COMPLETA CON PRESENCIA REAL
+       ========================================================================== */
+    #bg-photo-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: var(--bg);
+      transition: background-color 0.65s var(--ease);
+    }
+
+    body.is-light-plate #bg-photo-layer {
+      background-color: #1c1b24;
+    }
+
+    .bg-photo-slide {
+      position: absolute;
+      inset: -3%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.04) translate3d(0, 0, 0);
+      transition: opacity 0.72s var(--ease), transform 1.1s var(--ease);
+      will-change: opacity, transform;
+    }
+
+    .bg-photo-slide.is-current {
+      opacity: 0.44;
+      transform: scale(1.0) translate3d(0, 0, 0);
+    }
+
+    body.is-light-plate .bg-photo-slide.is-current {
+      opacity: 0.36;
+      filter: saturate(0.95) contrast(1.05);
+    }
+
+    .bg-photo-blend {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 55% at 75% 18%, rgba(193, 23, 24, 0.22), transparent 65%),
+        radial-gradient(ellipse 65% 60% at 15% 85%, rgba(23, 23, 34, 0.58), transparent 70%),
+        linear-gradient(180deg, rgba(8, 8, 12, 0.52) 0%, rgba(8, 8, 12, 0.36) 50%, rgba(8, 8, 12, 0.68) 100%);
+      transition: background 0.65s var(--ease);
+    }
+
+    body.is-light-plate .bg-photo-blend {
+      background:
+        radial-gradient(ellipse 80% 55% at 75% 18%, rgba(217, 22, 24, 0.16), transparent 65%),
+        linear-gradient(180deg, rgba(232, 230, 238, 0.50) 0%, rgba(238, 236, 244, 0.44) 50%, rgba(224, 221, 232, 0.56) 100%);
+    }
+
+    /* ==========================================================================
+       3. CABECERA COMPACTA + MARCA SUELTA EN SU SITIO
+       ========================================================================== */
+    .topbar {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px clamp(12px, 2.2vw, 24px) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: transparent;
+      border: 0;
+      padding: 2px 4px;
+      color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), color 0.35s var(--ease);
+    }
+
+    .brand-trigger:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    body.is-light-plate .brand-trigger {
+      color: var(--paper-ink);
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .brand-mark__svg {
+      display: block;
+      aspect-ratio: 182 / 70;
+      flex-shrink: 0;
+      max-width: none;
+    }
+
+    .brand-mark__copy {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      line-height: 1.08;
+      flex-shrink: 0;
+    }
+
+    .brand-mark__title {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark__sub {
+      font-family: var(--mono);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      margin-top: 2px;
+      opacity: 0.95;
+      white-space: nowrap;
+    }
+
+    .plate-tabs {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-wrap: wrap;
+      background: rgba(17, 17, 24, 0.68);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      backdrop-filter: blur(12px);
+      transition: background-color 0.45s var(--ease), border-color 0.45s var(--ease);
+    }
+
+    body.is-light-plate .plate-tabs {
+      background: rgba(249, 248, 252, 0.88);
+      border-color: var(--paper-line);
+    }
+
+    .plate-tab {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    body.is-light-plate .plate-tab {
+      color: var(--paper-muted);
+    }
+
+    .plate-tab:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    body.is-light-plate .plate-tab:hover {
+      color: var(--paper-ink);
+      background: rgba(17, 17, 24, 0.06);
+    }
+
+    .plate-tab.is-active {
+      background-color: var(--red);
+      color: #ffffff;
+      border-color: rgba(255, 105, 100, 0.45);
+    }
+
+    body.is-light-plate .plate-tab.is-active {
+      background-color: var(--light-red);
+      color: #ffffff;
+      border-color: rgba(235, 28, 30, 0.55);
+    }
+
+    .plate-tab.is-active .plate-tab__idx,
+    body.is-light-plate .plate-tab.is-active .plate-tab__idx {
+      color: #ffffff;
+      opacity: 0.92;
+    }
+
+    .plate-tab__idx {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      opacity: 0.85;
+    }
+
+    /* ==========================================================================
+       4. ESCENARIO DE LÁMINA ÚNICA — APROVECHAMIENTO COMPLETO DE PANTALLA
+       ========================================================================== */
+    .book-stage {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 8px clamp(12px, 2.2vw, 24px) 10px;
+    }
+
+    .book-sheet {
+      position: relative;
+      flex: 1;
+      border-radius: var(--radius-plate);
+      border: 1px solid var(--line);
+      background: rgba(17, 17, 24, 0.48);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.38);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.6s var(--ease), border-color 0.6s var(--ease), box-shadow 0.6s var(--ease);
+    }
+
+    body.is-light-plate .book-sheet {
+      background: rgba(238, 236, 244, 0.54);
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 22px 54px rgba(8, 8, 12, 0.24);
+    }
+
+    @keyframes pageFadeNext {
+      0% {
+        opacity: 0;
+        transform: translateX(18px) scale(0.992);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes pageFadePrev {
+      0% {
+        opacity: 0;
+        transform: translateX(-18px) scale(0.992);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes floatGentle {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .float-gentle {
+      animation: floatGentle 5.8s ease-in-out infinite;
+    }
+
+    .plate {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(18px, 2.6vw, 30px) clamp(22px, 3.4vw, 40px);
+    }
+
+    .plate.is-active {
+      display: flex;
+    }
+
+    .plate.is-entering-next {
+      animation: pageFadeNext 0.42s var(--ease) both;
+    }
+
+    .plate.is-entering-prev {
+      animation: pageFadePrev 0.42s var(--ease) both;
+    }
+
+    .plate--dark {
+      color: var(--ink);
+    }
+
+    .plate--light {
+      color: var(--paper-ink);
+    }
+
+    .plate__head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .plate--light .plate__head {
+      border-bottom-color: var(--paper-line);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 4px;
+    }
+
+    .plate--light .eyebrow {
+      color: var(--light-red);
+    }
+
+    .plate__title {
+      margin: 0;
+      font-size: clamp(22px, 2.8vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+    }
+
+    .plate__title em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.14em;
+      color: var(--coral);
+    }
+
+    .plate--light .plate__title em {
+      color: var(--light-red);
+    }
+
+    .plate__sub {
+      margin: 5px 0 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+
+    .plate--light .plate__sub {
+      color: var(--paper-ink);
+      opacity: 0.84;
+    }
+
+    .folio-pill {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: rgba(17, 17, 24, 0.58);
+      color: var(--muted);
+    }
+
+    .plate--light .folio-pill {
+      border-color: var(--paper-line-strong);
+      background: rgba(249, 248, 252, 0.90);
+      color: var(--paper-ink);
+    }
+
+    .plate__body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(22px, 3.8vh, 44px) 0 clamp(18px, 3vh, 34px);
+    }
+
+    .plate__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+
+    .plate--light .plate__foot {
+      border-top-color: var(--paper-line);
+      color: var(--paper-ink);
+      opacity: 0.8;
+    }
+
+    /* ==========================================================================
+       5. SUPERFICIES DE CONTENIDO Y BOTONES
+       ========================================================================== */
+    .panel-dark {
+      background: rgba(17, 17, 24, 0.82);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 18px 22px;
+      backdrop-filter: blur(10px);
+      color: var(--ink);
+    }
+
+    .panel-light {
+      background: var(--paper-elevated);
+      border: 1px solid var(--paper-line);
+      border-radius: var(--radius-card);
+      padding: 18px 22px;
+      backdrop-filter: blur(12px);
+      color: var(--paper-ink);
+      box-shadow: 0 10px 26px rgba(8, 8, 12, 0.12);
+    }
+
+    .panel-light p {
+      line-height: 1.5;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .btn-action {
+      height: 34px;
+      padding: 0 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.10);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+
+    body.is-light-plate .btn-action {
+      background: rgba(249, 248, 252, 0.92);
+      color: var(--paper-ink);
+      border-color: var(--paper-line-strong);
+    }
+
+    .btn-action:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    body.is-light-plate .btn-action:hover:not(:disabled) {
+      background: #ffffff;
+    }
+
+    .btn-action:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-action--red {
+      background-color: var(--red);
+      border-color: rgba(255, 105, 100, 0.5);
+      color: #ffffff;
+    }
+
+    .btn-action--red:hover:not(:disabled) {
+      background-color: var(--red-bright);
+      color: #ffffff;
+    }
+
+    body.is-light-plate .btn-action--red {
+      background-color: var(--light-red);
+      border-color: rgba(235, 28, 30, 0.55);
+      color: #ffffff;
+    }
+
+    body.is-light-plate .btn-action--red:hover:not(:disabled) {
+      background-color: var(--light-red-bright);
+      color: #ffffff;
+    }
+
+    .btn-action--light {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--paper-ink);
+      border-color: var(--paper-line-strong);
+    }
+
+    .btn-action--light:hover:not(:disabled) {
+      background: #ffffff;
+    }
+
+    /* Portada */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+      margin: auto 0;
+    }
+
+    .cover-h1 {
+      margin: 0 0 12px;
+      font-size: clamp(34px, 4.8vw, 56px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    .cover-h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--coral);
+      font-size: 1.08em;
+    }
+
+    .cover-principle {
+      background: rgba(17, 17, 24, 0.84);
+      border: 1px solid var(--line-strong);
+      border-top: 4px solid var(--red);
+      border-radius: var(--radius-card);
+      padding: 19px 21px;
+      backdrop-filter: blur(10px);
+    }
+
+    .cover-principle blockquote {
+      margin: 6px 0 12px;
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+    }
+
+    .cover-meta span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 8.5px;
+      color: var(--coral);
+      letter-spacing: 0.1em;
+    }
+
+    /* Logo specimens */
+    .logo-specimen {
+      border-radius: var(--radius-card);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 165px;
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo-specimen--glass {
+      background: rgba(8, 8, 12, 0.78);
+      color: #ffffff;
+    }
+
+    .logo-specimen--paper {
+      background: rgba(249, 248, 252, 0.94);
+      color: var(--light-red);
+      border-color: var(--paper-line-strong);
+    }
+
+    .logo-specimen--red {
+      background: rgba(217, 22, 24, 0.94);
+      color: #ffffff;
+      border-color: rgba(255, 130, 125, 0.5);
+    }
+
+    .clearspace-box {
+      padding: 12px 18px;
+      border: 1.5px dashed var(--coral);
+      border-radius: 10px;
+      background: rgba(255, 105, 100, 0.08);
+    }
+
+    /* Paleta 75/15/10 con lectura clara de escalones oscuros */
+    .ratio-bar {
+      display: flex;
+      height: 36px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      margin-bottom: 14px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+
+    .ratio-bar>div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .swatches-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .swatch-card {
+      border-radius: 12px;
+      background: rgba(23, 23, 34, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .swatch-card__well {
+      position: relative;
+      height: 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 5px 8px;
+    }
+
+    .swatch-card__depth-tag {
+      font-family: var(--mono);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.45);
+      color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .swatch-card__body {
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .swatch-card__btn {
+      margin-top: 6px;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .swatch-card__btn:hover {
+      background: var(--red);
+      border-color: var(--coral);
+    }
+
+    /* Tipografía Aa */
+    .aa-card {
+      background: rgba(17, 17, 24, 0.90);
+      color: var(--ink);
+      border-radius: var(--radius-card);
+      padding: 19px;
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(8px);
+    }
+
+    .aa-card__glyph {
+      font-size: clamp(58px, 6.8vw, 84px);
+      font-weight: 800;
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+    }
+
+    .aa-card__glyph em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--coral);
+    }
+
+    /* Fotografía 4:3 — comparador Válido vs Evitar con imagen vertical */
+    .crop-compare-card {
+      background: var(--paper-elevated);
+      border: 1px solid var(--paper-line-strong);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      backdrop-filter: blur(12px);
+      color: var(--paper-ink);
+      box-shadow: 0 10px 26px rgba(8, 8, 12, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .crop-compare-card--valid {
+      border-top: 4px solid #159969;
+    }
+
+    .crop-compare-card--avoid {
+      border-top: 4px solid var(--light-red);
+    }
+
+    .ratio-43-box {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--paper-line-strong);
+      background: var(--surface-2);
+      position: relative;
+    }
+
+    .ratio-43-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ratio-43-box img.is-valid-crop {
+      object-position: center 22%;
+    }
+
+    .ratio-43-box img.is-avoid-crop {
+      object-position: center 88%;
+    }
+
+    .crop-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .crop-badge--valid {
+      background: rgba(21, 153, 105, 0.14);
+      color: #0f7650;
+      border: 1px solid rgba(21, 153, 105, 0.35);
+    }
+
+    .crop-badge--avoid {
+      background: rgba(217, 22, 24, 0.12);
+      color: var(--light-red);
+      border: 1px solid rgba(217, 22, 24, 0.32);
+    }
+
+    /* Tarjeta 85.6 × 54 mm centrada en lámina 07 */
+    .card-center-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .card-stage {
+      width: min(490px, 92vw);
+      aspect-ratio: 85.6 / 54;
+      perspective: 1500px;
+    }
+
+    .card-tilt {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      will-change: transform;
+    }
+
+    .card-flip {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .card-flip.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      color: var(--paper-ink);
+      background-color: var(--paper-pure);
+      box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.45),
+        0 20px 42px rgba(0, 0, 0, 0.7),
+        inset 0 0 0 1px rgba(17, 17, 20, 0.08);
+    }
+
+    .card-face::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background-color: var(--card-red);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      opacity: 0.65;
+      mix-blend-mode: multiply;
+      z-index: 2;
+    }
+
+    .raking-light {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      background: radial-gradient(circle 220px at var(--lx, 65%) var(--ly, 25%),
+          rgba(255, 255, 255, 0.36),
+          rgba(255, 255, 255, 0.08) 45%,
+          transparent 100%);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    .deboss-shape {
+      fill: var(--paper-pure-shade);
+      filter: url(#deboss-filter);
+    }
+
+    .ink-red {
+      color: var(--card-red);
+    }
+
+    .front-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      padding: clamp(22px, 5.2%, 32px) clamp(22px, 5.6%, 34px) clamp(18px, 4.6%, 28px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .deboss-mark {
+      position: absolute;
+      right: clamp(18px, 4.6%, 28px);
+      top: 50%;
+      transform: translateY(-48%);
+      width: clamp(106px, 26%, 138px);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.92;
+    }
+
+    .deboss-mark svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: stretch;
+      gap: 11px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo svg {
+      height: 100%;
+      min-height: 26px;
+      max-height: 34px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: clamp(12px, 2.7vw, 15px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-family: var(--mono);
+      font-size: clamp(7.5px, 1.7vw, 9px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .identity-block {
+      max-width: 62%;
+    }
+
+    .identity-name {
+      margin: 0;
+      font-size: clamp(16px, 3.6vw, 21px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .identity-role {
+      margin: 4px 0 0;
+      font-size: clamp(10px, 2.15vw, 12px);
+      color: var(--paper-muted);
+    }
+
+    .bottom-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: clamp(7.5px, 1.7vw, 9px);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--paper-muted);
+    }
+
+    .back-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      padding: clamp(22px, 5.4%, 34px) clamp(22px, 5.4%, 34px);
+      display: grid;
+      grid-template-columns: 0.96fr 1px 1.04fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .back-divider {
+      width: 1px;
+      height: 54%;
+      background-color: rgba(17, 17, 20, 0.12);
+      justify-self: center;
+    }
+
+    .back-statement {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .back-kicker {
+      font-family: var(--mono);
+      font-size: clamp(7.5px, 1.65vw, 9px);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .back-quote {
+      margin: 0;
+      font-size: clamp(12.5px, 2.65vw, 15.5px);
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: -0.015em;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: clamp(8px, 1.8vw, 10px);
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .contact-key {
+      font-family: var(--mono);
+      font-size: clamp(7px, 1.55vw, 8.5px);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .contact-val {
+      font-size: clamp(10px, 2.1vw, 12px);
+      font-weight: 600;
+      color: var(--paper-ink);
+      text-decoration: none;
+      line-height: 1.25;
+    }
+
+    .contact-val--url {
+      font-size: clamp(8.8px, 1.8vw, 10.5px);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .contact-val:hover {
+      color: var(--card-red);
+    }
+
+    /* Lámina 08 · Diseño editorial limpio */
+    .spec-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+    }
+
+    .spec-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .spec-key {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--coral);
+      flex-shrink: 0;
+    }
+
+    .spec-val {
+      color: var(--ink);
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       6. PIE DE NAVEGACIÓN INFERIOR + TOAST
+       ========================================================================== */
+    .footer-pager {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(12px, 2.2vw, 24px) 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .leaf-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .leaf-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    body.is-light-plate .leaf-dot {
+      background: rgba(249, 248, 252, 0.42);
+    }
+
+    .leaf-dot.is-active {
+      width: 22px;
+      border-radius: 999px;
+      background: var(--coral);
+    }
+
+    body.is-light-plate .leaf-dot.is-active {
+      background: var(--light-red-bright);
+    }
+
+    body.is-light-plate #leafCounter {
+      color: #f5f5f9 !important;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      padding: 10px 15px;
+      border-radius: var(--radius-pill);
+      background: #14141e;
+      color: #ffffff;
+      border: 1px solid rgba(255, 105, 100, 0.55);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.22s var(--ease);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1120px) {
+      .topbar {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 1020px) {
+
+      .cover-grid,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .swatches-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .swatches-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- FILTRO SVG DE GOLPE SECO PARA LA TARJETA DE LA LÁMINA 07 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="deboss-filter" x="-15%" y="-15%" width="130%" height="130%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="blur" />
+        <feOffset in="blur" dx="-1.4" dy="-1.4" result="darkOffset" />
+        <feFlood flood-color="rgba(17, 17, 20, 0.32)" result="darkColor" />
+        <feComposite in="darkColor" in2="darkOffset" operator="in" result="darkShadow" />
+
+        <feOffset in="blur" dx="1.5" dy="1.5" result="lightOffset" />
+        <feFlood flood-color="rgba(255, 255, 255, 0.96)" result="lightColor" />
+        <feComposite in="lightColor" in2="lightOffset" operator="in" result="lightHighlight" />
+
+        <feMerge>
+          <feMergeNode in="darkShadow" />
+          <feMergeNode in="lightHighlight" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- CAPA FOTOGRÁFICA A PANTALLA COMPLETA QUE CAMBIA Y SE FUNDE POR LÁMINA -->
+  <div id="bg-photo-layer" aria-hidden="true">
+    <div class="bg-photo-slide is-current" data-bg-index="0"
+      style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1800&q=85'); background-position: center 45%;">
+    </div>
+    <div class="bg-photo-slide" data-bg-index="1"
+      style="background-image: url('https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=1800&q=85'); background-position: center 40%;">
+    </div>
+    <div class="bg-photo-slide" data-bg-index="2"
+      style="background-image: url('https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=1800&q=85'); background-position: center 48%;">
+    </div>
+    <div class="bg-photo-slide" data-bg-index="3"
+      style="background-image: url('https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=1800&q=85'); background-position: center 42%;">
+    </div>
+    <div class="bg-photo-slide" data-bg-index="4"
+      style="background-image: url('https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=1800&q=85'); background-position: center 50%;">
+    </div>
+    <div class="bg-photo-slide" data-bg-index="5"
+      style="background-image: url('https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=1800&q=85'); background-position: center 45%;">
+    </div>
+    <div class="bg-photo-slide" data-bg-index="6"
+      style="background-image: url('https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1800&q=85'); background-position: center 45%;">
+    </div>
+    <div class="bg-photo-slide" data-bg-index="7"
+      style="background-image: url('https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1800&q=85'); background-position: center 45%;">
+    </div>
+    <div class="bg-photo-slide" data-bg-index="8"
+      style="background-image: url('https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=1800&q=85'); background-position: center 45%;">
+    </div>
+    <div class="bg-photo-blend"></div>
+  </div>
+
+  <!-- CABECERA CON MARCA SUELTA Y SELECTOR DE LÁMINAS (00..08) -->
+  <header class="topbar">
+    <button type="button" class="brand-trigger" id="brandHomeBtn" aria-label="Ir a la Portada 00"></button>
+
+    <nav class="plate-tabs" id="plateTabs" aria-label="Láminas del libro">
+      <button type="button" class="plate-tab is-active" data-plate="0"><span class="plate-tab__idx">00</span>
+        Portada</button>
+      <button type="button" class="plate-tab" data-plate="1"><span class="plate-tab__idx">01</span> Marca &amp;
+        Voz</button>
+      <button type="button" class="plate-tab" data-plate="2"><span class="plate-tab__idx">02</span> Logotipo &amp;
+        Área</button>
+      <button type="button" class="plate-tab" data-plate="3"><span class="plate-tab__idx">03</span> Do &amp;
+        Don't</button>
+      <button type="button" class="plate-tab" data-plate="4"><span class="plate-tab__idx">04</span> Paleta
+        75/15/10</button>
+      <button type="button" class="plate-tab" data-plate="5"><span class="plate-tab__idx">05</span> Tipografía
+        Aa</button>
+      <button type="button" class="plate-tab" data-plate="6"><span class="plate-tab__idx">06</span> Fotografía
+        4:3</button>
+      <button type="button" class="plate-tab" data-plate="7"><span class="plate-tab__idx">07</span> Tarjeta</button>
+      <button type="button" class="plate-tab" data-plate="8"><span class="plate-tab__idx">08</span> Cierre</button>
+    </nav>
+  </header>
+
+  <!-- ESCENARIO EDITORIAL DE LÁMINA ÚNICA -->
+  <main class="book-stage" id="bookStage">
+    <div class="book-sheet" id="bookSheet">
+      <!-- 00 · PORTADA -->
+      <section class="plate plate--dark is-active" data-plate="0" aria-label="00 Portada">
+        <div class="plate__head">
+          <div id="coverBrandSlot"></div>
+          <span class="folio-pill">LÁMINA 00 / 08 · PORTADA</span>
+        </div>
+
+        <div class="plate__body">
+          <div class="cover-grid">
+            <div>
+              <span class="eyebrow">BRAND BOOK &amp; DESIGN SYSTEM · LIBRO DE LÁMINAS</span>
+              <h1 class="cover-h1">Claridad real y <em>criterio de margen.</em></h1>
+              <p style="margin:0 0 18px;font-size:13.5px;line-height:1.55;color:#e4e4f0;max-width:52ch;">
+                Edición fragmentada en láminas independientes con transición suave de hoja, fotografía de fondo
+                específica por apartado y reglas listas para aplicar en web, retail y gestión.
+              </p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-action btn-action--red" data-go-plate="1">Abrir 01 · Marca &amp; Voz
+                  →</button>
+                <button type="button" class="btn-action" data-go-plate="2">Logotipo &amp; Área</button>
+                <button type="button" class="btn-action" data-go-plate="4">Paleta 75/15/10</button>
+              </div>
+            </div>
+
+            <aside class="cover-principle float-gentle" aria-label="Principio rector">
+              <span class="eyebrow">PRINCIPIO RECTOR</span>
+              <blockquote>«Menos ruido y métricas de vanidad. Más margen, utilidad y claridad real.»</blockquote>
+              <div class="cover-meta">
+                <div><span>TRAYECTORIA</span><strong>Desde 1984 · Andalucía</strong></div>
+                <div><span>REPARTO</span><strong>75% · 15% · 10%</strong></div>
+                <div><span>TIPOGRAFÍA</span><strong>Jakarta · Serif · Mono</strong></div>
+                <div><span>FORMATO</span><strong>9 Láminas · Hoja Única</strong></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="plate__foot">
+          <span>MAS ZAPATILLAS / MAS ZAPATILLAS GROUP</span>
+          <span>USA ← / → PARA PASAR HOJA</span>
+        </div>
+      </section>
+
+      <!-- 01 · MARCA & VOZ -->
+      <section class="plate plate--light" data-plate="1" aria-label="01 Marca y Voz">
+        <div class="plate__head">
+          <div>
+            <span class="eyebrow">01 · POSICIONAMIENTO Y TONO</span>
+            <h2 class="plate__title">Marca &amp; <em>Voz</em></h2>
+            <p class="plate__sub">Calzado deportivo, moda urbana y equipamiento atlético desde 1984 en Andalucía con
+              rigor operativo.</p>
+          </div>
+          <span class="folio-pill">LÁMINA 01 / 08</span>
+        </div>
+
+        <div class="plate__body">
+          <div class="grid-3" style="margin-bottom:14px;">
+            <div class="panel-light float-gentle">
+              <span class="eyebrow">PROPÓSITO</span>
+              <h3 style="margin:0 0 5px;font-size:15px;font-weight:800;">Utilidad y criterio real</h3>
+              <p style="margin:0;font-size:12px;color:var(--paper-muted);">Selección reconocible, stock transparente y
+                flujos claros en tienda y gestión.</p>
+            </div>
+            <div class="panel-light">
+              <span class="eyebrow">PERSONALIDAD</span>
+              <h3 style="margin:0 0 5px;font-size:15px;font-weight:800;">Directa y resolutiva</h3>
+              <p style="margin:0;font-size:12px;color:var(--paper-muted);">Moderna, segura y cercana; sin reclamos
+                vacíos ni tecnicismos innecesarios.</p>
+            </div>
+            <div class="panel-light float-gentle">
+              <span class="eyebrow">NOMENCLATURA</span>
+              <h3 style="margin:0 0 5px;font-size:15px;font-weight:800;">Unidades y formatos fijos</h3>
+              <p style="margin:0;font-size:12px;color:var(--paper-muted);">Cantidades en <code>und</code>, precios en
+                <code>180,00 €</code> y estados trazables.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel-light">
+            <div class="grid-3" style="gap:12px;font-size:12px;line-height:1.45;">
+              <div><strong>Catálogo y rebajas:</strong> muestra marca, modelo, stock (<code>14 und</code>), precio
+                vigente y precio tachado real.</div>
+              <div><strong>Tesorería y ventas:</strong> indica fecha, referencia/factura, concepto, unidades, importe y
+                estado actual.</div>
+              <div><strong>Coherencia de canal:</strong> alinea tarjeta de visita, web y perfil profesional sin
+                contradicciones.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plate__foot">
+          <span>VOZ HONESTA · DATOS VERIFICABLES</span>
+          <span>01 / 08</span>
+        </div>
+      </section>
+
+      <!-- 02 · LOGOTIPO & ÁREA -->
+      <section class="plate plate--dark" data-plate="2" aria-label="02 Logotipo y Área">
+        <div class="plate__head">
+          <div>
+            <span class="eyebrow">02 · IDENTIDAD GRÁFICA</span>
+            <h2 class="plate__title">Logotipo &amp; <em>Área de resguardo</em></h2>
+            <p class="plate__sub">Emblema oficial de Mas Zapatillas con proporción fija; resguardo mínimo del 25% de su
+              altura.</p>
+          </div>
+          <span class="folio-pill">LÁMINA 02 / 08</span>
+        </div>
+
+        <div class="plate__body">
+          <div class="grid-3">
+            <div class="logo-specimen logo-specimen--glass float-gentle">
+              <div class="clearspace-box" id="logoSlotClearspace"></div>
+              <span style="font-family:var(--mono);font-size:9.5px;color:var(--coral);">RESGUARDO ≥ 25% · SOBRE FONDO
+                OSCURO</span>
+            </div>
+
+            <div class="logo-specimen logo-specimen--paper">
+              <div id="logoSlotRed"></div>
+              <span style="font-family:var(--mono);font-size:9.5px;color:var(--paper-muted);">ROJO CORPORATIVO
+                #D91618</span>
+            </div>
+
+            <div class="logo-specimen logo-specimen--red float-gentle">
+              <div id="logoSlotWhiteOnRed"></div>
+              <span style="font-family:var(--mono);font-size:9.5px;color:#ffe6e5;">BLANCO SÓLIDO SOBRE #D91618</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="plate__foot">
+          <span>MÍNIMO · 18PX PANTALLA / 8MM IMPRESIÓN</span>
+          <span>02 / 08</span>
+        </div>
+      </section>
+
+      <!-- 03 · DO & DON'T -->
+      <section class="plate plate--light" data-plate="3" aria-label="03 Do y Don't">
+        <div class="plate__head">
+          <div>
+            <span class="eyebrow">03 · REGLAS DE EJECUCIÓN</span>
+            <h2 class="plate__title">Do &amp; <em>Don't</em></h2>
+            <p class="plate__sub">Criterios de control para evitar deformaciones, bajo contraste o ambigüedad comercial
+              en cada lámina.</p>
+          </div>
+          <span class="folio-pill">LÁMINA 03 / 08</span>
+        </div>
+
+        <div class="plate__body">
+          <div class="grid-2">
+            <div class="panel-light float-gentle" style="border-top:4px solid #159969;">
+              <span class="eyebrow" style="color:#159969;">DO · SÍ HACER</span>
+              <div id="doLogoSample" style="margin-bottom:8px;"></div>
+              <ul
+                style="margin:0;padding-left:16px;font-size:12px;line-height:1.45;color:var(--paper-muted);display:grid;gap:6px;">
+                <li>Conservar el emblema original sin estirar y el área libre mínima del 25%.</li>
+                <li>Aplicar encuadre <code>4:3</code> con <code>object-fit: cover</code> y punto focal controlado.</li>
+                <li>Priorizar legibilidad, precios reales y datos útiles.</li>
+              </ul>
+            </div>
+
+            <div class="panel-light" style="border-top:4px solid var(--light-red);">
+              <span class="eyebrow">DON'T · NO HACER</span>
+              <div
+                style="margin-bottom:8px;font-family:var(--mono);font-size:10.5px;color:var(--light-red);font-weight:700;transform:skewX(-14deg);">
+                ✕ ESTIRADO · INCLINADO · BAJO CONTRASTE
+              </div>
+              <ul
+                style="margin:0;padding-left:16px;font-size:12px;line-height:1.45;color:var(--paper-muted);display:grid;gap:6px;">
+                <li>No deformar proporciones, rotar libremente ni añadir sombras pesadas.</li>
+                <li>No colocar textos de bajo contraste sobre fondos saturados.</li>
+                <li>No acumular bloques largos ni reclamos engañosos.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="plate__foot">
+          <span>ESTÁNDAR DE CALIDAD · MAS ZAPATILLAS</span>
+          <span>03 / 08</span>
+        </div>
+      </section>
+
+      <!-- 04 · PALETA 75/15/10 -->
+      <section class="plate plate--dark" data-plate="4" aria-label="04 Paleta 75/15/10">
+        <div class="plate__head">
+          <div>
+            <span class="eyebrow">04 · TOKENS CROMÁTICOS Y PROPORCIÓN</span>
+            <h2 class="plate__title">Paleta &amp; <em>75 / 15 / 10</em></h2>
+            <p class="plate__sub">Haz clic en cualquier muestra para copiar su código HEX exacto. Los tonos oscuros
+              incluyen su escalón de profundidad para distinguirlos con claridad.</p>
+          </div>
+          <span class="folio-pill">LÁMINA 04 / 08</span>
+        </div>
+
+        <div class="plate__body">
+          <div class="ratio-bar" aria-label="Proporción 75 neutros, 15 texto y 10 foco">
+            <div style="width:75%;background:rgba(17,17,24,0.88);color:#f5f5f9;">~75% FONDOS Y SUPERFICIES</div>
+            <div style="width:15%;background:rgba(43,43,61,0.92);color:#e6e6f4;">~15% TEXTO</div>
+            <div style="width:10%;background:var(--red);color:#ffffff;">~10% FOCO</div>
+          </div>
+          <div class="swatches-grid" id="swatchesGrid"></div>
+        </div>
+
+        <div class="plate__foot">
+          <span>--BG · --SURFACE · --SURFACE-2 · --RED · --CORAL · --MINT · --AMBER</span>
+          <span>04 / 08</span>
+        </div>
+      </section>
+
+      <!-- 05 · TIPOGRAFÍA AA -->
+      <section class="plate plate--light" data-plate="5" aria-label="05 Tipografía Aa">
+        <div class="plate__head">
+          <div>
+            <span class="eyebrow">05 · JERARQUÍA TIPOGRÁFICA</span>
+            <h2 class="plate__title">Tipografía <em>Aa</em></h2>
+            <p class="plate__sub">Plus Jakarta Sans (display y cuerpo), Instrument Serif italic (énfasis editorial) y
+              JetBrains Mono (etiquetas y cifras).</p>
+          </div>
+          <span class="folio-pill">LÁMINA 05 / 08</span>
+        </div>
+
+        <div class="plate__body">
+          <div class="grid-2" style="grid-template-columns:0.8fr 1.2fr;align-items:stretch;">
+            <div class="aa-card float-gentle">
+              <span class="eyebrow">MUESTRA AA</span>
+              <div class="aa-card__glyph" aria-hidden="true">Aa<em>Aa</em></div>
+              <div style="font-size:11.5px;color:var(--muted);line-height:1.45;">
+                <strong style="color:#ffffff;">Escala y radios:</strong> H1 <code>32px–48px</code> (<code>20pt</code>
+                doc), H2 <code>18px–24px</code>, píldoras <code>999px</code>.
+              </div>
+            </div>
+
+            <div style="display:grid;gap:12px;">
+              <div class="panel-light">
+                <div
+                  style="font-family:var(--mono);font-size:9px;color:var(--light-red);font-weight:700;margin-bottom:3px;">
+                  H1 · PLUS JAKARTA 800 + INSTRUMENT SERIF ITALIC</div>
+                <div style="font-size:24px;font-weight:800;letter-spacing:-0.03em;line-height:1.08;">
+                  Rendimiento urbano con <span
+                    style="font-family:var(--serif);font-style:italic;font-weight:400;color:var(--light-red);font-size:1.15em;">claridad
+                    real.</span>
+                </div>
+              </div>
+
+              <div class="panel-light">
+                <div
+                  style="font-family:var(--mono);font-size:9px;color:var(--light-red);font-weight:700;margin-bottom:3px;">
+                  H2 · BORDE IZQUIERDO 3.5PX #D91618</div>
+                <div style="font-size:17px;font-weight:800;border-left:3.5px solid var(--light-red);padding-left:10px;">
+                  Catálogo activo y control de stock</div>
+              </div>
+
+              <div class="panel-light"
+                style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span
+                  style="font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:0.12em;color:var(--light-red);">OFERTA
+                  REAL · 14 UND</span>
+                <span style="font-family:var(--mono);font-size:14.5px;font-weight:800;">180,00 € <s
+                    style="color:var(--paper-muted);font-size:11.5px;">210,00 €</s></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plate__foot">
+          <span>CUERPO · 13PX–14PX (11PT DOC) · INTERLÍNEA 1.5</span>
+          <span>05 / 08</span>
+        </div>
+      </section>
+
+      <!-- 06 · FOTOGRAFÍA 4:3 -->
+      <section class="plate plate--light" data-plate="6" aria-label="06 Fotografía 4:3">
+        <div class="plate__head">
+          <div>
+            <span class="eyebrow">06 · ENCUADRE DE PRODUCTO</span>
+            <h2 class="plate__title">Fotografía <em>4:3</em></h2>
+            <p class="plate__sub">En miniaturas <code>4:3</code> con <code>object-fit: cover</code>, el punto focal
+              determina qué parte del producto se conserva y cuál se recorta.</p>
+          </div>
+          <span class="folio-pill">LÁMINA 06 / 08</span>
+        </div>
+
+        <div class="plate__body">
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="crop-compare-card crop-compare-card--valid float-gentle">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span class="crop-badge crop-badge--valid">✓ Encuadre válido</span>
+                <code style="font-size:10px;color:var(--paper-muted);">object-position: center 22%</code>
+              </div>
+              <div class="ratio-43-box">
+                <img class="is-valid-crop"
+                  src="https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=1400&q=85"
+                  alt="Ejemplo de encuadre 4:3 válido con punto focal superior" />
+              </div>
+              <p style="margin:0;font-size:12px;color:var(--paper-muted);">
+                <strong>Utilidad:</strong> prioriza la parte superior y estructura principal del producto dentro de un
+                marco apaisado <code>4:3</code> sin perder detalles clave.
+              </p>
+            </div>
+
+            <div class="crop-compare-card crop-compare-card--avoid">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span class="crop-badge crop-badge--avoid">✕ Evitar en 4:3</span>
+                <code style="font-size:10px;color:var(--paper-muted);">object-position: center 88%</code>
+              </div>
+              <div class="ratio-43-box">
+                <img class="is-avoid-crop"
+                  src="https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=1400&q=85"
+                  alt="Ejemplo de encuadre 4:3 bajo desplazado hacia el borde inferior" />
+              </div>
+              <p style="margin:0;font-size:12px;color:var(--paper-muted);">
+                <strong>Problema:</strong> llevar el foco abajo recorta la zona superior del artículo y deja demasiado
+                peso visual en el borde inferior del marco.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="plate__foot">
+          <span>OBJECT-FIT: COVER · PUNTO FOCAL CONTROLADO</span>
+          <span>06 / 08</span>
+        </div>
+      </section>
+
+      <!-- 07 · TARJETA CENTRADA -->
+      <section class="plate plate--dark" data-plate="7" aria-label="07 Tarjeta">
+        <div class="plate__head">
+          <div>
+            <span class="eyebrow">07 · PIEZA CORPORATIVA</span>
+            <h2 class="plate__title">Tarjeta de <em>contacto</em></h2>
+            <p class="plate__sub">Formato estándar <code>85,6 × 54 mm</code> con barra superior <code>#d4191a</code>,
+              golpe seco y textura de papel.</p>
+          </div>
+          <span class="folio-pill">LÁMINA 07 / 08</span>
+        </div>
+
+        <div class="plate__body">
+          <div class="card-center-wrap">
+            <div class="card-stage" id="cardStage">
+              <div class="card-tilt" id="cardTilt">
+                <div class="card-flip" id="cardFlip" title="Haz clic para girar la tarjeta">
+                  <div class="raking-light" id="rakingLight"></div>
+
+                  <!-- ANVERSO -->
+                  <section class="card-face card-front" aria-label="Anverso de la tarjeta">
+                    <img class="paper-grain" alt="" aria-hidden="true">
+
+                    <div class="deboss-mark" aria-hidden="true">
+                      <svg viewBox="10 66 178 70">
+                        <path class="deboss-shape"
+                          d="M57 71h18l10 37 22-31V71l19 1 9 36 23-37h18l7 29-20-3-19 34h-21l2-8-5-2-7-25-20 35H74L62 96l-19 35H22l-7-29h17l4 6z" />
+                      </svg>
+                    </div>
+
+                    <div class="front-content">
+                      <div class="brand-row">
+                        <div class="brand-logo" aria-hidden="true">
+                          <svg viewBox="10 66 178 70">
+                            <path fill="#d4191a"
+                              d="M57 71h18l10 37 22-31V71l19 1 9 36 23-37h18l7 29-20-3-19 34h-21l2-8-5-2-7-25-20 35H74L62 96l-19 35H22l-7-29h17l4 6z" />
+                          </svg>
+                        </div>
+                        <div class="brand-copy">
+                          <h3 class="brand-name">Mas Zapatillas Group</h3>
+                          <p class="brand-sub ink-red">Paid Media · CRO · Crecimiento</p>
+                        </div>
+                      </div>
+
+                      <div class="identity-block">
+                        <p class="identity-name">Verónica Fueyo</p>
+                        <p class="identity-role">Captación, conversión y rendimiento en e-commerce</p>
+                      </div>
+
+                      <div class="bottom-line">
+                        <span>Cádiz · ES</span>
+                        <span class="ink-red">Desde 1984</span>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- REVERSO -->
+                  <section class="card-face card-back" aria-label="Reverso de la tarjeta">
+                    <img class="paper-grain" alt="" aria-hidden="true">
+
+                    <div class="back-content">
+                      <div class="back-statement">
+                        <div class="back-kicker ink-red">Enfoque</div>
+                        <p class="back-quote">Menos ruido y métricas de vanidad. Más margen y ventas reales.</p>
+                      </div>
+
+                      <div class="back-divider" aria-hidden="true"></div>
+
+                      <ul class="contact-list">
+                        <li class="contact-item">
+                          <span class="contact-key ink-red">Tel</span>
+                          <a class="contact-val" href="tel:+34600123456">+34 600 123 456</a>
+                        </li>
+                        <li class="contact-item">
+                          <span class="contact-key ink-red">Web</span>
+                          <a class="contact-val" href="https://maszapatillas.com" target="_blank"
+                            rel="noopener">maszapatillas.com</a>
+                        </li>
+                        <li class="contact-item">
+                          <span class="contact-key ink-red">LinkedIn</span>
+                          <a class="contact-val contact-val--url"
+                            href="https://www.linkedin.com/company/maszapatillas-group/" target="_blank"
+                            rel="noopener">linkedin.com/company/maszapatillas-group</a>
+                        </li>
+                      </ul>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn-action" id="flipCardBtn">Girar anverso / reverso (85,6 × 54 mm)</button>
+          </div>
+        </div>
+
+        <div class="plate__foot">
+          <span>FORMATO ESTÁNDAR · 85,6 × 54 MM</span>
+          <span>07 / 08</span>
+        </div>
+      </section>
+
+      <!-- 08 · CIERRE Y ESPECIFICACIONES -->
+      <section class="plate plate--dark" data-plate="8" aria-label="08 Cierre">
+        <div class="plate__head">
+          <div>
+            <span class="eyebrow">08 · SÍNTESIS DE SISTEMA</span>
+            <h2 class="plate__title">Criterio de <em>aplicación</em></h2>
+            <p class="plate__sub">Resumen operativo de proporciones, tipografía y comportamiento adaptable del
+              sistema.</p>
+          </div>
+          <span class="folio-pill">LÁMINA 08 / 08</span>
+        </div>
+
+        <div class="plate__body">
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div class="panel-dark">
+              <span class="eyebrow">ESPECIFICACIONES BASE</span>
+              <div class="spec-row">
+                <span class="spec-key">Proporción</span>
+                <span class="spec-val">75% neutros · 15% texto · 10% rojo de foco</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Tipografía</span>
+                <span class="spec-val">Plus Jakarta Sans · Instrument Serif · JetBrains Mono</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Rejilla</span>
+                <span class="spec-val">4 columnas escritorio · 2 en ≤1020px · 1 en ≤600px</span>
+              </div>
+            </div>
+
+            <div class="panel-dark">
+              <span class="eyebrow">REGLAS DE INTERFAZ</span>
+              <div class="spec-row">
+                <span class="spec-key">Movimiento</span>
+                <span class="spec-val">Transiciones suaves de <code>180ms–350ms</code></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Imágenes</span>
+                <span class="spec-val">Relación <code>4:3</code> limpia y carga diferida</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Accesibilidad</span>
+                <span class="spec-val">Contraste legible, <code>aria-live</code> y teclado</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-dark"
+            style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <span style="font-size:12.5px;color:var(--muted);">Sistema listo para desplegar en nuevas piezas o
+              herramientas de Mas Zapatillas.</span>
+            <button type="button" class="btn-action btn-action--red" data-go-plate="0">Volver a 00 · Portada</button>
+          </div>
+        </div>
+
+        <div class="plate__foot">
+          <span>MAS ZAPATILLAS · BRAND BOOK &amp; DESIGN SYSTEM</span>
+          <span>08 / 08</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- PIE DE NAVEGACIÓN DE HOJAS -->
+  <footer class="footer-pager" aria-label="Pasar hojas del libro">
+    <button type="button" class="btn-action" id="prevLeafBtn" disabled>← Hoja anterior</button>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <span id="leafCounter" style="font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--muted);">
+        Lámina 00 de 08 · 00 · Portada
+      </span>
+      <div class="leaf-dots" id="leafDots"></div>
+    </div>
+    <button type="button" class="btn-action btn-action--red" id="nextLeafBtn">Hoja siguiente →</button>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      function renderBrandMark(options) {
+        const opts = Object.assign(
+          {
+            variant: "white",
+            height: 20,
+            title: "Mas Zapatillas",
+            subtitle: "ESPACIO DE TRABAJO",
+            showText: true
+          },
+          options || {}
+        );
+
+        const markColor =
+          opts.variant === "red"
+            ? "#d91618"
+            : opts.variant === "coral"
+              ? "#ff6964"
+              : opts.variant === "dark"
+                ? "#08080c"
+                : "#ffffff";
+
+        const textColor =
+          opts.variant === "red"
+            ? "#111118"
+            : opts.variant === "dark"
+              ? "#08080c"
+              : "#ffffff";
+
+        const subColor =
+          opts.variant === "red"
+            ? "#d91618"
+            : opts.variant === "coral"
+              ? "#ff6964"
+              : opts.variant === "dark"
+                ? "#3b3b4f"
+                : "#c4c4d8";
+
+        const svgHeight = Number(opts.height) || 20;
+        const svgWidth = Math.round(svgHeight * (182 / 70));
+
+        const svgMarkup = `
+          <svg class="brand-mark__svg" width="${svgWidth}" height="${svgHeight}" viewBox="12 65 182 70" preserveAspectRatio="xMidYMid meet" fill="none" role="img" aria-label="Marca Mas Zapatillas">
+            <path
+              d="M57 71h18l10 37 22-31V71l19 1 9 36 23-37h18l7 29-20-3-19 34h-21l2-8-5-2-7-25-20 35H74L62 96l-19 35H22l-7-29h17l4 6z"
+              fill="${markColor}"
+            />
+          </svg>
+        `;
+
+        if (!opts.showText) {
+          return `<span class="brand-mark">${svgMarkup}</span>`;
+        }
+
+        const fontSize = Math.max(13, Math.round(svgHeight * 0.7));
+        return `
+          <span class="brand-mark" style="color:${textColor}">
+            ${svgMarkup}
+            <span class="brand-mark__copy">
+              <span class="brand-mark__title" style="font-size:${fontSize}px">${opts.title}</span>
+              ${opts.subtitle ? `<span class="brand-mark__sub" style="color:${subColor}">${opts.subtitle}</span>` : ""}
+            </span>
+          </span>
+        `;
+      }
+
+      function syncHeaderBrand() {
+        const isLight = currentLeaf === 1 || currentLeaf === 3 || currentLeaf === 5 || currentLeaf === 6;
+        document.getElementById("brandHomeBtn").innerHTML = renderBrandMark({
+          variant: isLight ? "red" : "white",
+          height: 20,
+          title: "Mas Zapatillas",
+          subtitle: "ESPACIO DE TRABAJO"
+        });
+      }
+
+      document.getElementById("coverBrandSlot").innerHTML = renderBrandMark({
+        variant: "white",
+        height: 20,
+        title: "Mas Zapatillas",
+        subtitle: "MAS ZAPATILLAS GROUP · DESDE 1984"
+      });
+
+      document.getElementById("logoSlotClearspace").innerHTML = renderBrandMark({
+        variant: "white",
+        height: 22,
+        title: "Mas Zapatillas",
+        subtitle: "RESGUARDO 25%"
+      });
+
+      document.getElementById("logoSlotRed").innerHTML = renderBrandMark({
+        variant: "red",
+        height: 24,
+        title: "Mas Zapatillas",
+        subtitle: "ROJO CORPORATIVO"
+      });
+
+      document.getElementById("logoSlotWhiteOnRed").innerHTML = renderBrandMark({
+        variant: "white",
+        height: 24,
+        title: "Mas Zapatillas",
+        subtitle: "SOBRE ROJO #D91618"
+      });
+
+      document.getElementById("doLogoSample").innerHTML = renderBrandMark({
+        variant: "red",
+        height: 18,
+        title: "Mas Zapatillas",
+        subtitle: "USO CORRECTO"
+      });
+
+      function createPurePaperTexture() {
+        const c = document.createElement("canvas");
+        c.width = 520;
+        c.height = 328;
+        const ctx = c.getContext("2d");
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        for (let i = 0; i < 3800; i++) {
+          const x = Math.random() * c.width;
+          const y = Math.random() * c.height;
+          const r = Math.random() * 1.05 + 0.2;
+          const dark = Math.random() > 0.45;
+          ctx.fillStyle = dark
+            ? `rgba(25, 25, 30, ${Math.random() * 0.05 + 0.01})`
+            : `rgba(255, 255, 255, ${Math.random() * 0.25 + 0.08})`;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.lineWidth = 0.6;
+        for (let i = 0; i < 240; i++) {
+          const x = Math.random() * c.width;
+          const y = Math.random() * c.height;
+          const len = Math.random() * 9 + 4;
+          const ang = Math.random() * Math.PI * 2;
+          const bend = (Math.random() - 0.5) * 3.5;
+          ctx.strokeStyle = Math.random() > 0.5
+            ? `rgba(25, 25, 30, ${Math.random() * 0.04 + 0.012})`
+            : `rgba(255, 255, 255, ${Math.random() * 0.2 + 0.06})`;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.quadraticCurveTo(
+            x + Math.cos(ang) * len * 0.5 - Math.sin(ang) * bend,
+            y + Math.sin(ang) * len * 0.5 + Math.cos(ang) * bend,
+            x + Math.cos(ang) * len,
+            y + Math.sin(ang) * len
+          );
+          ctx.stroke();
+        }
+
+        return c.toDataURL("image/png");
+      }
+
+      const grainUrl = createPurePaperTexture();
+      document.querySelectorAll(".paper-grain").forEach((img) => {
+        img.src = grainUrl;
+      });
+
+      const PLATE_LABELS = [
+        "00 · Portada",
+        "01 · Marca & Voz",
+        "02 · Logotipo & Área",
+        "03 · Do & Don't",
+        "04 · Paleta 75/15/10",
+        "05 · Tipografía Aa",
+        "06 · Fotografía 4:3",
+        "07 · Tarjeta",
+        "08 · Cierre"
+      ];
+
+      const LIGHT_PLATES = new Set([1, 3, 5, 6]);
+
+      const TOKENS = [
+        { token: "--bg", hex: "#08080c", role: "Base oscuro", depth: "ESCALÓN 1 · ABISMO" },
+        { token: "--surface", hex: "#111118", role: "Superficie 1", depth: "ESCALÓN 2 · CARBÓN" },
+        { token: "--surface-2", hex: "#171722", role: "Superficie 2", depth: "ESCALÓN 3 · PIZARRA" },
+        { token: "--ink", hex: "#f5f5f9", role: "Texto oscuro", depth: "ALTA LUZ" },
+        { token: "--muted", hex: "#b4b4c8", role: "Texto apoyo", depth: "APOYO" },
+        { token: "--red", hex: "#c11718", role: "Rojo marca", depth: "FOCO 10%" },
+        { token: "--red-bright", hex: "#e01d1f", role: "Rojo hover", depth: "INTERACTIVO" },
+        { token: "--coral", hex: "#ff6964", role: "Acento coral", depth: "RESALTADO" },
+        { token: "--mint", hex: "#38d399", role: "Cobrado", depth: "ESTADO OK" },
+        { token: "--amber", hex: "#fbbf24", role: "Próximo", depth: "AVISO" }
+      ];
+
+      let currentLeaf = 0;
+      let isBackCard = false;
+
+      const plates = Array.from(document.querySelectorAll(".plate"));
+      const bgSlides = Array.from(document.querySelectorAll(".bg-photo-slide"));
+      const tabs = Array.from(document.querySelectorAll(".plate-tab"));
+      const prevLeafBtn = document.getElementById("prevLeafBtn");
+      const nextLeafBtn = document.getElementById("nextLeafBtn");
+      const leafCounterEl = document.getElementById("leafCounter");
+      const leafDotsEl = document.getElementById("leafDots");
+      const toastEl = document.getElementById("toast");
+
+      function showToast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.add("is-visible");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toastEl.classList.remove("is-visible"), 1800);
+      }
+
+      function copyText(text, msg) {
+        const fallback = () => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(msg);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      leafDotsEl.innerHTML = PLATE_LABELS.map(
+        (label, idx) => `<button type="button" class="leaf-dot ${idx === 0 ? "is-active" : ""}" data-dot="${idx}" aria-label="Ir a ${label}"></button>`
+      ).join("");
+      const dots = Array.from(leafDotsEl.querySelectorAll(".leaf-dot"));
+
+      function goToLeaf(targetIndex, explicitDir) {
+        const clamped = Math.max(0, Math.min(plates.length - 1, targetIndex));
+        if (clamped === currentLeaf) return;
+
+        const dir = explicitDir || (clamped > currentLeaf ? "next" : "prev");
+        currentLeaf = clamped;
+
+        document.body.classList.toggle("is-light-plate", LIGHT_PLATES.has(currentLeaf));
+        syncHeaderBrand();
+
+        bgSlides.forEach((slide, i) => {
+          slide.classList.toggle("is-current", i === currentLeaf);
+        });
+
+        plates.forEach((p, i) => {
+          const active = i === currentLeaf;
+          p.classList.toggle("is-active", active);
+          p.classList.remove("is-entering-next", "is-entering-prev");
+          if (active) {
+            void p.offsetWidth;
+            p.classList.add(dir === "next" ? "is-entering-next" : "is-entering-prev");
+          }
+        });
+
+        tabs.forEach((t, i) => t.classList.toggle("is-active", i === currentLeaf));
+        dots.forEach((d, i) => d.classList.toggle("is-active", i === currentLeaf));
+
+        prevLeafBtn.disabled = currentLeaf === 0;
+        nextLeafBtn.disabled = currentLeaf === plates.length - 1;
+
+        const numStr = String(currentLeaf).padStart(2, "0");
+        leafCounterEl.textContent = `Lámina ${numStr} de 08 · ${PLATE_LABELS[currentLeaf]}`;
+      }
+
+      const swatchesGrid = document.getElementById("swatchesGrid");
+      swatchesGrid.innerHTML = TOKENS.map(
+        (t) => `
+          <div class="swatch-card">
+            <div class="swatch-card__well" style="background:${t.hex}">
+              <span class="swatch-card__depth-tag">${t.depth}</span>
+            </div>
+            <div class="swatch-card__body">
+              <span style="font-family:var(--mono);font-size:9px;color:var(--coral);font-weight:700;">${t.token}</span>
+              <strong style="font-family:var(--mono);font-size:10.5px;">${t.hex.toUpperCase()}</strong>
+              <span style="font-size:10px;color:var(--muted);">${t.role}</span>
+              <button type="button" class="swatch-card__btn" data-copy-hex="${t.hex}">Copiar</button>
+            </div>
+          </div>
+        `
+      ).join("");
+
+      swatchesGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-copy-hex]");
+        if (!btn) return;
+        const hex = btn.dataset.copyHex;
+        copyText(hex, `Copiado ${hex.toUpperCase()}`);
+      });
+
+      const cardStage = document.getElementById("cardStage");
+      const cardTilt = document.getElementById("cardTilt");
+      const cardFlip = document.getElementById("cardFlip");
+      const rakingLight = document.getElementById("rakingLight");
+
+      function flipCard(targetState) {
+        isBackCard = typeof targetState === "boolean" ? targetState : !isBackCard;
+        cardFlip.classList.toggle("is-flipped", isBackCard);
+      }
+
+      cardFlip.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        flipCard();
+      });
+
+      document.getElementById("flipCardBtn").addEventListener("click", () => flipCard());
+
+      cardStage.addEventListener("mousemove", (e) => {
+        const rect = cardStage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        const rotY = (nx - 0.5) * 14;
+        const rotX = (0.5 - ny) * 12;
+
+        cardTilt.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        rakingLight.style.setProperty("--lx", `${(nx * 100).toFixed(1)}%`);
+        rakingLight.style.setProperty("--ly", `${(ny * 100).toFixed(1)}%`);
+      });
+
+      cardStage.addEventListener("mouseleave", () => {
+        cardTilt.style.transform = "rotateX(0deg) rotateY(0deg)";
+        rakingLight.style.setProperty("--lx", "65%");
+        rakingLight.style.setProperty("--ly", "25%");
+      });
+
+      tabs.forEach((t) => t.addEventListener("click", () => goToLeaf(Number(t.dataset.plate))));
+      dots.forEach((d) => d.addEventListener("click", () => goToLeaf(Number(d.dataset.dot))));
+      document.querySelectorAll("[data-go-plate]").forEach((btn) =>
+        btn.addEventListener("click", () => goToLeaf(Number(btn.dataset.goPlate), "next"))
+      );
+      document.getElementById("brandHomeBtn").addEventListener("click", () => goToLeaf(0, "prev"));
+      prevLeafBtn.addEventListener("click", () => goToLeaf(currentLeaf - 1, "prev"));
+      nextLeafBtn.addEventListener("click", () => goToLeaf(currentLeaf + 1, "next"));
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") goToLeaf(currentLeaf + 1, "next");
+        if (e.key === "ArrowLeft") goToLeaf(currentLeaf - 1, "prev");
+      });
+
+      syncHeaderBrand();
+    })();
+  </script>
+</body>
+
+</html>

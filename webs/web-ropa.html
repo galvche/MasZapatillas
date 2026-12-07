@@ -1,0 +1,4363 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mas Zapatillas — Ropa, chándals y zapatillas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: rgba(18, 18, 24, 0.82);
+      --surface-2: rgba(28, 28, 38, 0.9);
+      --surface-3: rgba(38, 38, 52, 0.94);
+      --surface-solid: #111116;
+      --text: #f5f5f8;
+      --muted: #a8a8b8;
+      --line: rgba(255, 255, 255, 0.11);
+      --line-hi: rgba(255, 255, 255, 0.24);
+      --accent: #c11718;
+      --accent-soft: #ff6964;
+      --accent-bg: rgba(193, 23, 24, 0.18);
+      --crimson: #8f0e12;
+      --crimson-soft: #ff7b76;
+      --crimson-bg: rgba(143, 14, 18, 0.24);
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --display: "Syne", "Plus Jakarta Sans", sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+      --mono: "Plus Jakarta Sans", monospace;
+      --max: 1240px;
+      --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-snappy: cubic-bezier(0.2, 0.9, 0.25, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    /* FRANJA SUPERIOR */
+    .top-strip {
+      position: relative;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 clamp(14px, 3vw, 36px);
+      background: #0b0b0f;
+      border-bottom: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .ticker-viewport {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      white-space: nowrap;
+      will-change: transform;
+      animation: tickerScroll 26s linear infinite;
+    }
+
+    .ticker-viewport:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ticker-item em {
+      font-style: normal;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .ticker-sep {
+      color: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    @keyframes tickerScroll {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    /* CABECERA */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 55;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 7, 10, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 clamp(14px, 3vw, 36px);
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand svg {
+      height: 30px;
+      width: auto;
+      color: #fff;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .brand-text small {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-menu>a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-menu>a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    /* BOTONES LIQUID */
+    .liquid-btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition:
+        transform 0.28s var(--ease-snappy),
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.3s var(--ease-glide);
+    }
+
+    .liquid-btn.btn-lg {
+      height: 44px;
+      padding: 0 22px;
+      font-size: 13px;
+    }
+
+    .liquid-btn .liq-label {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .liquid-btn:hover {
+      transform: translate3d(0, -2px, 0) scale(1.015);
+      border-color: rgba(255, 255, 255, 0.42);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .liquid-btn:active {
+      transform: translate3d(0, 0, 0) scale(0.985);
+    }
+
+    .liquid-btn--accent {
+      background: linear-gradient(135deg, #d81b1c, #9e1011);
+      border-color: rgba(255, 130, 126, 0.45);
+    }
+
+    .liquid-btn--accent:hover {
+      background: linear-gradient(135deg, #eb2425, #b41314);
+      box-shadow: 0 12px 26px rgba(193, 23, 24, 0.42);
+    }
+
+    .liquid-btn--crimson {
+      background: rgba(143, 14, 18, 0.34);
+      border-color: rgba(255, 123, 118, 0.38);
+    }
+
+    .liquid-btn--crimson:hover {
+      background: rgba(168, 18, 23, 0.52);
+      border-color: rgba(255, 145, 140, 0.6);
+    }
+
+    /* ESCENARIO FULLBLEED HERO A PANTALLA COMPLETA */
+    .fullbleed-hero-stage {
+      position: relative;
+      overflow: hidden;
+      background: #060608;
+      min-height: calc(100vh - 106px);
+      min-height: calc(100dvh - 106px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .fullbleed-photo-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .fullbleed-photo {
+      position: absolute;
+      inset: -24px;
+      background-size: cover;
+      background-position: 68% 26%;
+      filter: saturate(1.18) contrast(1.04) brightness(1.24);
+      transform: scale(1.045);
+      opacity: 0.88;
+      transition: opacity 1.1s var(--ease-glide);
+      will-change: transform, opacity;
+    }
+
+    .fullbleed-photo.is-switching {
+      opacity: 0.18;
+    }
+
+    .fullbleed-left-blur {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(62%, 820px);
+      backdrop-filter: blur(22px) saturate(1.1);
+      -webkit-backdrop-filter: blur(22px) saturate(1.1);
+      mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
+    }
+
+    .fullbleed-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg,
+          rgba(7, 7, 10, 0.84) 0%,
+          rgba(7, 7, 10, 0.56) 46%,
+          rgba(7, 7, 10, 0.18) 76%,
+          rgba(7, 7, 10, 0.38) 100%),
+        linear-gradient(180deg,
+          rgba(7, 7, 10, 0.26) 0%,
+          rgba(7, 7, 10, 0.05) 48%,
+          rgba(7, 7, 10, 0.86) 100%);
+    }
+
+    .hero-immersive {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--max);
+      margin: auto;
+      padding: clamp(28px, 4.5vh, 52px) clamp(16px, 3vw, 36px) clamp(18px, 2.5vh, 28px);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(24px, 3.4vw, 44px);
+      align-items: center;
+      flex: 1 0 auto;
+    }
+
+    .hero-copy-float {
+      max-width: 560px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(14, 14, 20, 0.68);
+      backdrop-filter: blur(10px);
+      font-size: 11px;
+      font-weight: 600;
+      color: #e6e6f0;
+      margin-bottom: 14px;
+    }
+
+    .hero-badge span {
+      color: var(--accent-soft);
+      font-weight: 800;
+    }
+
+    h1.orbit-title {
+      margin: 0 0 12px;
+      font-size: clamp(40px, 5.4vw, 66px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .editorial-italic {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-copy-float>p {
+      margin: 0 0 20px;
+      font-size: 15px;
+      color: #dcdce8;
+      max-width: 48ch;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ANIMACIONES DE REVELADO */
+    .motion-enter {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      transition:
+        opacity 0.72s var(--ease-glide),
+        transform 0.78s var(--ease-glide);
+      transition-delay: var(--delay, 0ms);
+      will-change: transform, opacity;
+    }
+
+    .motion-enter--left {
+      transform: translate3d(-22px, 0, 0);
+    }
+
+    .motion-enter--scale {
+      transform: translate3d(0, 18px, 0) scale(0.97);
+    }
+
+    .motion-enter.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .orbit-word {
+      display: inline-flex;
+      white-space: nowrap;
+      will-change: transform, opacity, filter;
+    }
+
+    .orbit-char {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(10px);
+      transform: translate3d(0, 10px, 0) scale(0.96);
+      transition:
+        opacity 0.44s var(--ease-glide),
+        filter 0.52s var(--ease-glide),
+        transform 0.48s var(--ease-glide);
+      transition-delay: calc(var(--c, 0) * 28ms);
+      will-change: transform, opacity, filter;
+    }
+
+    .orbit-char.is-revealed {
+      opacity: 1;
+      filter: blur(0);
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .orbit-space {
+      display: inline-block;
+      width: 0.28em;
+    }
+
+    /* TARJETA INTERACTIVA EN ESCENA */
+    .hero-stage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .deck-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: #d4d4e2;
+    }
+
+    .deck-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(16, 16, 22, 0.72);
+      backdrop-filter: blur(8px);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.24s var(--ease-snappy);
+    }
+
+    .mini-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .mini-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent-soft);
+      color: #fff;
+    }
+
+    .floating-showcase:active {
+      cursor: grabbing;
+    }
+
+    .floating-showcase__media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #121218;
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: nowrap;
+    }
+
+    .icon-pill-btn {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(16, 16, 22, 0.72);
+      backdrop-filter: blur(8px);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition:
+        background 0.24s ease,
+        border-color 0.24s ease,
+        transform 0.26s var(--ease-snappy);
+    }
+
+    .icon-pill-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.38);
+      background: rgba(28, 28, 38, 0.88);
+    }
+
+    .icon-pill-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent-soft);
+      color: #fff;
+    }
+
+    .stage-canvas {
+      position: relative;
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+      padding: 8px 0 26px;
+    }
+
+    .floating-showcase {
+      width: min(440px, 100%);
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(14, 14, 20, 0.76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.68);
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      will-change: transform;
+    }
+
+    .floating-showcase__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      opacity: 1;
+      filter: blur(0);
+      transition:
+        opacity 1.05s var(--ease-glide),
+        filter 1.1s var(--ease-glide),
+        transform 1.25s var(--ease-glide);
+    }
+
+    .floating-showcase__media.is-swapping img {
+      opacity: 0;
+      filter: blur(8px);
+      transform: scale(1.025);
+    }
+
+    .floating-showcase__meta {
+      transition: opacity 0.95s var(--ease-glide), filter 1.0s var(--ease-glide);
+    }
+
+    .floating-showcase.is-meta-swapping .floating-showcase__meta {
+      opacity: 0;
+      filter: blur(5px);
+    }
+
+    .pill-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(8, 8, 12, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .floating-showcase__meta {
+      padding: 13px 16px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(180deg, rgba(16, 16, 22, 0.72), rgba(10, 10, 14, 0.92));
+    }
+
+    .floating-showcase__meta small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .floating-showcase__meta strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .floating-showcase__price {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #d0d0e0;
+      white-space: nowrap;
+      opacity: 0.85;
+    }
+
+    /* TIRA RÁPIDA */
+    .quick-strip-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3vw, 36px) clamp(20px, 3vh, 30px);
+    }
+
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .quick-tile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(14, 14, 20, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition:
+        transform 0.3s var(--ease-snappy),
+        border-color 0.25s ease,
+        background 0.25s ease;
+    }
+
+    .quick-tile:hover {
+      transform: translate3d(0, -3px, 0);
+      border-color: rgba(255, 105, 100, 0.55);
+      background: rgba(24, 24, 34, 0.86);
+    }
+
+    .quick-tile__thumb {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 11px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #16161e;
+    }
+
+    .quick-tile__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .quick-tile__meta {
+      min-width: 0;
+    }
+
+    .quick-tile__meta small {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--accent-soft);
+    }
+
+    .quick-tile__meta strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .quick-tile__meta span {
+      font-size: 11.5px;
+      color: #d4d4e2;
+      font-weight: 600;
+    }
+
+    /* LOGOS */
+    .logos-band {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 20px clamp(16px, 3vw, 36px);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logos-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .logos-list {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .logo-chip {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #d4d4e2;
+      opacity: 0.78;
+      transition: opacity 0.22s ease, color 0.22s ease, transform 0.24s var(--ease-snappy);
+    }
+
+    .logo-chip:hover {
+      opacity: 1;
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* SECCIONES */
+    .section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(48px, 6vw, 84px) clamp(16px, 3vw, 36px) 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .kicker {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-soft);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(30px, 4.4vw, 48px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+
+    .section-head p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    /* SPOTLIGHT */
+    .spotlight-box {
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: clamp(18px, 3vw, 30px);
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(20px, 3.5vw, 40px);
+      align-items: center;
+    }
+
+    .spotlight-visual {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: #14141b;
+    }
+
+    .spotlight-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transition: opacity 0.32s var(--ease-glide), transform 0.65s var(--ease-glide);
+    }
+
+    .spotlight-visual.is-fading img {
+      opacity: 0.25;
+      transform: scale(1.03);
+    }
+
+    .spotlight-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .spot-tab {
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.22s var(--ease-snappy);
+    }
+
+    .spot-tab:hover {
+      transform: translateY(-1px);
+      color: var(--text);
+    }
+
+    .spot-tab[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .spotlight-copy h3 {
+      margin: 4px 0 8px;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .spotlight-price {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-family: var(--sans);
+    }
+
+    .spotlight-price strong {
+      font-size: 24px;
+      color: #fff;
+    }
+
+    .spotlight-price del {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .spotlight-copy>p {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      height: 40px;
+      padding: 0 6px;
+    }
+
+    .stepper button {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.2s var(--ease-snappy);
+    }
+
+    .stepper button:hover {
+      transform: scale(1.08);
+      background: var(--accent);
+    }
+
+    .stepper span {
+      min-width: 24px;
+      text-align: center;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hold-action {
+      --hold: 0;
+      position: relative;
+      overflow: hidden;
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 105, 100, 0.52);
+      background: var(--surface-2);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.26s var(--ease-snappy);
+    }
+
+    .hold-action:hover {
+      transform: translateY(-2px);
+    }
+
+    .hold-action::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--accent), #e63935);
+      transform-origin: left center;
+      transform: scaleX(var(--hold));
+      z-index: 0;
+    }
+
+    .hold-action span,
+    .hold-action code {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hold-action code {
+      font-family: var(--sans);
+      font-size: 10px;
+      color: #ffc5c3;
+    }
+
+    /* FILTROS Y CATÁLOGO */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .segmented-wrap {
+      position: relative;
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .segmented-slider {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      height: calc(100% - 8px);
+      border-radius: 999px;
+      background: var(--accent);
+      transition: transform 0.38s var(--ease-glide), width 0.38s var(--ease-glide);
+      z-index: 0;
+    }
+
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      height: 32px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.22s var(--ease-snappy);
+    }
+
+    .seg-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .seg-btn:hover,
+    .seg-btn[aria-pressed="true"] {
+      color: #fff;
+    }
+
+    .search-field {
+      height: 38px;
+      width: min(260px, 100%);
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-field input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .item-card {
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition:
+        transform 0.34s var(--ease-snappy),
+        border-color 0.26s ease,
+        box-shadow 0.34s var(--ease-glide);
+    }
+
+    .item-card:hover {
+      transform: translate3d(0, -5px, 0);
+      border-color: rgba(255, 105, 100, 0.48);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .item-card.is-hidden {
+      display: none;
+    }
+
+    .item-photo {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #14141a;
+      cursor: pointer;
+    }
+
+    .item-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transition: transform 0.6s var(--ease-glide);
+    }
+
+    .item-card:hover .item-photo img {
+      transform: scale(1.07);
+    }
+
+    .item-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+
+    .item-brand {
+      font-family: var(--sans);
+      font-size: 10px;
+      color: var(--accent-soft);
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .item-price {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-family: var(--sans);
+    }
+
+    .item-price strong {
+      font-size: 16px;
+    }
+
+    .item-price del {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .item-actions {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .item-link {
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(193, 23, 24, 0.48);
+      background: var(--accent-bg);
+      color: #ffd9d8;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.24s var(--ease-snappy);
+    }
+
+    .item-link:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .item-quick {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.24s var(--ease-snappy), border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .item-quick:hover {
+      transform: translateY(-1px) scale(1.06);
+      border-color: var(--accent-soft);
+      background: var(--surface-3);
+    }
+
+    /* COLECCIONES BENTO */
+    .bento-cols {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .bento-card {
+      position: relative;
+      min-height: 310px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      isolation: isolate;
+      transition: transform 0.34s var(--ease-snappy), border-color 0.25s ease;
+    }
+
+    .bento-card:hover {
+      transform: translate3d(0, -3px, 0);
+      border-color: rgba(255, 105, 100, 0.48);
+    }
+
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center 22%;
+      opacity: 0.72;
+      filter: saturate(1.16);
+      transition: transform 0.65s var(--ease-glide), opacity 0.4s ease;
+    }
+
+    .bento-card:hover::before {
+      transform: scale(1.06);
+      opacity: 0.88;
+    }
+
+    .bento-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(7, 7, 9, 0.08) 0%, rgba(7, 7, 9, 0.9) 100%);
+    }
+
+    .bento-card:nth-child(1)::before {
+      background-image: url("https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .bento-card:nth-child(2)::before {
+      background-image: url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .bento-card:nth-child(3)::before {
+      background-image: url("https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80");
+    }
+
+    .bento-copy {
+      padding: 22px;
+      transition: transform 0.35s var(--ease-glide);
+    }
+
+    .bento-card:hover .bento-copy {
+      transform: translateY(-3px);
+    }
+
+    .bento-copy small {
+      font-family: var(--sans);
+      font-size: 10px;
+      color: var(--accent-soft);
+    }
+
+    .bento-copy h3 {
+      margin: 4px 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .bento-copy p {
+      margin: 0;
+      font-size: 13px;
+      color: #e6e6f0;
+    }
+
+    /* CTA FINAL */
+    .cta-panel {
+      margin: 64px auto 64px;
+      border-radius: 26px;
+      border: 1px solid var(--line-hi);
+      background:
+        radial-gradient(circle at 85% 20%, rgba(193, 23, 24, 0.34), transparent 48%),
+        var(--surface);
+      padding: clamp(28px, 4vw, 44px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .cta-panel h2 {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .cta-panel p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(12px);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-sheet {
+      width: min(760px, 100%);
+      border-radius: 24px;
+      border: 1px solid var(--line-hi);
+      background: var(--surface-solid);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.32s var(--ease-glide);
+    }
+
+    .modal-overlay.is-open .modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-photo {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      min-height: 270px;
+      overflow: hidden;
+    }
+
+    .modal-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .modal-detail {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* BUSCADOR GLOBAL */
+    .global-search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 310px;
+    }
+
+    .global-search-box {
+      height: 36px;
+      width: 100%;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(18, 18, 25, 0.85);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      transition: border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .global-search-box:focus-within {
+      border-color: var(--accent-soft);
+      background: rgba(24, 24, 34, 0.96);
+      color: var(--text);
+    }
+
+    .global-search-box input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 12.5px;
+    }
+
+    .global-search-results {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      min-width: 320px;
+      max-height: 360px;
+      overflow-y: auto;
+      border-radius: 18px;
+      border: 1px solid var(--line-hi);
+      background: var(--surface-solid);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.72);
+      padding: 8px;
+      display: none;
+      z-index: 65;
+    }
+
+    .global-search-results.is-open {
+      display: block;
+    }
+
+    .gsearch-item {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .gsearch-item:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .gsearch-item img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: center 22%;
+      flex-shrink: 0;
+    }
+
+    .gsearch-item strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .gsearch-item small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .gsearch-price {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-soft);
+      white-space: nowrap;
+    }
+
+    .cart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    /* DESPLEGABLES DE OPCIONES EN CATÁLOGO Y COLECCIONES */
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .collections-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .custom-select {
+      position: relative;
+    }
+
+    .select-trigger {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-hi);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .select-trigger:hover,
+    .custom-select.is-open .select-trigger {
+      border-color: var(--accent-soft);
+      background: var(--surface-2);
+    }
+
+    .custom-select::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 12px;
+    }
+
+    .select-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 240px;
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--line-hi);
+      background: #14141b;
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.74);
+      display: grid;
+      gap: 2px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, 8px, 0) scale(0.985);
+      transform-origin: top right;
+      transition:
+        opacity 0.24s var(--ease-glide),
+        transform 0.28s var(--ease-glide),
+        visibility 0.24s ease;
+      will-change: transform, opacity;
+      z-index: 70;
+    }
+
+    @media (hover: hover) {
+
+      .custom-select:hover .select-menu,
+      .custom-select:focus-within .select-menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .custom-select.is-open .select-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .select-option {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #e6e6f0;
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .select-option:hover,
+    .select-option.is-selected {
+      background: var(--accent-bg);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* CARRITO LATERAL */
+    .cart-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
+    }
+
+    .cart-drawer.is-open {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .cart-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    .cart-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(420px, 100%);
+      background: var(--surface-solid);
+      border-left: 1px solid var(--line-hi);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transform: translateX(100%);
+      transition: transform 0.34s var(--ease-glide);
+    }
+
+    .cart-drawer.is-open .cart-panel {
+      transform: translateX(0);
+    }
+
+    .cart-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .cart-row img {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: center 22%;
+      flex-shrink: 0;
+    }
+
+    .cart-row-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-row-info strong {
+      display: block;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-row-info span {
+      font-size: 11.5px;
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .cart-foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-shipping-note {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .cart-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .cart-total-row strong {
+      font-size: 20px;
+    }
+
+    /* DESPLEGABLES REALES EN NAVEGACIÓN SUPERIOR */
+    .nav-dd {
+      position: relative;
+    }
+
+    .nav-dd-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 4px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: color 0.22s ease;
+    }
+
+    .nav-dd-btn:hover,
+    .nav-dd.is-open .nav-dd-btn {
+      color: var(--text);
+    }
+
+    .nav-dd::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 14px;
+    }
+
+    .nav-dd-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 228px;
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--line-hi);
+      background: #14141b;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78);
+      display: grid;
+      gap: 2px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, 8px, 0) scale(0.985);
+      transform-origin: top left;
+      transition:
+        opacity 0.24s var(--ease-glide),
+        transform 0.28s var(--ease-glide),
+        visibility 0.24s ease;
+      will-change: transform, opacity;
+      z-index: 75;
+    }
+
+    @media (hover: hover) {
+
+      .nav-dd:hover .nav-dd-menu,
+      .nav-dd:focus-within .nav-dd-menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .nav-dd.is-open .nav-dd-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .nav-dd-item {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #e8e8f2;
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: block;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-dd-item:hover {
+      background: var(--accent-bg);
+      color: #fff;
+    }
+
+    /* MENÚ DE LOGIN EDITORIAL */
+    .login-wrap {
+      position: relative;
+    }
+
+    .login-trigger-btn.is-logged::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.8);
+      margin-left: 2px;
+    }
+
+    .login-menu {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: min(340px, calc(100vw - 24px));
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid var(--line-hi);
+      background: rgba(17, 17, 23, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.78);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, 10px, 0) scale(0.97);
+      transform-origin: top right;
+      transition:
+        opacity 0.24s var(--ease-glide),
+        transform 0.28s var(--ease-glide),
+        visibility 0.24s ease;
+      z-index: 85;
+    }
+
+    .login-wrap.is-open .login-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .login-tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      margin-bottom: 16px;
+    }
+
+    .login-tab {
+      position: relative;
+      z-index: 1;
+      height: 32px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        color 0.24s var(--ease-glide),
+        background 0.24s var(--ease-glide),
+        transform 0.2s var(--ease-snappy);
+    }
+
+    .login-tab.is-active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(193, 23, 24, 0.35);
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: opacity 0.22s var(--ease-glide), transform 0.26s var(--ease-glide);
+    }
+
+    .login-form.is-switching {
+      animation: formModeSwap 0.28s var(--ease-glide);
+    }
+
+    @keyframes formModeSwap {
+      0% {
+        opacity: 0.45;
+        transform: translate3d(0, 6px, 0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .login-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 82px;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      overflow: hidden;
+      transition:
+        max-height 0.3s var(--ease-glide),
+        opacity 0.22s ease,
+        transform 0.3s var(--ease-glide);
+    }
+
+    .login-field.is-hidden {
+      display: flex;
+      max-height: 0;
+      opacity: 0;
+      transform: translate3d(0, -6px, 0);
+      gap: 0;
+      pointer-events: none;
+    }
+
+    .login-account.is-hidden,
+    #loginFormView.is-hidden {
+      display: none;
+    }
+
+    .login-field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .login-field input {
+      width: 100%;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .login-field input:focus {
+      border-color: var(--accent-soft);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .login-pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .login-pass-wrap input {
+      padding-right: 48px;
+    }
+
+    .login-eye {
+      position: absolute;
+      right: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .login-eye:hover {
+      color: #fff;
+    }
+
+    .login-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+    }
+
+    .login-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .login-check input {
+      accent-color: var(--accent);
+    }
+
+    .login-link-btn {
+      border: 0;
+      background: transparent;
+      color: var(--accent-soft);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .login-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .login-feedback {
+      margin: 0;
+      min-height: 16px;
+      font-size: 11.5px;
+      color: var(--accent-soft);
+    }
+
+    .login-feedback.is-ok {
+      color: #6ee7b7;
+    }
+
+    .login-submit,
+    .login-logout-btn {
+      width: 100%;
+    }
+
+    .login-user-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .login-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #ff6964);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .login-user-meta {
+      min-width: 0;
+    }
+
+    .login-user-meta strong {
+      display: block;
+      font-size: 13.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .login-user-meta small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .login-account-links {
+      display: grid;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    /* REFLEJO ESPEJO DE CRISTAL DE ESCAPARATE SOBRE LAS IMÁGENES DE PRODUCTOS */
+    .item-photo::after,
+    .floating-showcase__media::before,
+    .spotlight-visual::after,
+    .modal-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        linear-gradient(118deg,
+          rgba(255, 255, 255, 0.24) 0%,
+          rgba(255, 255, 255, 0.08) 19%,
+          rgba(255, 255, 255, 0.0) 38%,
+          rgba(255, 255, 255, 0.0) 64%,
+          rgba(255, 255, 255, 0.12) 84%,
+          rgba(255, 255, 255, 0.02) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -10px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.65s var(--ease-glide), opacity 0.4s ease;
+    }
+
+    .item-card:hover .item-photo::after,
+    .floating-showcase:hover .floating-showcase__media::before,
+    .spotlight-visual:hover::after {
+      transform: translateX(6px);
+      opacity: 0.95;
+    }
+
+    .item-card,
+    .quick-tile,
+    .bento-card,
+    .liquid-btn {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform;
+    }
+
+    /* CURSOR EDITORIAL COMPACTO DE PRECISIÓN SIN DELAY */
+    @media (hover: hover) and (pointer: fine) {
+
+      body.custom-cursor-active,
+      body.custom-cursor-active a,
+      body.custom-cursor-active button,
+      body.custom-cursor-active [role="button"],
+      body.custom-cursor-active .item-photo,
+      body.custom-cursor-active .floating-showcase {
+        cursor: none;
+      }
+
+      body.custom-cursor-active input,
+      body.custom-cursor-active textarea,
+      body.custom-cursor-active select {
+        cursor: text;
+      }
+    }
+
+    .custom-cursor-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 120;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.14s ease-out;
+    }
+
+    .custom-cursor-wrap.is-visible {
+      opacity: 1;
+    }
+
+    .cursor-glow {
+      display: none;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 22px;
+      height: 22px;
+      margin-left: -11px;
+      margin-top: -11px;
+      border-radius: 999px;
+      border: 1.25px solid rgba(255, 255, 255, 0.72);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 70%);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.12);
+      transform: translate3d(-240px, -240px, 0);
+      transition:
+        width 0.16s var(--ease-snappy),
+        height 0.16s var(--ease-snappy),
+        margin 0.16s var(--ease-snappy),
+        border-color 0.16s ease,
+        background 0.16s ease;
+      will-change: transform;
+    }
+
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 4px;
+      margin-left: -2px;
+      margin-top: -2px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.75);
+      transform: translate3d(-240px, -240px, 0);
+      transition:
+        width 0.14s var(--ease-snappy),
+        height 0.14s var(--ease-snappy),
+        margin 0.14s var(--ease-snappy),
+        background 0.14s ease;
+      will-change: transform;
+    }
+
+    .cursor-ripple {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      margin-top: -5px;
+      border-radius: 999px;
+      border: 1.25px solid rgba(255, 255, 255, 0.65);
+      opacity: 0;
+      transform: translate3d(-240px, -240px, 0) scale(0.6);
+      will-change: transform, opacity;
+    }
+
+    .cursor-ripple.is-burst {
+      animation: cursorBurst 0.34s ease-out forwards;
+    }
+
+    @keyframes cursorBurst {
+      0% {
+        opacity: 0.75;
+        transform: translate3d(var(--rx), var(--ry), 0) scale(0.75);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--rx), var(--ry), 0) scale(2.1);
+      }
+    }
+
+    .cursor-pill {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 20px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(14, 14, 20, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate3d(-240px, -240px, 0);
+      transition: opacity 0.14s ease-out;
+      will-change: transform, opacity;
+    }
+
+    .custom-cursor-wrap.is-hover .cursor-ring {
+      width: 28px;
+      height: 28px;
+      margin-left: -14px;
+      margin-top: -14px;
+      border-color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .custom-cursor-wrap.is-hover .cursor-dot {
+      width: 5px;
+      height: 5px;
+      margin-left: -2.5px;
+      margin-top: -2.5px;
+      background: #ffffff;
+    }
+
+    .custom-cursor-wrap.is-down .cursor-ring {
+      width: 18px;
+      height: 18px;
+      margin-left: -9px;
+      margin-top: -9px;
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .custom-cursor-wrap.has-label .cursor-ring {
+      opacity: 0;
+    }
+
+    .custom-cursor-wrap.has-label .cursor-pill {
+      opacity: 1;
+    }
+
+    .custom-cursor-wrap.is-text .cursor-ring,
+    .custom-cursor-wrap.is-text .cursor-dot,
+    .custom-cursor-wrap.is-text .cursor-pill {
+      opacity: 0;
+    }
+
+    @media (hover: none),
+    (pointer: coarse) {
+      .custom-cursor-wrap {
+        display: none;
+      }
+    }
+
+    /* PIE DE PÁGINA COMPLETO */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(12, 12, 17, 0.96) 0%, rgba(7, 7, 10, 0.99) 100%);
+      padding: 46px clamp(16px, 3vw, 36px) 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-top-grid {
+      max-width: var(--max);
+      margin: 0 auto 36px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(170px, 1fr)) minmax(220px, 1.25fr);
+      gap: 28px 32px;
+      align-items: start;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 14px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+    }
+
+    .footer-col a {
+      color: var(--muted);
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s ease, transform 0.22s var(--ease-snappy);
+    }
+
+    .footer-col a:hover {
+      color: #fff;
+      transform: translateX(3px);
+    }
+
+    .payment-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pay-badge {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line-hi);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line-hi);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.24s var(--ease-snappy);
+    }
+
+    .social-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom-bar {
+      border-top: 1px solid var(--line);
+      background: rgba(4, 4, 6, 0.92);
+      padding: 16px clamp(16px, 3vw, 36px);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .hero-immersive {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .fullbleed-left-blur {
+        width: 100%;
+        height: 58%;
+      }
+
+      .quick-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .spotlight-box {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .bento-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .global-search-wrap {
+        display: none;
+      }
+
+      .toolbar-right {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .footer-top-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        display: none;
+        padding: 16px 20px;
+        background: var(--surface-solid);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-menu.is-open {
+        display: grid;
+        gap: 12px;
+      }
+
+      .mobile-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .modal-sheet {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .footer-top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-strip" id="topStrip">
+    <div class="ticker-viewport" aria-label="Avisos destacados de la tienda">
+      <div class="ticker-track">
+        <span class="ticker-item"><em>Envío gratis</em> desde 60 € en pedidos seleccionados</span>
+        <span class="ticker-sep">•</span>
+        <span class="ticker-item"><em>Hasta −40%</em> en zapatillas, chaquetas y sudaderas</span>
+        <span class="ticker-sep">•</span>
+        <span class="ticker-item"><em>Nueva rotación</em> · piezas top listas para enviar</span>
+        <span class="ticker-sep">•</span>
+        <span class="ticker-item"><em>Envío gratis</em> desde 60 € en pedidos seleccionados</span>
+        <span class="ticker-sep">•</span>
+        <span class="ticker-item"><em>Hasta −40%</em> en zapatillas, chaquetas y sudaderas</span>
+        <span class="ticker-sep">•</span>
+        <span class="ticker-item"><em>Nueva rotación</em> · piezas top listas para enviar</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Mas Zapatillas inicio">
+        <svg viewBox="10 66 178 70" aria-hidden="true">
+          <path
+            d="M57 71h18l10 37 22-31V71l19 1 9 36 23-37h18l7 29-20-3-19 34h-21l2-8-5-2-7-25-20 35H74L62 96l-19 35H22l-7-29h17l4 6z"
+            fill="currentColor" />
+        </svg>
+        <div class="brand-text">
+          <strong>Mas Zapatillas</strong>
+          <small>Move your way</small>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" type="button" id="mobileToggle" aria-label="Abrir menú"
+        aria-expanded="false">☰</button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
+        <a href="#destacados">Destacados</a>
+
+        <div class="nav-dd" id="topCatNavDd">
+          <button class="nav-dd-btn" type="button" id="topCatNavBtn" aria-expanded="false" aria-haspopup="true">
+            <span>Catálogo</span>
+            <span class="nav-dd-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dd-menu" role="menu" aria-label="Opciones de Catálogo">
+            <button class="nav-dd-item" type="button" role="menuitem" data-top-cat="todos">Todo el catálogo</button>
+            <button class="nav-dd-item" type="button" role="menuitem" data-top-cat="zapatillas">Zapatillas</button>
+            <button class="nav-dd-item" type="button" role="menuitem" data-top-cat="ropa">Ropa y chándals</button>
+            <button class="nav-dd-item" type="button" role="menuitem" data-top-cat="accesorios">Accesorios</button>
+            <button class="nav-dd-item" type="button" role="menuitem" data-top-cat="ofertas">Rebajas y ofertas</button>
+          </div>
+        </div>
+
+        <div class="nav-dd" id="topColNavDd">
+          <button class="nav-dd-btn" type="button" id="topColNavBtn" aria-expanded="false" aria-haspopup="true">
+            <span>Colecciones</span>
+            <span class="nav-dd-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dd-menu" role="menu" aria-label="Opciones de Colecciones">
+            <a class="nav-dd-item" role="menuitem" href="https://maszapatillas.com/moda-hombre/" target="_blank"
+              rel="noopener noreferrer">Hombre · Chándals y calzado ↗</a>
+            <a class="nav-dd-item" role="menuitem" href="https://maszapatillas.com/moda-mujer/" target="_blank"
+              rel="noopener noreferrer">Mujer · Estilo urbano ↗</a>
+            <a class="nav-dd-item" role="menuitem" href="https://maszapatillas.com/moda-infantil/" target="_blank"
+              rel="noopener noreferrer">Infantil · Básicos y zapatillas ↗</a>
+            <a class="nav-dd-item" role="menuitem" href="https://maszapatillas.com/productos-rebajados" target="_blank"
+              rel="noopener noreferrer">Rebajas especiales ↗</a>
+          </div>
+        </div>
+
+        <a href="#marcas">Marcas</a>
+      </nav>
+
+      <div class="global-search-wrap">
+        <label class="global-search-box" aria-label="Buscador global en toda la web">
+          <span class="global-search-icon" aria-hidden="true">⌕</span>
+          <input id="globalSearchInput" type="search" placeholder="Buscar en toda la web..." autocomplete="off">
+        </label>
+        <div class="global-search-results" id="globalSearchResults" role="listbox" aria-label="Resultados globales">
+        </div>
+      </div>
+
+      <div class="nav-cta-group">
+        <button class="liquid-btn liquid-btn--crimson cart-trigger-btn" type="button" id="openCartBtn"
+          aria-label="Abrir carrito">
+          <span class="liq-label">
+            <svg class="cart-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+              stroke-width="2" aria-hidden="true">
+              <circle cx="9" cy="20" r="1.6"></circle>
+              <circle cx="18" cy="20" r="1.6"></circle>
+              <path d="M3 4h2l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.8a1.6 1.6 0 0 0 1.5-1.2L21 7H6.2"></path>
+            </svg>
+            <span>Carrito</span>
+            <span class="cart-badge" id="cartCountBadge">0</span>
+          </span>
+        </button>
+
+        <div class="login-wrap" id="loginWrap">
+          <button class="liquid-btn liquid-btn--accent login-trigger-btn" type="button" id="loginMenuBtn"
+            aria-expanded="false" aria-haspopup="dialog" aria-controls="loginMenu">
+            <span class="liq-label">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M20 21a8 8 0 0 0-16 0"></path>
+                <circle cx="12" cy="8" r="4"></circle>
+              </svg>
+              <span id="loginBtnText">Login</span>
+            </span>
+          </button>
+
+          <div class="login-menu" id="loginMenu" role="dialog" aria-label="Acceso de usuario" aria-hidden="true">
+            <div id="loginFormView">
+              <div class="login-tabs" role="tablist" aria-label="Modo de acceso">
+                <button class="login-tab is-active" type="button" role="tab" aria-selected="true"
+                  data-login-tab="signin">Iniciar sesión</button>
+                <button class="login-tab" type="button" role="tab" aria-selected="false" data-login-tab="signup">Crear
+                  cuenta</button>
+              </div>
+
+              <form class="login-form" id="loginForm" novalidate>
+                <div class="login-field is-hidden" id="loginNameWrap">
+                  <label for="loginName">Nombre</label>
+                  <input id="loginName" type="text" placeholder="Tu nombre" autocomplete="name">
+                </div>
+
+                <div class="login-field">
+                  <label for="loginEmail">Correo electrónico</label>
+                  <input id="loginEmail" type="email" placeholder="nombre@correo.com" autocomplete="email" required>
+                </div>
+
+                <div class="login-field">
+                  <label for="loginPassword">Contraseña</label>
+                  <div class="login-pass-wrap">
+                    <input id="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password"
+                      required>
+                    <button class="login-eye" type="button" id="toggleLoginPass"
+                      aria-label="Mostrar contraseña">Ver</button>
+                  </div>
+                </div>
+
+                <div class="login-row">
+                  <label class="login-check">
+                    <input type="checkbox" id="loginRemember" checked>
+                    <span>Recordarme</span>
+                  </label>
+                  <button class="login-link-btn" type="button" id="loginForgotBtn">¿Olvidaste tu clave?</button>
+                </div>
+
+                <p class="login-feedback" id="loginFeedback" role="status" aria-live="polite"></p>
+
+                <button class="liquid-btn liquid-btn--accent btn-lg login-submit" type="submit" id="loginSubmitBtn">
+                  <span class="liq-label">Entrar en mi cuenta</span>
+                </button>
+              </form>
+            </div>
+
+            <div class="login-account is-hidden" id="loginAccountView">
+              <div class="login-user-head">
+                <div class="login-avatar" id="loginAvatar">MZ</div>
+                <div class="login-user-meta">
+                  <strong id="loginUserName">Usuario</strong>
+                  <small id="loginUserEmail">usuario@correo.com</small>
+                </div>
+              </div>
+
+              <div class="login-account-links">
+                <a class="nav-dd-item" href="#catalogo" id="loginGoCatalog">Mi selección y favoritos</a>
+                <button class="nav-dd-item" type="button" id="loginOpenCart">Abrir mi carrito</button>
+                <a class="nav-dd-item" href="https://maszapatillas.com/" target="_blank" rel="noopener noreferrer">
+                  Ir a tienda oficial ↗
+                </a>
+              </div>
+
+              <button class="liquid-btn liquid-btn--crimson login-logout-btn" type="button" id="loginLogoutBtn">
+                <span class="liq-label">Cerrar sesión</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="fullbleed-hero-stage">
+      <div class="fullbleed-photo-layer" aria-hidden="true">
+        <div class="fullbleed-photo" id="fullbleedPhoto"></div>
+        <div class="fullbleed-left-blur"></div>
+        <div class="fullbleed-scrim"></div>
+      </div>
+
+      <section class="hero-immersive">
+        <div class="hero-copy-float motion-enter motion-enter--left" style="--delay:60ms">
+          <div class="hero-badge">
+            <span>TOP VENTAS</span> · Ropa y zapatillas
+          </div>
+          <h1 class="orbit-title" data-orbit-text="Viste tu movimiento.">
+            Viste tu <span class="editorial-italic">movimiento.</span>
+          </h1>
+          <p>Piezas en stock y rebajas activas integradas en escena. Arrastra la pieza destacada y cambia de modelo al
+            instante.</p>
+          <div class="hero-buttons">
+            <a class="liquid-btn liquid-btn--accent btn-lg" href="#catalogo"><span class="liq-label">Ver ropa y
+                zapatillas ↓</span></a>
+            <a class="liquid-btn liquid-btn--crimson btn-lg" href="https://maszapatillas.com/productos-rebajados"
+              target="_blank" rel="noopener noreferrer"><span class="liq-label">Ofertas ↗</span></a>
+          </div>
+        </div>
+
+        <div class="hero-stage-col motion-enter motion-enter--scale" style="--delay:150ms">
+          <div class="deck-bar">
+            <span id="deckCounter">PIEZA 01 / 06 · TOP &amp; OFERTAS</span>
+          </div>
+
+          <div class="stage-canvas" id="stageCanvas">
+            <article class="floating-showcase" id="floatingShowcase">
+              <div class="floating-showcase__media" id="scMedia">
+                <span class="pill-tag" id="scBadge">NUEVO · ON</span>
+                <img id="scImg" src="https://images.pexels.com/photos/786003/pexels-photo-786003.jpeg"
+                  alt="Zapatillas Cloudtilt Arc">
+              </div>
+              <div class="floating-showcase__meta">
+                <div>
+                  <small id="scBrand">On running</small>
+                  <strong id="scTitle">Zapatillas Cloudtilt Arc</strong>
+                </div>
+                <span class="floating-showcase__price" id="scPrice">180,00 €</span>
+              </div>
+            </article>
+            <span class="stage-hint">ARRASTRA Y SUELTA · DOBLE CLIC PARA VER FICHA</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="quick-strip-wrap">
+        <div class="quick-strip" id="quickStrip" aria-label="Más vendidos y ofertas rápidas"></div>
+      </div>
+    </div>
+
+    <section class="logos-band motion-enter" id="marcas" aria-label="Marcas destacadas" style="--delay:80ms">
+      <span class="logos-label">Marcas destacadas</span>
+      <div class="logos-list">
+        <a class="logo-chip" href="https://maszapatillas.com/13_adidas-originals" target="_blank"
+          rel="noopener noreferrer">Street Lab</a>
+        <a class="logo-chip" href="https://maszapatillas.com/79_adidas-performance" target="_blank"
+          rel="noopener noreferrer">Core Studio</a>
+        <a class="logo-chip" href="https://maszapatillas.com/9_new-balance" target="_blank"
+          rel="noopener noreferrer">Metro Knit</a>
+        <a class="logo-chip" href="https://maszapatillas.com/15_puma" target="_blank" rel="noopener noreferrer">Velvet
+          &amp; Co</a>
+        <a class="logo-chip" href="https://maszapatillas.com/128_on-running" target="_blank"
+          rel="noopener noreferrer">Motion Atelier</a>
+        <a class="logo-chip" href="https://maszapatillas.com/6_vans" target="_blank" rel="noopener noreferrer">Urban
+          Archive</a>
+      </div>
+    </section>
+
+    <section class="section" id="destacados" aria-labelledby="spotHeading">
+      <div class="section-head">
+        <div>
+          <span class="kicker motion-enter" style="--delay:40ms">Lo más buscado</span>
+          <h2 id="spotHeading" class="orbit-title">Compara los <em>imprescindibles.</em></h2>
+          <p class="motion-enter" style="--delay:160ms">Alterna entre piezas top y ofertas, calcula unidades y mantén
+            pulsado para ir a la ficha.</p>
+        </div>
+        <a class="liquid-btn liquid-btn--crimson motion-enter" style="--delay:140ms"
+          href="https://maszapatillas.com/productos-rebajados" target="_blank" rel="noopener noreferrer"><span
+            class="liq-label">Ver todas las ofertas ↗</span></a>
+      </div>
+
+      <div class="spotlight-box motion-enter motion-enter--scale" style="--delay:140ms">
+        <div class="spotlight-visual" id="spotVisual">
+          <span class="pill-tag" id="spotBadge">TOP · −15%</span>
+          <img id="spotImg"
+            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=85"
+            alt="Crimson Runner">
+        </div>
+
+        <div class="spotlight-copy">
+          <div class="spotlight-tabs" id="spotTabs" role="tablist" aria-label="Seleccionar imprescindible"></div>
+          <span class="item-brand" id="spotBrand">Street Lab</span>
+          <h3 id="spotTitle">Crimson Runner</h3>
+          <div class="spotlight-price">
+            <strong id="spotPrice">94,00 €</strong>
+            <del id="spotOld">110,00 €</del>
+          </div>
+          <p id="spotDesc">Silueta urbana en malla transpirable y suela reactiva para uso diario con contraste vibrante.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <div class="stepper" aria-label="Unidades">
+              <button type="button" id="qtyMinus" aria-label="Restar unidad">−</button>
+              <span id="qtyVal">1</span>
+              <button type="button" id="qtyPlus" aria-label="Sumar unidad">+</button>
+            </div>
+            <button class="hold-action" type="button" id="holdSpotBtn">
+              <span>Mantén pulsado para ir</span>
+              <code id="holdSpotPct">0%</code>
+            </button>
+            <button class="liquid-btn liquid-btn--crimson btn-lg" type="button" id="spotOpenModal"><span
+                class="liq-label">Ampliar ficha</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalogo" aria-labelledby="catHeading">
+      <div class="section-head">
+        <div>
+          <span class="kicker motion-enter" style="--delay:40ms">Selección</span>
+          <h2 id="catHeading" class="orbit-title">Encuentra tu próximo <em>favorito.</em></h2>
+          <p class="motion-enter" style="--delay:160ms">Filtra por categoría, destaca ofertas o busca por prenda y marca
+            al instante.</p>
+        </div>
+      </div>
+
+      <div class="toolbar motion-enter" style="--delay:120ms">
+        <div class="segmented-wrap" id="segWrap" role="group" aria-label="Filtrar categoría">
+          <span class="segmented-slider" id="segSlider" aria-hidden="true"></span>
+          <button class="seg-btn" type="button" data-filter="todos" aria-pressed="true">Todo</button>
+          <button class="seg-btn" type="button" data-filter="zapatillas" aria-pressed="false">Zapatillas</button>
+          <button class="seg-btn" type="button" data-filter="ropa" aria-pressed="false">Ropa</button>
+          <button class="seg-btn" type="button" data-filter="accesorios" aria-pressed="false">Accesorios</button>
+          <button class="seg-btn" type="button" data-filter="ofertas" aria-pressed="false">Ofertas</button>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="custom-select" id="catOptionsDropdown" data-value="destacados">
+            <button class="select-trigger" type="button" id="catOptionsBtn" aria-expanded="false"
+              aria-haspopup="listbox">
+              <span id="catOptionsLabel">Opciones: Destacados</span>
+              <span class="select-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="select-menu" role="listbox" aria-label="Opciones del catálogo">
+              <button class="select-option is-selected" type="button" role="option" aria-selected="true"
+                data-cat-opt="destacados">Destacados</button>
+              <button class="select-option" type="button" role="option" aria-selected="false"
+                data-cat-opt="price-asc">Precio: menor a mayor</button>
+              <button class="select-option" type="button" role="option" aria-selected="false"
+                data-cat-opt="price-desc">Precio: mayor a menor</button>
+              <button class="select-option" type="button" role="option" aria-selected="false"
+                data-cat-opt="discount-desc">Mayor descuento</button>
+            </div>
+          </div>
+
+          <label class="search-field">
+            <input id="searchInput" type="search" placeholder="Buscar prenda o marca..."
+              aria-label="Buscar en la selección">
+          </label>
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+
+    <section class="section" id="colecciones" aria-labelledby="colHeading">
+      <div class="section-head">
+        <div>
+          <span class="kicker motion-enter" style="--delay:40ms">Un estilo para cada plan</span>
+          <h2 id="colHeading" class="orbit-title">Explora por <em>colección.</em></h2>
+        </div>
+        <div class="collections-actions motion-enter" style="--delay:140ms">
+          <div class="custom-select" id="colOptionsDropdown" data-value="hombre">
+            <button class="select-trigger" type="button" id="colOptionsBtn" aria-expanded="false"
+              aria-haspopup="listbox">
+              <span id="colOptionsLabel">Colección: Hombre</span>
+              <span class="select-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="select-menu" role="listbox" aria-label="Opciones de colección">
+              <button class="select-option is-selected" type="button" role="option" aria-selected="true"
+                data-col-opt="hombre" data-url="https://maszapatillas.com/moda-hombre/">Hombre · Chándals, camisetas y
+                zapatillas</button>
+              <button class="select-option" type="button" role="option" aria-selected="false" data-col-opt="mujer"
+                data-url="https://maszapatillas.com/moda-mujer/">Mujer · Calzado y moda urbana</button>
+              <button class="select-option" type="button" role="option" aria-selected="false" data-col-opt="infantil"
+                data-url="https://maszapatillas.com/moda-infantil/">Infantil · Básicos y calzado</button>
+              <button class="select-option" type="button" role="option" aria-selected="false" data-col-opt="rebajas"
+                data-url="https://maszapatillas.com/productos-rebajados">Rebajas · Hasta −40% activo</button>
+            </div>
+          </div>
+          <a class="liquid-btn liquid-btn--crimson" id="colCatalogLink" href="https://maszapatillas.com/moda-hombre/"
+            target="_blank" rel="noopener noreferrer"><span class="liq-label">Ver colección ↗</span></a>
+        </div>
+      </div>
+
+      <div class="bento-cols">
+        <a class="bento-card motion-enter" style="--delay:80ms" href="https://maszapatillas.com/moda-hombre/"
+          target="_blank" rel="noopener noreferrer">
+          <div class="bento-copy">
+            <small>Top ventas hombre</small>
+            <h3>Hombre</h3>
+            <p>Chaquetas, sudaderas y calzado.</p>
+          </div>
+        </a>
+        <a class="bento-card motion-enter" style="--delay:150ms" href="https://maszapatillas.com/moda-mujer/"
+          target="_blank" rel="noopener noreferrer">
+          <div class="bento-copy">
+            <small>Favoritos mujer</small>
+            <h3>Mujer</h3>
+            <p>Conjuntos, capas y estilo urbano.</p>
+          </div>
+        </a>
+        <a class="bento-card motion-enter" style="--delay:220ms" href="https://maszapatillas.com/moda-infantil/"
+          target="_blank" rel="noopener noreferrer">
+          <div class="bento-copy">
+            <small>Rebajas y básicos</small>
+            <h3>Infantil</h3>
+            <p>Prendas cómodas para cada día.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="cta-panel motion-enter motion-enter--scale" style="--delay:120ms">
+        <div>
+          <h2 id="ctaHeading" class="orbit-title">Lo que buscas empieza aquí.</h2>
+          <p>Accede al catálogo completo de Mas Zapatillas con envío gratis desde 60 €.</p>
+        </div>
+        <a class="liquid-btn liquid-btn--accent btn-lg" href="https://maszapatillas.com/" target="_blank"
+          rel="noopener noreferrer"><span class="liq-label">Entrar en Mas Zapatillas ↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="mdTitle">
+    <div class="modal-sheet">
+      <div class="modal-photo"><img id="mdImg" src="" alt=""></div>
+      <div class="modal-detail">
+        <button class="modal-close" type="button" id="mdClose" aria-label="Cerrar">✕</button>
+        <span class="item-brand" id="mdBrand"></span>
+        <h3 id="mdTitle" style="margin:0;font-size:22px;font-weight:800"></h3>
+        <div class="item-price">
+          <strong id="mdPrice" style="font-size:20px"></strong>
+          <del id="mdOld"></del>
+        </div>
+        <p id="mdDesc" style="margin:0;font-size:13px;color:var(--muted);line-height:1.6"></p>
+        <div style="margin-top:auto;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="liquid-btn liquid-btn--accent btn-lg" type="button" id="mdAddCart"><span
+              class="liq-label">Añadir al carrito</span></button>
+          <a class="liquid-btn liquid-btn--crimson btn-lg" id="mdBuy" href="#" target="_blank"
+            rel="noopener noreferrer"><span class="liq-label">Ver en tienda ↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carrito lateral interactivo -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <div class="cart-panel">
+      <div class="cart-head">
+        <div>
+          <span class="kicker" style="margin-bottom:2px">Tu selección</span>
+          <h3 style="margin:0;font-size:20px;font-weight:800">Carrito de compras</h3>
+        </div>
+        <button class="modal-close" type="button" id="closeCartBtn" aria-label="Cerrar carrito">✕</button>
+      </div>
+      <div class="cart-items" id="cartItemsList"></div>
+      <div class="cart-foot">
+        <div class="cart-shipping-note" id="cartShippingNote">Envío gratis desde 60,00 €</div>
+        <div class="cart-total-row">
+          <span>Subtotal (IVA incl.)</span>
+          <strong id="cartSubtotal">0,00 €</strong>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="liquid-btn liquid-btn--accent btn-lg" style="flex:1" href="https://maszapatillas.com/carrito"
+            target="_blank" rel="noopener noreferrer"><span class="liq-label">Ir al carrito real ↗</span></a>
+          <button class="liquid-btn liquid-btn--crimson btn-lg" type="button" id="clearCartBtn"><span
+              class="liq-label">Vaciar</span></button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="custom-cursor-wrap" id="customCursorWrap" aria-hidden="true">
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-ripple" id="cursorRipple"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-pill" id="cursorPill">VER FICHA</div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-top-grid">
+      <div class="footer-col">
+        <h4>ACERCA DE MASZAPATILLAS</h4>
+        <ul>
+          <li><a href="https://maszapatillas.com/content/4-sobre-nosotros" target="_blank"
+              rel="noopener noreferrer">Acerca de nosotros</a></li>
+          <li><a href="https://maszapatillas.com/mapa-del-sitio" target="_blank" rel="noopener noreferrer">Mapa del
+              sitio</a></li>
+          <li><a href="https://maszapatillas.com/descuento-estudiantes" target="_blank"
+              rel="noopener noreferrer">Descuento de estudiantes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>ATENCIÓN AL CLIENTE</h4>
+        <ul>
+          <li><a href="https://maszapatillas.com/como-realizar-una-devolucion" target="_blank"
+              rel="noopener noreferrer">Cómo realizar una devolución</a></li>
+          <li><a href="https://maszapatillas.com/contactanos" target="_blank" rel="noopener noreferrer">Ayuda y
+              contáctanos</a></li>
+          <li><a href="https://maszapatillas.com/preguntas-frecuentes" target="_blank"
+              rel="noopener noreferrer">Preguntas frecuentes</a></li>
+          <li><a href="https://maszapatillas.com/plazo-de-entrega" target="_blank" rel="noopener noreferrer">Plazo de
+              entrega</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>SOBRE MASZAPATILLAS</h4>
+        <ul>
+          <li><a href="https://maszapatillas.com/content/3-terminos-y-condiciones-de-uso" target="_blank"
+              rel="noopener noreferrer">Términos y condiciones</a></li>
+          <li><a href="https://maszapatillas.com/condiciones-de-compra" target="_blank"
+              rel="noopener noreferrer">Condiciones de Compra</a></li>
+          <li><a href="https://maszapatillas.com/politica-de-privacidad" target="_blank"
+              rel="noopener noreferrer">Política de privacidad</a></li>
+          <li><a href="https://maszapatillas.com/politica-de-cookies" target="_blank" rel="noopener noreferrer">Política
+              de cookies</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>MÉTODOS DE PAGO</h4>
+        <div class="payment-badges" aria-label="Métodos de pago aceptados">
+          <span class="pay-badge">VISA</span>
+          <span class="pay-badge">MASTERCARD</span>
+          <span class="pay-badge">BIZUM</span>
+          <span class="pay-badge">CONTRAREEMBOLSO</span>
+        </div>
+
+        <h4>SÍGUENOS</h4>
+        <div class="social-row" aria-label="Redes sociales">
+          <a class="social-btn" href="https://www.instagram.com/maszapatillas/" target="_blank"
+            rel="noopener noreferrer" aria-label="Instagram de Maszapatillas">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </a>
+          <a class="social-btn" href="https://www.facebook.com/maszapatillas/" target="_blank" rel="noopener noreferrer"
+            aria-label="Facebook de Maszapatillas">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <path
+                d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z">
+              </path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      © 2026 Maszapatillas™. All Rights Reserved
+    </div>
+  </footer>
+
+  <script>
+    const ITEMS = [
+      {
+        type: "zapatillas",
+        offer: false,
+        discountPct: 0,
+        brand: "On running",
+        name: "Zapatillas Cloudtilt Arc",
+        priceNum: 180,
+        price: "180,00 €",
+        old: "",
+        badge: "NUEVO · ON",
+        desc: "Zapatillas On running para hombre (talla 40.5) con amortiguación reactiva para el día a día.",
+        img: "https://images.pexels.com/photos/786003/pexels-photo-786003.jpeg",
+        url: "https://maszapatillas.com/"
+      },
+      {
+        type: "zapatillas",
+        offer: false,
+        discountPct: 0,
+        brand: "On running",
+        name: "Zapatillas Cloudhorizon 2",
+        priceNum: 200,
+        price: "200,00 €",
+        old: "",
+        badge: "NUEVO · ON",
+        desc: "Zapatillas On running para hombre (talla 44.5) diseñadas para comodidad prolongada y estabilidad.",
+        img: "https://images.pexels.com/photos/12628400/pexels-photo-12628400.jpeg?cs=tinysrgb&dpr=1&w=500",
+        url: "https://maszapatillas.com/"
+      },
+      {
+        type: "ropa",
+        offer: false,
+        discountPct: 0,
+        brand: "On running",
+        name: "Chándal Swiss Engineering",
+        priceNum: 280,
+        price: "280,00 €",
+        old: "",
+        badge: "NUEVO · TALLA L",
+        desc: "Chándal On running azul para hombre con estética técnica y acabado limpio.",
+        img: "https://users-photos.b-cdn.net/164216/media/asset/burak-cayci-photography-146-683x1024.jpg?width=1080",
+        url: "https://maszapatillas.com/"
+      },
+      {
+        type: "ropa",
+        offer: true,
+        discountPct: 40,
+        brand: "ON Running",
+        name: "Camiseta Focus ON",
+        priceNum: 36,
+        price: "36,00 €",
+        old: "60,00 €",
+        badge: "OFERTA · −40%",
+        desc: "Camiseta ON Running para hombre (talla L) con 40% de descuento activo.",
+        img: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1600&q=88",
+        url: "https://maszapatillas.com/"
+      },
+      {
+        type: "ropa",
+        offer: true,
+        discountPct: 10,
+        brand: "Under Armour",
+        name: "Chándal Elite Storm",
+        priceNum: 234,
+        price: "234,00 €",
+        old: "260,00 €",
+        badge: "OFERTA · −10%",
+        desc: "Chándal Under Armour para hombre (tallas M, L, XL, XXL) con 10% de descuento.",
+        img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1600&q=88",
+        url: "https://maszapatillas.com/"
+      },
+      {
+        type: "ropa",
+        offer: true,
+        discountPct: 40,
+        brand: "Puma",
+        name: "Chándal Milan 25",
+        priceNum: 102,
+        price: "102,00 €",
+        old: "170,00 €",
+        badge: "OFERTA · −40%",
+        desc: "Chándal Puma negro para hombre (talla L) con rebaja del 40%.",
+        img: "https://users-photos.b-cdn.net/167922/media/asset/meldra_rosenberg_84.jpeg?width=1080",
+        url: "https://maszapatillas.com/"
+      },
+      {
+        type: "ropa",
+        offer: true,
+        discountPct: 40,
+        brand: "ADIDAS PERFORMANCE",
+        name: "Camiseta Benfica Tiro 25",
+        priceNum: 33,
+        price: "33,00 €",
+        old: "55,00 €",
+        badge: "OFERTA · −40%",
+        desc: "Camiseta Adidas Performance negra para hombre (talla XL) con 40% de descuento.",
+        img: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1600&q=88",
+        url: "https://maszapatillas.com/"
+      },
+      {
+        type: "accesorios",
+        offer: true,
+        discountPct: 40,
+        brand: "ADIDAS PERFORMANCE",
+        name: "Chándal Real Madrid 25 Winterize",
+        priceNum: 96,
+        price: "96,00 €",
+        old: "160,00 €",
+        badge: "OFERTA · −40%",
+        desc: "Equipación y accesorios Adidas Performance (talla XXL) con 40% de descuento.",
+        img: "https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=1600&q=88",
+        url: "https://maszapatillas.com/"
+      },
+      {
+        type: "ropa",
+        offer: true,
+        discountPct: 40,
+        brand: "Lacoste",
+        name: "Camiseta Negra Algodón",
+        priceNum: 42,
+        price: "42,00 €",
+        old: "70,00 €",
+        badge: "OFERTA · −40%",
+        desc: "Camiseta Lacoste para hombre con corte clásico y 40% de descuento.",
+        img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1600&q=88",
+        url: "https://maszapatillas.com/"
+      },
+      {
+        type: "zapatillas",
+        offer: true,
+        discountPct: 50,
+        brand: "Converse",
+        name: "Chuck Taylor All Star",
+        priceNum: 37.5,
+        price: "37,50 €",
+        old: "75,00 €",
+        badge: "OFERTA · −50%",
+        desc: "Zapatillas Converse negras unisex (talla 37) con 50% de descuento.",
+        img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1600&q=88",
+        url: "https://maszapatillas.com/"
+      },
+      {
+        type: "zapatillas",
+        offer: true,
+        discountPct: 10,
+        brand: "Adidas Originals",
+        name: "Zapatillas Spezial Verdes",
+        priceNum: 99,
+        price: "99,00 €",
+        old: "110,00 €",
+        badge: "OFERTA · −10%",
+        desc: "Zapatillas Adidas Originals para hombre (talla 40) con 10% de descuento.",
+        img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=88",
+        url: "https://maszapatillas.com/"
+      },
+      {
+        type: "zapatillas",
+        offer: true,
+        discountPct: 40,
+        brand: "BOSS",
+        name: "Zapatillas Negras Boss",
+        priceNum: 93,
+        price: "93,00 €",
+        old: "155,00 €",
+        badge: "OFERTA · −40%",
+        desc: "Zapatillas BOSS negras (talla 37) con 40% de descuento en tienda.",
+        img: "https://images.unsplash.com/photo-1604136172384-b2e9c43271ec?auto=format&fit=crop&w=1600&q=88",
+        url: "https://maszapatillas.com/"
+      }
+    ];
+
+    const reduced = false;
+
+    const mobileToggle = document.getElementById("mobileToggle");
+    const navMenu = document.getElementById("navMenu");
+    mobileToggle.addEventListener("click", () => {
+      const open = navMenu.classList.toggle("is-open");
+      mobileToggle.setAttribute("aria-expanded", String(open));
+    });
+
+    /* REVELADO DE TÍTULOS CON DIFUMINADO + ESCRITURA LETRA A LETRA AL BAJAR */
+    function prepareOrbitTitles() {
+      const titles = [...document.querySelectorAll(".orbit-title")];
+      titles.forEach((title) => {
+        if (title.dataset.orbitPrepared === "true") return;
+        title.dataset.orbitPrepared = "true";
+
+        let charIndex = 0;
+        const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        while (walker.nextNode()) {
+          if (walker.currentNode.nodeValue && walker.currentNode.nodeValue.trim().length > 0) {
+            textNodes.push(walker.currentNode);
+          }
+        }
+
+        textNodes.forEach((node) => {
+          const parentEm = node.parentElement && node.parentElement.tagName === "EM";
+          const emClass = parentEm ? " editorial-italic" : "";
+          const parts = node.nodeValue.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              const sp = document.createElement("span");
+              sp.className = "orbit-space";
+              sp.innerHTML = "&nbsp;";
+              frag.appendChild(sp);
+            } else {
+              const w = document.createElement("span");
+              w.className = `orbit-word${emClass}`;
+              [...part].forEach((ch) => {
+                const c = document.createElement("span");
+                c.className = `orbit-char${emClass}`;
+                c.style.setProperty("--c", String(charIndex++));
+                c.textContent = ch;
+                w.appendChild(c);
+              });
+              frag.appendChild(w);
+            }
+          });
+
+          node.parentNode.replaceChild(frag, node);
+        });
+      });
+    }
+
+    function initMotionAndOrbitReveals() {
+      prepareOrbitTitles();
+
+      const motionEls = [...document.querySelectorAll(".motion-enter")];
+      const orbitTitles = [...document.querySelectorAll(".orbit-title")];
+
+      function revealOrbitTitle(titleEl) {
+        titleEl.querySelectorAll(".orbit-char").forEach((c) => c.classList.add("is-revealed"));
+      }
+
+      if (reduced || !("IntersectionObserver" in window)) {
+        motionEls.forEach((el) => el.classList.add("is-visible"));
+        orbitTitles.forEach(revealOrbitTitle);
+        return;
+      }
+
+      const vh = window.innerHeight || 900;
+
+      motionEls.forEach((el, i) => {
+        if (el.getBoundingClientRect().top < vh * 1.15) {
+          setTimeout(() => el.classList.add("is-visible"), i * 35);
+        }
+      });
+
+      orbitTitles.forEach((t) => {
+        if (t.getBoundingClientRect().top < vh * 1.15) {
+          revealOrbitTitle(t);
+        }
+      });
+
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            if (entry.target.classList.contains("orbit-title")) {
+              revealOrbitTitle(entry.target);
+            } else {
+              entry.target.classList.add("is-visible");
+            }
+            obs.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.01, rootMargin: "0px 0px 40px 0px" }
+      );
+
+      motionEls.forEach((el) => {
+        if (!el.classList.contains("is-visible")) obs.observe(el);
+      });
+      orbitTitles.forEach((t) => {
+        const unrevealed = t.querySelector(".orbit-char:not(.is-revealed)");
+        if (unrevealed) obs.observe(t);
+      });
+
+      let scrollTick = false;
+      function checkScrollReveals() {
+        scrollTick = false;
+        const h = window.innerHeight || 900;
+        motionEls.forEach((el) => {
+          if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top < h * 1.05) {
+            el.classList.add("is-visible");
+          }
+        });
+        orbitTitles.forEach((t) => {
+          if (t.querySelector(".orbit-char:not(.is-revealed)") && t.getBoundingClientRect().top < h * 1.02) {
+            revealOrbitTitle(t);
+          }
+        });
+      }
+      window.addEventListener("scroll", () => {
+        if (!scrollTick) {
+          scrollTick = true;
+          requestAnimationFrame(checkScrollReveals);
+        }
+      }, { passive: true });
+      setTimeout(checkScrollReveals, 350);
+    }
+
+    /* FONDO DE PORTADA DE LADO A LADO SINCRONIZADO CON LA PIEZA ACTIVA */
+    const fullbleedPhoto = document.getElementById("fullbleedPhoto");
+    let bgTimer = null;
+
+    function applyBackgroundUrl(imgUrl) {
+      if (!fullbleedPhoto || !imgUrl) return;
+      const pre = new Image();
+      pre.onload = () => {
+        fullbleedPhoto.style.backgroundImage = `url("${imgUrl}")`;
+        requestAnimationFrame(() => fullbleedPhoto.classList.remove("is-switching"));
+      };
+      pre.onerror = () => {
+        fullbleedPhoto.style.backgroundImage = `url("${imgUrl}")`;
+        requestAnimationFrame(() => fullbleedPhoto.classList.remove("is-switching"));
+      };
+      pre.src = imgUrl;
+    }
+
+    function syncFullbleedPhoto(imgUrl) {
+      if (!fullbleedPhoto || !imgUrl) return;
+      clearTimeout(bgTimer);
+      fullbleedPhoto.classList.add("is-switching");
+      bgTimer = setTimeout(() => applyBackgroundUrl(imgUrl), 680);
+    }
+
+    /* TARJETA ESTRELLA SIN BOTONES, CON TRANSICIÓN SINCRONIZADA Y SIN REBOTE */
+    let deckPool = ITEMS.slice(0, 6);
+    let deckIdx = 0;
+    const floatingShowcase = document.getElementById("floatingShowcase");
+    const scMedia = document.getElementById("scMedia");
+    const deckCounter = document.getElementById("deckCounter");
+    const scBadge = document.getElementById("scBadge");
+    const scImg = document.getElementById("scImg");
+    const scBrand = document.getElementById("scBrand");
+    const scTitle = document.getElementById("scTitle");
+    const scPrice = document.getElementById("scPrice");
+
+    let x = 0, y = 0, vx = 0, vy = 0;
+    let targetX = 0, targetY = 0;
+    let dragging = false, startPx = 0, startPy = 0, baseX = 0, baseY = 0, lastPx = 0, lastPy = 0;
+    let swapTimer = null;
+    let autoPlayTimer = null;
+    let autoPlayPaused = false;
+
+    function renderDeckItem(i, impulseX = 0) {
+      deckIdx = (i + deckPool.length) % deckPool.length;
+      const it = deckPool[deckIdx];
+      syncFullbleedPhoto(it.img);
+      clearTimeout(swapTimer);
+      scMedia.classList.add("is-swapping");
+      floatingShowcase.classList.add("is-meta-swapping");
+
+      const preCard = new Image();
+      preCard.src = it.img;
+
+      swapTimer = setTimeout(() => {
+        scBadge.textContent = it.badge;
+        scImg.alt = it.name;
+        scBrand.textContent = it.brand;
+        scTitle.textContent = it.name;
+        scPrice.textContent = it.price;
+        deckCounter.textContent = `PIEZA 0${deckIdx + 1} / 0${deckPool.length} · ${it.badge}`;
+
+        const revealCard = () => {
+          scMedia.classList.remove("is-swapping");
+          floatingShowcase.classList.remove("is-meta-swapping");
+        };
+
+        if (preCard.complete) {
+          scImg.src = it.img;
+          requestAnimationFrame(revealCard);
+        } else {
+          scImg.src = it.img;
+          preCard.onload = () => requestAnimationFrame(revealCard);
+          preCard.onerror = () => requestAnimationFrame(revealCard);
+        }
+      }, 680);
+
+      targetX = impulseX;
+      vx = 0;
+      vy = 0;
+    }
+
+    function startAutoCarousel() {
+      stopAutoCarousel();
+      if (reduced) return;
+      autoPlayTimer = setInterval(() => {
+        if (!dragging && !autoPlayPaused && document.visibilityState === "visible") {
+          renderDeckItem(deckIdx + 1, 0);
+        }
+      }, 7600);
+    }
+
+    function stopAutoCarousel() {
+      clearInterval(autoPlayTimer);
+      autoPlayTimer = null;
+    }
+
+    floatingShowcase.addEventListener("pointerenter", () => {
+      autoPlayPaused = true;
+    });
+    floatingShowcase.addEventListener("pointerleave", () => {
+      if (!dragging) autoPlayPaused = false;
+    });
+
+    floatingShowcase.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      autoPlayPaused = true;
+      floatingShowcase.setPointerCapture(e.pointerId);
+      startPx = lastPx = e.clientX;
+      startPy = lastPy = e.clientY;
+      baseX = x;
+      baseY = y;
+      vx = 0;
+      vy = 0;
+    });
+
+    floatingShowcase.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startPx;
+      const dy = e.clientY - startPy;
+      targetX = Math.max(-190, Math.min(190, baseX + dx));
+      targetY = Math.max(-85, Math.min(85, baseY + dy));
+      vx = (e.clientX - lastPx) * 28;
+      vy = (e.clientY - lastPy) * 28;
+      lastPx = e.clientX;
+      lastPy = e.clientY;
+    });
+
+    function releaseDrag() {
+      if (!dragging) return;
+      dragging = false;
+      autoPlayPaused = false;
+      if (Math.abs(targetX) > 105) {
+        const dir = targetX > 0 ? -1 : 1;
+        renderDeckItem(deckIdx + dir, -dir * 80);
+      }
+      targetX = 0;
+      targetY = 0;
+      startAutoCarousel();
+    }
+
+    floatingShowcase.addEventListener("pointerup", releaseDrag);
+    floatingShowcase.addEventListener("pointercancel", releaseDrag);
+    floatingShowcase.addEventListener("dblclick", () => {
+      const idxInItems = ITEMS.findIndex((p) => p.name === deckPool[deckIdx].name);
+      openModal(idxInItems >= 0 ? idxInItems : 0);
+    });
+
+    const stiffness = 85;
+    const damping = 22;
+    let physLast = 0;
+
+    function tickSpring(now) {
+      if (!physLast) physLast = now;
+      const dt = Math.min((now - physLast) / 1000, 0.032);
+      physLast = now;
+
+      if (!dragging) {
+        const ax = (targetX - x) * stiffness - vx * damping;
+        const ay = (targetY - y) * stiffness - vy * damping;
+        vx += ax * dt;
+        vy += ay * dt;
+        x += vx * dt;
+        y += vy * dt;
+      } else {
+        x += (targetX - x) * 0.35;
+        y += (targetY - y) * 0.35;
+      }
+
+      const idleFloat = !dragging && Math.hypot(x, y) < 1.5 ? Math.sin(now * 0.0016) * 3.5 : 0;
+      const rot = x * 0.035;
+      const scale = 1 + Math.min(0.025, Math.hypot(x, y) * 0.00012);
+      floatingShowcase.style.transform = `translate3d(${x.toFixed(1)}px, ${(y + idleFloat).toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+
+      if (fullbleedPhoto) {
+        const bgShiftX = (x * -0.025).toFixed(1);
+        const bgShiftY = (Math.cos(now * 0.0011) * 4).toFixed(1);
+        fullbleedPhoto.style.transform = `scale(1.045) translate3d(${bgShiftX}px, ${bgShiftY}px, 0)`;
+      }
+
+      requestAnimationFrame(tickSpring);
+    }
+    if (!reduced) requestAnimationFrame(tickSpring);
+
+    const quickStrip = document.getElementById("quickStrip");
+    const hotIndices = [0, 1, 2, 3];
+    quickStrip.innerHTML = hotIndices.map((idx, pos) => {
+      const p = ITEMS[idx];
+      return `
+        <button class="quick-tile motion-enter" style="--delay:${140 + pos * 65}ms" type="button" data-hot-idx="${idx}">
+          <span class="quick-tile__thumb"><img src="${p.img}" alt="${p.name}"></span>
+          <span class="quick-tile__meta">
+            <small>${p.badge}</small>
+            <strong>${p.name}</strong>
+            <span>${p.price}</span>
+          </span>
+        </button>
+      `;
+    }).join("");
+
+    quickStrip.addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-hot-idx]");
+      if (!chip) return;
+      const idx = Number(chip.dataset.hotIdx);
+      const poolPos = deckPool.findIndex((p) => p.name === ITEMS[idx].name);
+      if (poolPos >= 0) renderDeckItem(poolPos, 55);
+      else syncFullbleedPhoto(ITEMS[idx].img);
+      openModal(idx);
+    });
+
+    const spotPool = ITEMS.slice(0, 4);
+    let spotIdx = 0;
+    let qty = 1;
+    const spotTabs = document.getElementById("spotTabs");
+    const spotVisual = document.getElementById("spotVisual");
+    const spotBadge = document.getElementById("spotBadge");
+    const spotImg = document.getElementById("spotImg");
+    const spotBrand = document.getElementById("spotBrand");
+    const spotTitle = document.getElementById("spotTitle");
+    const spotPrice = document.getElementById("spotPrice");
+    const spotOld = document.getElementById("spotOld");
+    const spotDesc = document.getElementById("spotDesc");
+    const qtyVal = document.getElementById("qtyVal");
+
+    function formatEur(n) {
+      return `${n.toFixed(2).replace(".", ",")} €`;
+    }
+
+    function updateSpotPrice() {
+      spotPrice.textContent = formatEur(spotPool[spotIdx].priceNum * qty);
+      qtyVal.textContent = String(qty);
+    }
+
+    spotTabs.innerHTML = spotPool.map((it, i) => `
+      <button class="spot-tab" type="button" role="tab" aria-selected="${i === 0}" data-spot="${i}">${it.name}</button>
+    `).join("");
+
+    function setSpotlight(i) {
+      spotIdx = i;
+      qty = 1;
+      const p = spotPool[i];
+      spotTabs.querySelectorAll(".spot-tab").forEach((b, idx) => b.setAttribute("aria-selected", String(idx === i)));
+      spotVisual.classList.add("is-fading");
+      setTimeout(() => {
+        spotBadge.textContent = p.badge;
+        spotImg.src = p.img;
+        spotImg.alt = p.name;
+        spotBrand.textContent = p.brand;
+        spotTitle.textContent = p.name;
+        spotOld.textContent = p.old;
+        spotDesc.textContent = p.desc;
+        updateSpotPrice();
+        spotVisual.classList.remove("is-fading");
+      }, 150);
+    }
+
+    spotTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-spot]");
+      if (btn) setSpotlight(Number(btn.dataset.spot));
+    });
+
+    document.getElementById("qtyMinus").addEventListener("click", () => {
+      qty = Math.max(1, qty - 1);
+      updateSpotPrice();
+    });
+    document.getElementById("qtyPlus").addEventListener("click", () => {
+      qty = Math.min(9, qty + 1);
+      updateSpotPrice();
+    });
+
+    const holdSpotBtn = document.getElementById("holdSpotBtn");
+    const holdSpotPct = document.getElementById("holdSpotPct");
+    let hVal = 0, hDown = false, hRaf = null, hLast = 0;
+
+    function runHold(now) {
+      if (!hLast) hLast = now;
+      const step = (now - hLast) / 700;
+      hLast = now;
+      hVal = hDown ? Math.min(1, hVal + step) : Math.max(0, hVal - step * 1.8);
+      holdSpotBtn.style.setProperty("--hold", hVal.toFixed(3));
+      holdSpotPct.textContent = `${Math.round(hVal * 100)}%`;
+
+      if (hVal >= 1) {
+        hDown = false;
+        hVal = 0;
+        holdSpotBtn.style.setProperty("--hold", "0");
+        holdSpotPct.textContent = "0%";
+        window.open(spotPool[spotIdx].url, "_blank", "noopener,noreferrer");
+        return;
+      }
+      if (hDown || hVal > 0) {
+        hRaf = requestAnimationFrame(runHold);
+      } else {
+        hLast = 0;
+      }
+    }
+
+    holdSpotBtn.addEventListener("pointerdown", () => {
+      hDown = true;
+      hLast = 0;
+      cancelAnimationFrame(hRaf);
+      hRaf = requestAnimationFrame(runHold);
+    });
+    window.addEventListener("pointerup", () => { hDown = false; });
+    holdSpotBtn.addEventListener("pointerleave", () => { hDown = false; });
+
+    const catalogGrid = document.getElementById("catalogGrid");
+    catalogGrid.innerHTML = ITEMS.map((p, idx) => `
+      <article class="item-card motion-enter" style="--delay:${(idx % 4) * 65}ms" data-idx="${idx}" data-type="${p.type}" data-offer="${p.offer ? "1" : "0"}">
+        <div class="item-photo" data-modal-idx="${idx}">
+          <span class="pill-tag">${p.badge}</span>
+          <img src="${p.img}" alt="${p.name}" loading="lazy">
+        </div>
+        <div class="item-body">
+          <span class="item-brand">${p.brand}</span>
+          <h3 class="item-title">${p.name}</h3>
+          <div class="item-price">
+            <strong>${p.price}</strong>
+            <del>${p.old}</del>
+          </div>
+          <div class="item-actions">
+            <a class="item-link" href="${p.url}" target="_blank" rel="noopener noreferrer">Ver tallas ↗</a>
+            <button class="item-quick" type="button" data-modal-idx="${idx}" aria-label="Vista rápida">+</button>
+          </div>
+        </div>
+      </article>
+    `).join("");
+
+    const segSlider = document.getElementById("segSlider");
+    const segBtns = [...document.querySelectorAll(".seg-btn")];
+    const itemCards = [...catalogGrid.querySelectorAll(".item-card")];
+    const searchInput = document.getElementById("searchInput");
+    let currentFilter = "todos";
+
+    function positionSlider(btn) {
+      if (!btn || !segSlider) return;
+      const pRect = btn.parentElement.getBoundingClientRect();
+      const bRect = btn.getBoundingClientRect();
+      segSlider.style.width = `${bRect.width}px`;
+      segSlider.style.transform = `translate3d(${bRect.left - pRect.left - 4}px, 0, 0)`;
+    }
+    positionSlider(segBtns[0]);
+    window.addEventListener("resize", () => {
+      positionSlider(segBtns.find((b) => b.getAttribute("aria-pressed") === "true"));
+    });
+
+    function filterGrid() {
+      const q = searchInput.value.trim().toLocaleLowerCase("es");
+      itemCards.forEach((card) => {
+        const okType =
+          currentFilter === "todos" ||
+          (currentFilter === "ofertas" ? card.dataset.offer === "1" : card.dataset.type === currentFilter);
+        const okQuery = card.textContent.toLocaleLowerCase("es").includes(q);
+        const show = okType && okQuery;
+        card.classList.toggle("is-hidden", !show);
+        if (show) card.classList.add("is-visible");
+      });
+    }
+
+    segBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        segBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        positionSlider(btn);
+        filterGrid();
+      });
+    });
+    searchInput.addEventListener("input", filterGrid);
+
+    const modalOverlay = document.getElementById("modalOverlay");
+    const mdImg = document.getElementById("mdImg");
+    const mdBrand = document.getElementById("mdBrand");
+    const mdTitle = document.getElementById("mdTitle");
+    const mdPrice = document.getElementById("mdPrice");
+    const mdOld = document.getElementById("mdOld");
+    const mdDesc = document.getElementById("mdDesc");
+    const mdBuy = document.getElementById("mdBuy");
+    let activeModalIdx = 0;
+
+    function openModal(idx) {
+      activeModalIdx = idx % ITEMS.length;
+      const p = ITEMS[activeModalIdx];
+      mdImg.src = p.img;
+      mdImg.alt = p.name;
+      mdBrand.textContent = p.brand;
+      mdTitle.textContent = p.name;
+      mdPrice.textContent = p.price;
+      mdOld.textContent = p.old;
+      mdDesc.textContent = p.desc;
+      mdBuy.href = p.url;
+      modalOverlay.classList.add("is-open");
+      document.body.classList.add("modal-open");
+    }
+
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-modal-idx]");
+      if (trigger) openModal(Number(trigger.dataset.modalIdx));
+    });
+
+    document.getElementById("spotOpenModal").addEventListener("click", () => openModal(spotIdx));
+    document.getElementById("mdClose").addEventListener("click", () => {
+      modalOverlay.classList.remove("is-open");
+      document.body.classList.remove("modal-open");
+    });
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) {
+        modalOverlay.classList.remove("is-open");
+        document.body.classList.remove("modal-open");
+      }
+    });
+
+    document.querySelectorAll(".liquid-btn").forEach((btn) => {
+      btn.addEventListener("pointerenter", () => btn.classList.add("is-liquid-hover"));
+      btn.addEventListener("pointerleave", () => btn.classList.remove("is-liquid-hover"));
+    });
+
+    /* DESPLEGABLES DE OPCIONES EN CATÁLOGO Y COLECCIONES */
+    function setupDropdown(dropdownId, btnId, labelId, prefix, onSelect) {
+      const dd = document.getElementById(dropdownId);
+      const btn = document.getElementById(btnId);
+      const label = document.getElementById(labelId);
+      if (!dd || !btn || !label) return;
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        document.querySelectorAll(".custom-select.is-open").forEach((other) => {
+          if (other !== dd) {
+            other.classList.remove("is-open");
+            const ob = other.querySelector(".select-trigger");
+            if (ob) ob.setAttribute("aria-expanded", "false");
+          }
+        });
+        const willOpen = !dd.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", String(willOpen));
+      });
+
+      dd.querySelectorAll(".select-option").forEach((opt) => {
+        opt.addEventListener("click", () => {
+          dd.querySelectorAll(".select-option").forEach((o) => {
+            o.classList.remove("is-selected");
+            o.setAttribute("aria-selected", "false");
+          });
+          opt.classList.add("is-selected");
+          opt.setAttribute("aria-selected", "true");
+          const shortTitle = opt.textContent.split("·")[0].trim();
+          label.textContent = `${prefix}: ${shortTitle}`;
+          dd.classList.remove("is-open");
+          btn.setAttribute("aria-expanded", "false");
+          onSelect(opt);
+        });
+      });
+    }
+
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".custom-select.is-open").forEach((dd) => {
+        dd.classList.remove("is-open");
+        const b = dd.querySelector(".select-trigger");
+        if (b) b.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    let currentSort = "destacados";
+    function sortCatalogCards() {
+      const cards = [...catalogGrid.querySelectorAll(".item-card")];
+      cards.sort((a, b) => {
+        const idxA = Number(a.dataset.idx);
+        const idxB = Number(b.dataset.idx);
+        const itemA = ITEMS[idxA];
+        const itemB = ITEMS[idxB];
+        if (currentSort === "price-asc") return itemA.priceNum - itemB.priceNum;
+        if (currentSort === "price-desc") return itemB.priceNum - itemA.priceNum;
+        if (currentSort === "discount-desc") return itemB.discountPct - itemA.discountPct;
+        return idxA - idxB;
+      });
+      cards.forEach((c) => catalogGrid.appendChild(c));
+    }
+
+    setupDropdown("catOptionsDropdown", "catOptionsBtn", "catOptionsLabel", "Opciones", (opt) => {
+      currentSort = opt.dataset.catOpt || "destacados";
+      sortCatalogCards();
+      filterGrid();
+    });
+
+    setupDropdown("colOptionsDropdown", "colOptionsBtn", "colOptionsLabel", "Colección", (opt) => {
+      const link = document.getElementById("colCatalogLink");
+      if (link && opt.dataset.url) {
+        link.href = opt.dataset.url;
+        link.querySelector(".liq-label").textContent = `Ver ${opt.dataset.colOpt} ↗`;
+      }
+    });
+
+    /* BUSCADOR GLOBAL EN CABECERA */
+    const globalSearchInput = document.getElementById("globalSearchInput");
+    const globalSearchResults = document.getElementById("globalSearchResults");
+
+    function renderGlobalSearch() {
+      if (!globalSearchInput || !globalSearchResults) return;
+      const q = globalSearchInput.value.trim().toLocaleLowerCase("es");
+      if (!q) {
+        globalSearchResults.classList.remove("is-open");
+        globalSearchResults.innerHTML = "";
+        return;
+      }
+      const matches = ITEMS.map((p, idx) => ({ p, idx })).filter(({ p }) =>
+        `${p.name} ${p.brand} ${p.type} ${p.desc}`.toLocaleLowerCase("es").includes(q)
+      );
+
+      if (!matches.length) {
+        globalSearchResults.innerHTML = `<div style="padding:12px;font-size:12px;color:var(--muted)">Sin coincidencias para "${globalSearchInput.value}"</div>`;
+      } else {
+        globalSearchResults.innerHTML = matches.slice(0, 6).map(({ p, idx }) => `
+          <button class="gsearch-item" type="button" data-gsearch-idx="${idx}">
+            <img src="${p.img}" alt="${p.name}">
+            <span>
+              <strong>${p.name}</strong>
+              <small>${p.brand} · ${p.type}</small>
+            </span>
+            <span class="gsearch-price">${p.price}</span>
+          </button>
+        `).join("");
+      }
+      globalSearchResults.classList.add("is-open");
+    }
+
+    if (globalSearchInput && globalSearchResults) {
+      globalSearchInput.addEventListener("input", renderGlobalSearch);
+      globalSearchInput.addEventListener("focus", renderGlobalSearch);
+      globalSearchResults.addEventListener("click", (e) => {
+        const row = e.target.closest("[data-gsearch-idx]");
+        if (!row) return;
+        globalSearchResults.classList.remove("is-open");
+        openModal(Number(row.dataset.gsearchIdx));
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".global-search-wrap")) {
+          globalSearchResults.classList.remove("is-open");
+        }
+      });
+    }
+
+    /* CARRITO INTERACTIVO */
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartItemsList = document.getElementById("cartItemsList");
+    const cartCountBadge = document.getElementById("cartCountBadge");
+    const cartSubtotal = document.getElementById("cartSubtotal");
+    const cartShippingNote = document.getElementById("cartShippingNote");
+    let cartState = [{ idx: 0, qty: 1 }];
+
+    function openCart() {
+      if (!cartDrawer) return;
+      cartDrawer.classList.add("is-open");
+      cartDrawer.setAttribute("aria-hidden", "false");
+    }
+
+    function closeCart() {
+      if (!cartDrawer) return;
+      cartDrawer.classList.remove("is-open");
+      cartDrawer.setAttribute("aria-hidden", "true");
+    }
+
+    function addToCart(idx, amount = 1) {
+      const existing = cartState.find((c) => c.idx === idx);
+      if (existing) existing.qty += amount;
+      else cartState.push({ idx, qty: amount });
+      renderCart();
+      openCart();
+    }
+
+    function renderCart() {
+      if (!cartItemsList || !cartCountBadge || !cartSubtotal) return;
+      const totalItems = cartState.reduce((acc, c) => acc + c.qty, 0);
+      const totalEur = cartState.reduce((acc, c) => acc + ITEMS[c.idx].priceNum * c.qty, 0);
+      cartCountBadge.textContent = String(totalItems);
+      cartSubtotal.textContent = formatEur(totalEur);
+      if (cartShippingNote) {
+        cartShippingNote.textContent = totalEur >= 60
+          ? "Envío gratis desbloqueado (pedido superior a 60,00 €)"
+          : `Te faltan ${formatEur(Math.max(0, 60 - totalEur))} para envío gratis desde 60,00 €`;
+      }
+
+      if (!cartState.length) {
+        cartItemsList.innerHTML = `<p style="font-size:13px;color:var(--muted)">Tu carrito está vacío. Añade cualquier producto desde la ficha o el catálogo.</p>`;
+        return;
+      }
+
+      cartItemsList.innerHTML = cartState.map((c) => {
+        const p = ITEMS[c.idx];
+        return `
+          <div class="cart-row">
+            <img src="${p.img}" alt="${p.name}">
+            <div class="cart-row-info">
+              <strong>${p.name}</strong>
+              <span>${p.price} · x${c.qty}</span>
+            </div>
+            <button class="mini-btn" type="button" data-remove-cart="${c.idx}">Quitar</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("openCartBtn")?.addEventListener("click", openCart);
+    document.getElementById("closeCartBtn")?.addEventListener("click", closeCart);
+    document.getElementById("cartBackdrop")?.addEventListener("click", closeCart);
+    document.getElementById("clearCartBtn")?.addEventListener("click", () => {
+      cartState = [];
+      renderCart();
+    });
+    cartItemsList?.addEventListener("click", (e) => {
+      const rem = e.target.closest("[data-remove-cart]");
+      if (!rem) return;
+      const targetIdx = Number(rem.dataset.removeCart);
+      cartState = cartState.filter((c) => c.idx !== targetIdx);
+      renderCart();
+    });
+    document.getElementById("mdAddCart")?.addEventListener("click", () => {
+      addToCart(activeModalIdx, 1);
+      modalOverlay.classList.remove("is-open");
+      document.body.classList.remove("modal-open");
+    });
+    renderCart();
+
+    /* DESPLEGABLES SUPERIORES DE CATÁLOGO Y COLECCIONES */
+    function bindTopNavDropdown(ddId, btnId) {
+      const dd = document.getElementById(ddId);
+      const btn = document.getElementById(btnId);
+      if (!dd || !btn) return;
+      let leaveTimer = null;
+
+      dd.addEventListener("pointerenter", () => {
+        clearTimeout(leaveTimer);
+        btn.setAttribute("aria-expanded", "true");
+      });
+      dd.addEventListener("pointerleave", () => {
+        leaveTimer = setTimeout(() => {
+          dd.classList.remove("is-open");
+          btn.setAttribute("aria-expanded", "false");
+        }, 120);
+      });
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        document.querySelectorAll(".nav-dd.is-open").forEach((other) => {
+          if (other !== dd) {
+            other.classList.remove("is-open");
+            other.querySelector(".nav-dd-btn")?.setAttribute("aria-expanded", "false");
+          }
+        });
+        const open = !dd.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", String(open));
+      });
+    }
+
+    bindTopNavDropdown("topCatNavDd", "topCatNavBtn");
+    bindTopNavDropdown("topColNavDd", "topColNavBtn");
+
+    document.querySelectorAll("[data-top-cat]").forEach((itemBtn) => {
+      itemBtn.addEventListener("click", () => {
+        const targetFilter = itemBtn.dataset.topCat;
+        const matchSeg = segBtns.find((b) => b.dataset.filter === targetFilter);
+        if (matchSeg) {
+          matchSeg.click();
+        }
+        document.getElementById("topCatNavDd")?.classList.remove("is-open");
+        document.getElementById("topCatNavBtn")?.setAttribute("aria-expanded", "false");
+        document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".nav-dd")) {
+        document.querySelectorAll(".nav-dd.is-open").forEach((dd) => {
+          dd.classList.remove("is-open");
+          dd.querySelector(".nav-dd-btn")?.setAttribute("aria-expanded", "false");
+        });
+      }
+    });
+
+    /* MENÚ DE LOGIN */
+    const loginWrap = document.getElementById("loginWrap");
+    const loginMenuBtn = document.getElementById("loginMenuBtn");
+    const loginMenu = document.getElementById("loginMenu");
+    const loginBtnText = document.getElementById("loginBtnText");
+    const loginFormView = document.getElementById("loginFormView");
+    const loginAccountView = document.getElementById("loginAccountView");
+    const loginForm = document.getElementById("loginForm");
+    const loginNameWrap = document.getElementById("loginNameWrap");
+    const loginName = document.getElementById("loginName");
+    const loginEmail = document.getElementById("loginEmail");
+    const loginPassword = document.getElementById("loginPassword");
+    const toggleLoginPass = document.getElementById("toggleLoginPass");
+    const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+    const loginFeedback = document.getElementById("loginFeedback");
+    const loginForgotBtn = document.getElementById("loginForgotBtn");
+    const loginLogoutBtn = document.getElementById("loginLogoutBtn");
+    const loginOpenCart = document.getElementById("loginOpenCart");
+    const loginGoCatalog = document.getElementById("loginGoCatalog");
+    const loginAvatar = document.getElementById("loginAvatar");
+    const loginUserName = document.getElementById("loginUserName");
+    const loginUserEmail = document.getElementById("loginUserEmail");
+    const loginTabs = document.querySelectorAll("[data-login-tab]");
+
+    const LOGIN_STORAGE_KEY = "mz_demo_user";
+    let loginMode = "signin";
+
+    function setLoginOpen(open) {
+      if (!loginWrap || !loginMenuBtn || !loginMenu) return;
+      loginWrap.classList.toggle("is-open", open);
+      loginMenuBtn.setAttribute("aria-expanded", String(open));
+      loginMenu.setAttribute("aria-hidden", String(!open));
+      if (open && !loginFormView.classList.contains("is-hidden")) {
+        setTimeout(() => loginEmail?.focus(), 60);
+      }
+    }
+
+    function renderUserState(user) {
+      if (!loginFormView || !loginAccountView) return;
+      if (user) {
+        const displayName = user.name || user.email.split("@")[0];
+        const initials = displayName
+          .split(/\s+/)
+          .map((p) => p[0] || "")
+          .join("")
+          .slice(0, 2)
+          .toUpperCase() || "MZ";
+
+        loginFormView.classList.add("is-hidden");
+        loginAccountView.classList.remove("is-hidden");
+        loginAvatar.textContent = initials;
+        loginUserName.textContent = displayName;
+        loginUserEmail.textContent = user.email;
+        loginBtnText.textContent = displayName.split(" ")[0];
+        loginMenuBtn.classList.add("is-logged");
+      } else {
+        loginFormView.classList.remove("is-hidden");
+        loginAccountView.classList.add("is-hidden");
+        loginBtnText.textContent = "Login";
+        loginMenuBtn.classList.remove("is-logged");
+      }
+    }
+
+    if (loginWrap && loginMenuBtn) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LOGIN_STORAGE_KEY) || "null");
+        renderUserState(saved);
+      } catch {
+        renderUserState(null);
+      }
+
+      loginMenuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setLoginOpen(!loginWrap.classList.contains("is-open"));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!loginWrap.contains(e.target)) setLoginOpen(false);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setLoginOpen(false);
+      });
+
+      loginTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          loginMode = tab.dataset.loginTab;
+          loginTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+          const isSignup = loginMode === "signup";
+          loginNameWrap.classList.toggle("is-hidden", !isSignup);
+          if (isSignup) {
+            setTimeout(() => loginName?.focus(), 140);
+          }
+          loginForm?.classList.remove("is-switching");
+          void loginForm?.offsetWidth;
+          loginForm?.classList.add("is-switching");
+          loginSubmitBtn.querySelector(".liq-label").textContent = isSignup
+            ? "Crear mi cuenta"
+            : "Entrar en mi cuenta";
+          loginFeedback.textContent = "";
+          loginFeedback.classList.remove("is-ok");
+        });
+      });
+
+      toggleLoginPass?.addEventListener("click", () => {
+        const showing = loginPassword.type === "text";
+        loginPassword.type = showing ? "password" : "text";
+        toggleLoginPass.textContent = showing ? "Ver" : "Ocultar";
+      });
+
+      loginForgotBtn?.addEventListener("click", () => {
+        const email = loginEmail.value.trim();
+        loginFeedback.classList.add("is-ok");
+        loginFeedback.textContent = email
+          ? `Te enviamos un enlace de recuperación a ${email}.`
+          : "Introduce tu correo arriba para recuperar la contraseña.";
+      });
+
+      loginForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = loginEmail.value.trim();
+        const pass = loginPassword.value.trim();
+        const name = loginName.value.trim();
+
+        loginFeedback.classList.remove("is-ok");
+        if (!email || !email.includes("@")) {
+          loginFeedback.textContent = "Introduce un correo electrónico válido.";
+          return;
+        }
+        if (pass.length < 4) {
+          loginFeedback.textContent = "La contraseña debe tener al menos 4 caracteres.";
+          return;
+        }
+        if (loginMode === "signup" && !name) {
+          loginFeedback.textContent = "Añade tu nombre para crear la cuenta.";
+          return;
+        }
+
+        const user = { name: name || email.split("@")[0], email };
+        if (document.getElementById("loginRemember")?.checked) {
+          localStorage.setItem(LOGIN_STORAGE_KEY, JSON.stringify(user));
+        }
+        renderUserState(user);
+        loginForm.reset();
+        loginFeedback.textContent = "";
+      });
+
+      loginLogoutBtn?.addEventListener("click", () => {
+        localStorage.removeItem(LOGIN_STORAGE_KEY);
+        renderUserState(null);
+      });
+
+      loginOpenCart?.addEventListener("click", () => {
+        setLoginOpen(false);
+        openCart();
+      });
+
+      loginGoCatalog?.addEventListener("click", () => setLoginOpen(false));
+    }
+
+    /* PUNTERO EDITORIAL DE PRECISIÓN SIN DELAY */
+    (function initEditorialCursor() {
+      const wrap = document.getElementById("customCursorWrap");
+      const ring = document.getElementById("cursorRing");
+      const dot = document.getElementById("cursorDot");
+      const pill = document.getElementById("cursorPill");
+      const ripple = document.getElementById("cursorRipple");
+      if (!wrap || !ring || !dot || !pill) return;
+      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+      document.body.classList.add("custom-cursor-active");
+
+      let visible = false;
+      const interactiveSel = 'a, button, [role="button"], [role="menuitem"], [role="option"], [role="tab"], .quick-tile, .logo-chip, .bento-card';
+      const textSel = "input, textarea, select";
+
+      function placeAt(cx, cy) {
+        const pos = `translate3d(${cx}px, ${cy}px, 0)`;
+        dot.style.transform = pos;
+        ring.style.transform = pos;
+        pill.style.transform = `translate3d(${cx + 12}px, ${cy - 11}px, 0)`;
+      }
+
+      function resolveCursorLabel(target) {
+        if (!target || typeof target.closest !== "function") return "";
+        if (target.closest(".floating-showcase")) return "ARRASTRAR · 2X FICHA";
+        if (target.closest(".item-photo, .spotlight-visual")) return "VER FICHA";
+        if (target.closest(".bento-card")) return "EXPLORAR";
+        if (target.closest(".quick-tile")) return "RÁPIDO";
+        if (target.closest("#openCartBtn")) return "CARRITO";
+        return "";
+      }
+
+      function updateContext(target) {
+        if (!target || !(target instanceof Element)) return;
+
+        const isText = Boolean(target.closest(textSel));
+        wrap.classList.toggle("is-text", isText);
+        if (isText) {
+          wrap.classList.remove("is-hover", "has-label");
+          return;
+        }
+
+        const label = resolveCursorLabel(target);
+        if (label) {
+          pill.textContent = label;
+          wrap.classList.add("has-label", "is-hover");
+        } else {
+          wrap.classList.remove("has-label");
+          wrap.classList.toggle("is-hover", Boolean(target.closest(interactiveSel)));
+        }
+      }
+
+      window.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        if (!visible) {
+          visible = true;
+          wrap.classList.add("is-visible");
+        }
+        placeAt(e.clientX, e.clientY);
+        updateContext(e.target);
+      }, { passive: true });
+
+      window.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse") return;
+        placeAt(e.clientX, e.clientY);
+        wrap.classList.add("is-down");
+        if (ripple && !wrap.classList.contains("is-text")) {
+          ripple.style.setProperty("--rx", `${e.clientX}px`);
+          ripple.style.setProperty("--ry", `${e.clientY}px`);
+          ripple.classList.remove("is-burst");
+          void ripple.offsetWidth;
+          ripple.classList.add("is-burst");
+        }
+      }, { passive: true });
+
+      window.addEventListener("pointerup", () => wrap.classList.remove("is-down"), { passive: true });
+      document.addEventListener("mouseleave", () => {
+        visible = false;
+        wrap.classList.remove("is-visible");
+      });
+      window.addEventListener("blur", () => {
+        visible = false;
+        wrap.classList.remove("is-visible");
+      });
+    })();
+
+    syncFullbleedPhoto(ITEMS[0].img);
+    initMotionAndOrbitReveals();
+    startAutoCarousel();
+  </script>
+</body>
+
+</html>

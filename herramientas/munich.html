@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070709">
+    <title>Munich · Mas Zapatillas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #070709;
+            --ink: #f6f6fa;
+            --muted: #b8b8cc;
+            --line: rgba(255, 255, 255, 0.12);
+            --line-strong: rgba(255, 255, 255, 0.25);
+            --glass: rgba(11, 11, 16, 0.52);
+            --red: #c11718;
+            --red-bright: #df1e20;
+            --coral: #ff6964;
+            --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            --serif: "Instrument Serif", Georgia, serif;
+            --max: 1220px;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+            --photo-url: url("https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=1600&q=85");
+            --photo-pos: 72% 56%;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .bg-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background: #070709;
+        }
+
+        .bg-stage__img {
+            position: absolute;
+            inset: -32px;
+            background-image: var(--photo-url);
+            background-size: cover;
+            background-position: var(--photo-pos);
+            opacity: 0.68;
+            filter: saturate(1.15) contrast(1.06) brightness(0.9);
+            transform: scale(1.04);
+        }
+
+        .bg-stage__veil {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 68% 58% at 76% 42%, rgba(193, 23, 24, 0.25), transparent 72%),
+                radial-gradient(ellipse 52% 46% at 22% 20%, rgba(255, 105, 100, 0.12), transparent 65%),
+                linear-gradient(90deg, rgba(7, 7, 10, 0.85) 0%, rgba(7, 7, 10, 0.54) 52%, rgba(7, 7, 10, 0.24) 100%),
+                linear-gradient(180deg, rgba(7, 7, 10, 0.45) 0%, rgba(7, 7, 10, 0.38) 55%, rgba(7, 7, 10, 0.82) 100%);
+        }
+
+        .header {
+            position: relative;
+            z-index: 30;
+            background: linear-gradient(180deg, rgba(7, 7, 10, 0.68) 0%, rgba(7, 7, 10, 0.08) 100%);
+        }
+
+        .header__inner {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 18px clamp(16px, 3vw, 32px) 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .header__left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 32px;
+            padding: 0 12px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: rgba(10, 10, 14, 0.42);
+            backdrop-filter: blur(10px);
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s var(--ease);
+        }
+
+        .btn-back:hover {
+            color: var(--ink);
+            background: rgba(255, 255, 255, 0.10);
+            transform: translateX(-2px);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .brand__mark {
+            height: 19px;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .brand__mark svg {
+            height: 100%;
+            width: auto;
+            display: block;
+        }
+
+        .brand__text strong {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: #ffffff;
+        }
+
+        .brand__text span {
+            display: block;
+            font-size: 9.5px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .btn-ghost {
+            height: 33px;
+            padding: 0 13px;
+            border-radius: 999px;
+            border: 1px solid var(--line-strong);
+            background: rgba(10, 10, 14, 0.42);
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            height: 33px;
+            padding: 0 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 105, 100, 0.4);
+            background: var(--red);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--red-bright);
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: clamp(22px, 3.5vw, 38px) clamp(16px, 3vw, 32px) 64px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--coral);
+            margin-bottom: 8px;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 0.98;
+            letter-spacing: -0.04em;
+        }
+
+        .hero h1 em {
+            font-family: var(--serif);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .hero p {
+            margin: 10px 0 0;
+            max-width: 56ch;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .hero__note {
+            font-size: 12px !important;
+            color: var(--coral) !important;
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin: 22px 0 18px;
+        }
+
+        .kpi,
+        .box {
+            padding: 18px 20px;
+            border-radius: 18px;
+            background: var(--glass);
+            border: 1px solid var(--line);
+            backdrop-filter: blur(16px);
+            margin-bottom: 18px;
+        }
+
+        .kpi {
+            margin-bottom: 0;
+        }
+
+        .kpi span {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .kpi strong {
+            display: block;
+            margin-top: 8px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .toolbar h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .toolbar p {
+            margin: 4px 0 0;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .config-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+
+        .field input,
+        .field select {
+            height: 37px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: rgba(7, 7, 11, 0.58);
+            color: var(--ink);
+            font-size: 13px;
+            padding: 0 11px;
+            outline: none;
+        }
+
+        .status-bar {
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: rgba(7, 7, 11, 0.45);
+            border: 1px solid var(--line);
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        .drop-zone {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 26px;
+            border-radius: 14px;
+            border: 1px dashed var(--line-strong);
+            background: rgba(7, 7, 11, 0.36);
+            cursor: pointer;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .step {
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: rgba(7, 7, 11, 0.32);
+        }
+
+        .step span {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--coral);
+        }
+
+        .step strong {
+            display: block;
+            font-size: 13.5px;
+            margin-top: 2px;
+        }
+
+        .step small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            padding: 11px 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--line);
+        }
+
+        th {
+            font-size: 10.5px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .table-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 60;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(16, 16, 22, 0.92);
+            border: 1px solid var(--line-strong);
+            color: var(--ink);
+            font-size: 12px;
+            opacity: 0;
+            transform: translateY(6px);
+            pointer-events: none;
+            transition: all 0.22s var(--ease);
+        }
+
+        .toast.is-show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 860px) {
+
+            .kpis,
+            .config-grid,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-stage" aria-hidden="true">
+        <div class="bg-stage__img"></div>
+        <div class="bg-stage__veil"></div>
+    </div>
+
+    <header class="header">
+        <div class="header__inner">
+            <div class="header__left">
+                <button class="btn-back" type="button" id="btnBack">← Volver</button>
+                <a class="brand" href="/">
+                    <span class="brand__mark" aria-hidden="true">
+                        <svg viewBox="12 65 182 70">
+                            <path
+                                d="M57 71h18l10 37 22-31V71l19 1 9 36 23-37h18l7 29-20-3-19 34h-21l2-8-5-2-7-25-20 35H74L62 96l-19 35H22l-7-29h17l4 6z"
+                                fill="currentColor"></path>
+                        </svg>
+                    </span>
+                    <span class="brand__text">
+                        <strong>Mas Zapatillas</strong>
+                        <span>Munich · Stock</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <span class="eyebrow">MÓDULO · MUNICH</span>
+            <h1>Munich <em>en stock.</em></h1>
+            <p>Consulta simulada de existencias e importación de ficheros CSV/Excel en entorno local.</p>
+            <p class="hero__note">La sincronización y la programación son simuladas; no se conecta a Munich ni al
+                almacén real.</p>
+        </section>
+
+        <section class="kpis" aria-label="Resumen de stock Munich">
+            <article class="kpi"><span>ÚLTIMA ACTUALIZACIÓN</span><strong id="munichLast">Sin actualizar</strong>
+            </article>
+            <article class="kpi"><span>REFERENCIAS ACTUALIZADAS</span><strong id="munichImported">0</strong></article>
+            <article class="kpi"><span>ACTUALIZACIÓN AUTOMÁTICA</span><strong id="munichScheduleLabel">Detenida</strong>
+            </article>
+        </section>
+
+        <section class="box">
+            <div class="toolbar">
+                <div>
+                    <span class="eyebrow">FUENTE SIMULADA</span>
+                    <h2>Consultar stock de Munich</h2>
+                    <p>La consulta y los cambios usan datos locales inventados; no acceden a Munich ni al almacén real.
+                    </p>
+                </div>
+                <div class="toolbar-actions">
+                    <button class="btn-ghost" id="munichFetch" type="button">Consultar fuente</button>
+                    <button class="btn-primary" id="munichForce" type="button">Forzar actualización</button>
+                </div>
+            </div>
+
+            <div class="config-grid">
+                <label class="field"><span>ID de almacén</span><input id="munichSyncWarehouse" value="06"
+                        maxlength="32"></label>
+                <label class="field"><span>Unidades a descontar</span><input id="munichSyncSubtract" type="number"
+                        min="0" step="1" value="0"></label>
+                <label class="field"><span>Programación local</span>
+                    <select id="munichSchedule">
+                        <option value="0">Desactivada</option>
+                        <option value="1">Cada minuto (demo)</option>
+                        <option value="5">Cada 5 minutos</option>
+                        <option value="15">Cada 15 minutos</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="status-bar" id="munichSyncStatus" role="status" aria-live="polite">
+                <span id="munichSyncText">Sin consulta reciente. Puedes revisar la fuente o forzar una actualización de
+                    prueba.</span>
+            </div>
+
+            <div class="hidden" id="munichSourcePreview">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>EAN</th>
+                                <th>Referencia</th>
+                                <th>Artículo</th>
+                                <th>Stock fuente</th>
+                                <th>Stock destino</th>
+                                <th>Resultado</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="munichSourceRows"></tbody>
+                    </table>
+                </div>
+                <div class="table-foot">
+                    <span id="munichSourceCount"></span>
+                    <button class="btn-primary" id="munichApplyUpdate" type="button">Aplicar esta actualización</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="box">
+            <div class="toolbar">
+                <div>
+                    <span class="eyebrow">ACTUALIZACIÓN DE STOCK</span>
+                    <h2>Importar archivo de existencias</h2>
+                    <p>Selecciona el fichero, asigna las columnas y revisa la vista previa antes de confirmar.</p>
+                </div>
+            </div>
+
+            <form id="munichUpload">
+                <label class="drop-zone" for="munichFile">
+                    <strong id="munichFileName">Elige un archivo CSV o Excel</strong>
+                    <small style="color:var(--muted)">Pulsa para buscar · máximo 8 MB</small>
+                    <input id="munichFile" name="file" type="file" accept=".csv,.xlsx" class="hidden">
+                </label>
+                <button class="btn-primary" type="submit">Preparar vista previa</button>
+            </form>
+
+            <div class="hidden" id="munichMapping" style="margin-top:16px">
+                <div class="config-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                    <label class="field"><span>Columna EAN</span><select id="munichEan"></select></label>
+                    <label class="field"><span>Columna de stock</span><select id="munichStock"></select></label>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead id="munichHead"></thead>
+                        <tbody id="munichRows"></tbody>
+                    </table>
+                </div>
+                <div class="table-foot">
+                    <span id="munichPreviewCount"></span>
+                    <button class="btn-primary" id="munichConfirm" type="button">Confirmar importación</button>
+                </div>
+            </div>
+
+            <div class="steps" id="munichEmpty" style="margin-top:16px">
+                <article class="step"><span>01</span><strong>Selecciona el archivo</strong><small>CSV o Excel de
+                        existencias</small></article>
+                <article class="step"><span>02</span><strong>Asigna las columnas</strong><small>EAN, stock y almacén
+                        destino</small></article>
+                <article class="step"><span>03</span><strong>Revisa y confirma</strong><small>Comprueba el resultado
+                        antes de importar</small></article>
+            </div>
+        </section>
+
+        <section class="box">
+            <span class="eyebrow">ACTIVIDAD RECIENTE</span>
+            <h2>Historial de importaciones</h2>
+            <div class="table-wrap" style="margin-top:12px">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Origen</th>
+                            <th>Tipo</th>
+                            <th>Almacén</th>
+                            <th>Referencias</th>
+                            <th>Actualizadas</th>
+                            <th>Omitidas</th>
+                        </tr>
+                    </thead>
+                    <tbody id="munichHistory"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="moduleToast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            let totalImported = 0;
+            let previewRows = [];
+            const history = [];
+
+            const toast = (msg) => {
+                const el = document.getElementById("moduleToast");
+                el.textContent = msg;
+                el.classList.add("is-show");
+                clearTimeout(toast._t);
+                toast._t = setTimeout(() => el.classList.remove("is-show"), 1300);
+            };
+
+            const SAMPLE_SOURCE = [
+                { ean: "8435001100214", ref: "MNC-11", item: "Goal Continental Rojo", src: 42, dst: 18 },
+                { ean: "8435001100221", ref: "MNC-14", item: "Massana Denim", src: 27, dst: 12 },
+                { ean: "8435001100238", ref: "MNC-19", item: "Gresca Classic", src: 35, dst: 9 }
+            ];
+
+            function buildSourceRows() {
+                const sub = Math.max(0, parseInt(document.getElementById("munichSyncSubtract").value, 10) || 0);
+                const now = new Date().toLocaleDateString("es-ES");
+                return SAMPLE_SOURCE.map((r) => {
+                    const nextStock = Math.max(0, r.src - sub);
+                    return { ...r, nextStock, status: nextStock !== r.dst ? "Actualizar" : "Sin cambios", date: now };
+                });
+            }
+
+            function fetchSource(autoApply) {
+                const rows = buildSourceRows();
+                const wh = document.getElementById("munichSyncWarehouse").value.trim() || "06";
+                document.getElementById("munichSourcePreview").classList.remove("hidden");
+                document.getElementById("munichSourceRows").innerHTML = rows.map((r) => (
+                    `<tr><td>${r.ean}</td><td><strong>${r.ref}</strong></td><td>${r.item}</td><td>${r.src} und</td><td>${r.dst} und</td><td>${r.status} → ${r.nextStock}</td><td>${r.date}</td></tr>`
+                )).join("");
+                document.getElementById("munichSourceCount").textContent = `${rows.length} referencias en almacén ${wh}`;
+                document.getElementById("munichSyncText").textContent = `Fuente simulada consultada para almacén ${wh}.`;
+                if (autoApply) applySource(rows, wh);
+            }
+
+            function applySource(rows, wh) {
+                const now = new Date().toLocaleString("es-ES");
+                totalImported += rows.length;
+                document.getElementById("munichLast").textContent = now;
+                document.getElementById("munichImported").textContent = String(totalImported);
+                history.unshift({ date: now, origin: "Fuente Munich (demo)", type: "Sincronización", wh, total: rows.length, updated: rows.length, skipped: 0 });
+                renderHistory();
+                toast("Actualización simulada aplicada");
+            }
+
+            function renderHistory() {
+                document.getElementById("munichHistory").innerHTML = history.map((h) => (
+                    `<tr><td>${h.date}</td><td>${h.origin}</td><td>${h.type}</td><td>${h.wh}</td><td>${h.total}</td><td>${h.updated}</td><td>${h.skipped}</td></tr>`
+                )).join("") || `<tr><td colspan="7" style="color:var(--muted)">Sin importaciones registradas aún.</td></tr>`;
+            }
+
+            document.getElementById("btnBack").addEventListener("click", () => window.history.length > 1 ? window.history.back() : (window.location.href = "/"));
+            document.getElementById("munichFetch").addEventListener("click", () => fetchSource(false));
+            document.getElementById("munichForce").addEventListener("click", () => fetchSource(true));
+            document.getElementById("munichApplyUpdate").addEventListener("click", () => applySource(buildSourceRows(), document.getElementById("munichSyncWarehouse").value.trim() || "06"));
+            document.getElementById("munichSchedule").addEventListener("change", (e) => {
+                const val = e.target.value;
+                document.getElementById("munichScheduleLabel").textContent = val === "0" ? "Detenida" : `Cada ${val} min`;
+                toast(val === "0" ? "Programación desactivada" : `Programación cada ${val} min`);
+            });
+
+            const fileInput = document.getElementById("munichFile");
+            fileInput.addEventListener("change", () => {
+                if (fileInput.files[0]) document.getElementById("munichFileName").textContent = fileInput.files[0].name;
+            });
+
+            document.getElementById("munichUpload").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const name = fileInput.files[0] ? fileInput.files[0].name : "existencias_demo.csv";
+                previewRows = [
+                    { EAN: "8435001100214", STOCK: "24" },
+                    { EAN: "8435001100221", STOCK: "16" }
+                ];
+                ["EAN", "STOCK"].forEach((col) => {
+                    document.getElementById("munichEan").innerHTML = `<option value="EAN">EAN</option>`;
+                    document.getElementById("munichStock").innerHTML = `<option value="STOCK">STOCK</option>`;
+                });
+                document.getElementById("munichHead").innerHTML = `<tr><th>EAN</th><th>STOCK</th></tr>`;
+                document.getElementById("munichRows").innerHTML = previewRows.map((r) => `<tr><td>${r.EAN}</td><td>${r.STOCK} und</td></tr>`).join("");
+                document.getElementById("munichPreviewCount").textContent = `Vista previa de ${name} (${previewRows.length} filas)`;
+                document.getElementById("munichMapping").classList.remove("hidden");
+                document.getElementById("munichEmpty").classList.add("hidden");
+            });
+
+            document.getElementById("munichConfirm").addEventListener("click", () => {
+                const now = new Date().toLocaleString("es-ES");
+                const wh = document.getElementById("munichSyncWarehouse").value.trim() || "06";
+                totalImported += previewRows.length;
+                document.getElementById("munichLast").textContent = now;
+                document.getElementById("munichImported").textContent = String(totalImported);
+                history.unshift({ date: now, origin: fileInput.files[0]?.name || "existencias_demo.csv", type: "Archivo", wh, total: previewRows.length, updated: previewRows.length, skipped: 0 });
+                renderHistory();
+                toast("Importación confirmada");
+            });
+
+            renderHistory();
+        })();
+    </script>
+</body>
+
+</html>

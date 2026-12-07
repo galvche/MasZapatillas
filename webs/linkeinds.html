@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simulador LinkedIn · Mas Zapatillas &amp; Mas Zapatillas Group</title>
+    <style>
+        :root {
+            --li-bg: #f4f2ee;
+            --li-surface: #ffffff;
+            --li-border: rgba(0, 0, 0, 0.08);
+            --li-text: rgba(0, 0, 0, 0.9);
+            --li-muted: rgba(0, 0, 0, 0.6);
+            --li-blue: #0a66c2;
+            --li-blue-hover: #004182;
+            --edit-bg: rgba(193, 23, 24, 0.045);
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font);
+            background: var(--li-bg);
+            color: var(--li-text);
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* BARRA DE CONTROL DEL SIMULADOR */
+        .sim-toolbar {
+            background: #18181f;
+            color: #f4f4f7;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 10px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .sim-toolbar__inner {
+            max-width: 1128px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .sim-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .sim-badge {
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(193, 23, 24, 0.25);
+            border: 1px solid rgba(255, 107, 102, 0.5);
+            color: #ff8e8a;
+            font-size: 11px;
+        }
+
+        .sim-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sim-pill {
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.06);
+            color: #e4e4ec;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .sim-pill.is-active {
+            background: #c11718;
+            border-color: #ff7c78;
+            color: #fff;
+        }
+
+        .sim-pill--toggle.is-active {
+            background: #0a66c2;
+            border-color: #6cb4ff;
+        }
+
+        /* BARRA GLOBAL DE LINKEDIN */
+        .li-navbar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--li-border);
+            padding: 0 20px;
+        }
+
+        .li-navbar__inner {
+            max-width: 1128px;
+            margin: 0 auto;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .li-nav-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .li-logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 4px;
+            background: var(--li-blue);
+            color: #fff;
+            font-weight: 800;
+            font-size: 20px;
+            display: grid;
+            place-items: center;
+            letter-spacing: -0.04em;
+            flex-shrink: 0;
+        }
+
+        .li-search {
+            height: 34px;
+            width: 240px;
+            border-radius: 4px;
+            background: #edf3f8;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--li-muted);
+            font-size: 13px;
+        }
+
+        .li-nav-items {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            color: var(--li-muted);
+            font-size: 11.5px;
+        }
+
+        /* LAYOUT PRINCIPAL DE PÁGINA DE EMPRESA */
+        .li-shell {
+            max-width: 1128px;
+            margin: 20px auto 56px;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .li-card {
+            background: var(--li-surface);
+            border: 1px solid var(--li-border);
+            border-radius: 8px;
+            overflow: visible;
+            margin-bottom: 12px;
+        }
+
+        /* RESALTADO DE CAMPOS EDITABLES POR ADMIN (SOLO CUANDO ESTÁ ACTIVO) */
+        body.show-editable [data-editable] {
+            position: relative;
+            outline: 1.5px dashed rgba(193, 23, 24, 0.55);
+            outline-offset: 2px;
+            background-color: var(--edit-bg);
+            border-radius: 6px;
+        }
+
+        body.show-editable [data-editable]::after {
+            content: attr(data-editable);
+            position: absolute;
+            top: -10px;
+            right: 8px;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: #c11718;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            pointer-events: none;
+            z-index: 10;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        body.show-editable .company-avatar[data-editable]::after {
+            top: auto;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            white-space: nowrap;
+        }
+
+        body.show-editable .company-banner[data-editable]::after {
+            top: 10px;
+            right: 12px;
+        }
+
+        /* BANNER MONTADO (FOTO + TEXTO DIRECTO) */
+        .company-banner {
+            height: 191px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px 8px 0 0;
+            background: #101014;
+        }
+
+        .company-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .company-banner__overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px 28px 20px 154px;
+            color: #ffffff;
+        }
+
+        .company-banner--retail .company-banner__overlay {
+            background: linear-gradient(90deg, rgba(16, 15, 14, 0.14) 0%, rgba(16, 15, 14, 0.72) 38%, rgba(16, 15, 14, 0.85) 100%);
+        }
+
+        .company-banner--group .company-banner__overlay {
+            background: linear-gradient(90deg, rgba(9, 9, 13, 0.32) 0%, rgba(9, 9, 13, 0.82) 38%, rgba(28, 10, 12, 0.92) 100%);
+        }
+
+        .company-banner__eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            opacity: 0.85;
+        }
+
+        .company-banner--group .company-banner__eyebrow {
+            color: #ff6b66;
+            opacity: 1;
+        }
+
+        .company-banner__headline {
+            margin: 0 0 4px;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .company-banner__sub {
+            margin: 0;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .company-header-body {
+            padding: 0 24px 20px;
+            position: relative;
+        }
+
+        .company-avatar {
+            width: 112px;
+            height: 112px;
+            margin-top: -58px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 4px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+            display: grid;
+            place-items: center;
+            position: relative;
+            z-index: 4;
+        }
+
+        .company-avatar--retail {
+            background: #121216;
+            color: #ffffff;
+        }
+
+        .company-avatar--group {
+            background: radial-gradient(circle at 85% 15%, #c11718 0%, #121217 72%);
+            color: #ffffff;
+        }
+
+        .company-avatar svg {
+            width: 68px;
+            height: auto;
+        }
+
+        .company-title {
+            margin: 0 0 4px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--li-text);
+        }
+
+        .company-tagline {
+            margin: 0 0 8px;
+            font-size: 15px;
+            color: var(--li-text);
+        }
+
+        .company-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 13.5px;
+            color: var(--li-muted);
+            margin-bottom: 14px;
+        }
+
+        .company-meta span+span::before {
+            content: "· ";
+            margin-right: 4px;
+        }
+
+        .company-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-bottom: 16px;
+        }
+
+        .li-btn {
+            height: 32px;
+            padding: 0 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid var(--li-blue);
+        }
+
+        .li-btn--primary {
+            background: var(--li-blue);
+            color: #ffffff;
+        }
+
+        .li-btn--primary:hover {
+            background: var(--li-blue-hover);
+        }
+
+        .li-btn--secondary {
+            background: #ffffff;
+            color: var(--li-blue);
+        }
+
+        .li-btn--ghost {
+            border-color: rgba(0, 0, 0, 0.6);
+            background: #ffffff;
+            color: var(--li-muted);
+        }
+
+        .li-tabs {
+            display: flex;
+            gap: 4px;
+            border-top: 1px solid var(--li-border);
+            margin: 0 -24px -20px;
+            padding: 0 16px;
+        }
+
+        .li-tab {
+            padding: 13px 16px;
+            background: transparent;
+            border: 0;
+            border-bottom: 2px solid transparent;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--li-muted);
+        }
+
+        .li-tab.is-active {
+            color: #057642;
+            border-bottom-color: #057642;
+        }
+
+        /* SECCIONES INTERNAS */
+        .li-section {
+            padding: 20px 24px;
+        }
+
+        .li-section h2 {
+            margin: 0 0 12px;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .li-about-text {
+            margin: 0 0 16px;
+            font-size: 14px;
+            color: var(--li-text);
+            white-space: pre-line;
+        }
+
+        .li-details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px 24px;
+            padding-top: 14px;
+            border-top: 1px solid var(--li-border);
+            font-size: 13.5px;
+        }
+
+        .li-details-grid dt {
+            font-weight: 600;
+            color: var(--li-text);
+            margin-bottom: 2px;
+        }
+
+        .li-details-grid dd {
+            margin: 0;
+            color: var(--li-muted);
+        }
+
+        .li-details-grid a {
+            color: var(--li-blue);
+            font-weight: 600;
+        }
+
+        /* PUBLICACIÓN CON IMAGEN MONTADA */
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .post-mini-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 6px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .post-mini-logo svg {
+            width: 28px;
+            height: auto;
+        }
+
+        .post-author strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .post-author small {
+            display: block;
+            font-size: 12px;
+            color: var(--li-muted);
+        }
+
+        .post-copy {
+            margin: 0 0 14px;
+            font-size: 14px;
+            white-space: pre-line;
+        }
+
+        .post-media {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--li-border);
+            margin-bottom: 12px;
+            aspect-ratio: 16 / 9;
+            background: #121216;
+        }
+
+        .post-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .post-media__caption {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 24px 20px 16px;
+            background: linear-gradient(0deg, rgba(10, 10, 14, 0.85) 0%, rgba(10, 10, 14, 0.35) 65%, transparent 100%);
+            color: #ffffff;
+        }
+
+        .post-media__tag {
+            display: inline-block;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            color: rgba(255, 255, 255, 0.84);
+        }
+
+        .post-media--group .post-media__tag {
+            color: #ff7c78;
+        }
+
+        .post-media__title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+        }
+
+        .post-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--li-muted);
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--li-border);
+        }
+
+        .post-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            padding-top: 6px;
+        }
+
+        .post-action-btn {
+            height: 36px;
+            border: 0;
+            border-radius: 4px;
+            background: transparent;
+            color: var(--li-muted);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .post-action-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .post-action-btn.is-liked {
+            color: var(--li-blue);
+        }
+
+        /* SIDEBAR DERECHA DE LINKEDIN */
+        .li-aside .li-card {
+            padding: 16px;
+        }
+
+        .li-aside h3 {
+            margin: 0 0 12px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .aside-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-top: 1px solid var(--li-border);
+        }
+
+        .aside-item:first-of-type {
+            border-top: 0;
+            padding-top: 0;
+        }
+
+        .aside-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 6px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            color: #fff;
+        }
+
+        .aside-logo svg {
+            width: 28px;
+            height: auto;
+        }
+
+        .aside-info strong {
+            display: block;
+            font-size: 13.5px;
+        }
+
+        .aside-info span {
+            display: block;
+            font-size: 12px;
+            color: var(--li-muted);
+        }
+
+        .copy-bar {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .copy-chip {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--li-border);
+            background: #f8f9fa;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--li-text);
+        }
+
+        .copy-chip:hover {
+            background: #eef3f8;
+        }
+
+        @media (max-width: 860px) {
+            .li-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .li-nav-items {
+                display: none;
+            }
+
+            .li-details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .company-banner__overlay {
+                padding: 16px 20px 16px 136px;
+            }
+
+            .company-banner__headline {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- BARRA DE CONTROL DEL SIMULADOR -->
+    <div class="sim-toolbar">
+        <div class="sim-toolbar__inner">
+            <div class="sim-brand">
+                <span class="sim-badge">Refresco LinkedIn</span>
+                <span>Vista previa de los 2 perfiles de empresa</span>
+            </div>
+            <div class="sim-controls">
+                <button type="button" class="sim-pill is-active" data-profile="retail">1. Mas Zapatillas
+                    (Tienda)</button>
+                <button type="button" class="sim-pill" data-profile="group">2. Mas Zapatillas Group (Marketing)</button>
+                <button type="button" class="sim-pill sim-pill--toggle" id="toggleEditableBtn">Marcar campos
+                    editables</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BARRA SUPERIOR REAL DE LINKEDIN -->
+    <header class="li-navbar">
+        <div class="li-navbar__inner">
+            <div class="li-nav-left">
+                <div class="li-logo" aria-label="LinkedIn">in</div>
+                <div class="li-search" id="liSearchText">Buscar</div>
+            </div>
+            <nav class="li-nav-items" aria-label="Navegación LinkedIn">
+                <span>Inicio</span>
+                <span>Mi red</span>
+                <span>Empleos</span>
+                <span>Mensajes</span>
+                <span>Notificaciones</span>
+                <span>Para empresas</span>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO DE PÁGINA DE EMPRESA -->
+    <div class="li-shell">
+        <main>
+            <!-- TARJETA PRINCIPAL DE CABECERA -->
+            <section class="li-card">
+                <div class="company-banner company-banner--retail" id="companyBanner" data-editable="Banner 1128×191">
+                    <img id="bannerImg" src="" alt="" referrerpolicy="no-referrer">
+                    <div class="company-banner__overlay">
+                        <span class="company-banner__eyebrow" id="bannerEyebrow"></span>
+                        <h2 class="company-banner__headline" id="bannerHeadline"></h2>
+                        <p class="company-banner__sub" id="bannerSub"></p>
+                    </div>
+                </div>
+
+                <div class="company-header-body">
+                    <div class="company-avatar company-avatar--retail" id="companyAvatar" data-editable="Logo 300×300">
+                        <svg viewBox="10 66 178 70" aria-hidden="true">
+                            <path
+                                d="M57 71h18l10 37 22-31V71l19 1 9 36 23-37h18l7 29-20-3-19 34h-21l2-8-5-2-7-25-20 35H74L62 96l-19 35H22l-7-29h17l4 6z"
+                                fill="currentColor" />
+                        </svg>
+                    </div>
+
+                    <h1 class="company-title">
+                        <span id="companyName" data-editable="Nombre">Mas Zapatillas</span>
+                    </h1>
+                    <p class="company-tagline" id="companyTagline" data-editable="Eslogan"></p>
+
+                    <div class="company-meta">
+                        <span id="companyIndustry" data-editable="Sector"></span>
+                        <span id="companyLocation" data-editable="Ubicación"></span>
+                        <span>412 seguidores</span>
+                        <span>11-50 empleados</span>
+                    </div>
+
+                    <div class="company-actions">
+                        <button type="button" class="li-btn li-btn--primary" id="followBtn">+ Seguir</button>
+                        <a class="li-btn li-btn--secondary" id="companyWebsiteBtn" href="https://maszapatillas.com"
+                            target="_blank" rel="noopener" data-editable="Botón URL">
+                            Visitar sitio web
+                        </a>
+                        <button type="button" class="li-btn li-btn--ghost">Más</button>
+                    </div>
+
+                    <div class="li-tabs">
+                        <button type="button" class="li-tab is-active" data-tab="all">Inicio</button>
+                        <button type="button" class="li-tab" data-tab="about">Acerca de</button>
+                        <button type="button" class="li-tab" data-tab="posts">Publicaciones</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ACERCA DE -->
+            <section class="li-card li-section" id="aboutSection">
+                <h2>Acerca de</h2>
+                <p class="li-about-text" id="companyAbout" data-editable="Descripción Acerca de"></p>
+
+                <dl class="li-details-grid">
+                    <div data-editable="Sitio web">
+                        <dt>Sitio web</dt>
+                        <dd><a id="companyUrlLink" href="https://maszapatillas.com" target="_blank"
+                                rel="noopener">https://maszapatillas.com</a></dd>
+                    </div>
+                    <div data-editable="URL LinkedIn">
+                        <dt>URL de LinkedIn</dt>
+                        <dd><a id="companyLiLink" href="https://www.linkedin.com/company/maszapatillas/" target="_blank"
+                                rel="noopener">linkedin.com/company/maszapatillas</a></dd>
+                    </div>
+                    <div data-editable="Especialidades">
+                        <dt>Especialidades</dt>
+                        <dd id="companySpecialties"></dd>
+                    </div>
+                    <div data-editable="Sede principal">
+                        <dt>Sede</dt>
+                        <dd id="companyHq">Cádiz, Andalucía, España</dd>
+                    </div>
+                </dl>
+
+                <div class="copy-bar">
+                    <button type="button" class="copy-chip" id="copyAboutBtn">Copiar «Acerca de»</button>
+                    <button type="button" class="copy-chip" id="copyPostBtn">Copiar texto de publicación</button>
+                </div>
+            </section>
+
+            <!-- PUBLICACIÓN DESTACADA -->
+            <article class="li-card li-section" id="postSection" data-editable="Publicación de relanzamiento">
+                <div class="post-header">
+                    <div class="post-mini-logo company-avatar--retail" id="postMiniLogo">
+                        <svg viewBox="10 66 178 70" aria-hidden="true">
+                            <path
+                                d="M57 71h18l10 37 22-31V71l19 1 9 36 23-37h18l7 29-20-3-19 34h-21l2-8-5-2-7-25-20 35H74L62 96l-19 35H22l-7-29h17l4 6z"
+                                fill="#ffffff" />
+                        </svg>
+                    </div>
+                    <div class="post-author">
+                        <strong id="postAuthorName">Mas Zapatillas</strong>
+                        <small>412 seguidores · Ahora</small>
+                    </div>
+                </div>
+
+                <p class="post-copy" id="postCopy"></p>
+
+                <div class="post-media" id="postMedia">
+                    <img id="postImg" src="" alt="" referrerpolicy="no-referrer">
+                    <div class="post-media__caption">
+                        <span class="post-media__tag" id="postTag"></span>
+                        <p class="post-media__title" id="postImgTitle"></p>
+                    </div>
+                </div>
+
+                <div class="post-stats">
+                    <span id="likeCount">28 recomendaciones</span>
+                    <span>4 comentarios · 3 veces compartido</span>
+                </div>
+
+                <div class="post-actions">
+                    <button type="button" class="post-action-btn" id="likeBtn">Recomendar</button>
+                    <button type="button" class="post-action-btn">Comentar</button>
+                    <button type="button" class="post-action-btn">Compartir</button>
+                    <button type="button" class="post-action-btn">Enviar</button>
+                </div>
+            </article>
+        </main>
+
+        <!-- COLUMNA LATERAL REAL DE LINKEDIN -->
+        <aside class="li-aside">
+            <div class="li-card">
+                <h3>Páginas del grupo</h3>
+
+                <div class="aside-item">
+                    <div class="aside-logo company-avatar--retail">
+                        <svg viewBox="10 66 178 70" aria-hidden="true">
+                            <path
+                                d="M57 71h18l10 37 22-31V71l19 1 9 36 23-37h18l7 29-20-3-19 34h-21l2-8-5-2-7-25-20 35H74L62 96l-19 35H22l-7-29h17l4 6z"
+                                fill="#ffffff" />
+                        </svg>
+                    </div>
+                    <div class="aside-info">
+                        <strong>Mas Zapatillas</strong>
+                        <span>Retail &amp; Moda Urbana</span>
+                        <a href="https://www.linkedin.com/company/maszapatillas/" target="_blank" rel="noopener"
+                            style="color:var(--li-blue);font-size:12px;font-weight:600;">/company/maszapatillas</a>
+                    </div>
+                </div>
+
+                <div class="aside-item">
+                    <div class="aside-logo company-avatar--group">
+                        <svg viewBox="10 66 178 70" aria-hidden="true">
+                            <path
+                                d="M57 71h18l10 37 22-31V71l19 1 9 36 23-37h18l7 29-20-3-19 34h-21l2-8-5-2-7-25-20 35H74L62 96l-19 35H22l-7-29h17l4 6z"
+                                fill="#ffffff" />
+                        </svg>
+                    </div>
+                    <div class="aside-info">
+                        <strong>Mas Zapatillas Group</strong>
+                        <span>Marketing Digital &amp; CRO</span>
+                        <a href="https://www.linkedin.com/company/maszapatillas-group/" target="_blank" rel="noopener"
+                            style="color:var(--li-blue);font-size:12px;font-weight:600;">/company/maszapatillas-group</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="li-card">
+                <h3>Checklist de actualización</h3>
+                <ul style="margin:0;padding-left:18px;font-size:12.5px;color:var(--li-muted);display:grid;gap:6px;">
+                    <li>Subir logo cuadrado (300×300 px) con isotipo MZ.</li>
+                    <li>Subir portada panorámica (1128×191 px).</li>
+                    <li>Actualizar eslogan, sector y URL oficial.</li>
+                    <li>Publicar el post de refresco y fijarlo arriba.</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        const PROFILES = {
+            retail: {
+                name: "Mas Zapatillas",
+                search: "Mas Zapatillas",
+                bannerClass: "company-banner company-banner--retail",
+                bannerSrc: "https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=1600&q=85",
+                bannerAlt: "Estanterías con selección de zapatillas y calzado urbano",
+                bannerEyebrow: "DESDE 1984 · CÁDIZ, ANDALUCÍA",
+                bannerHeadline: "Zapatillas y moda urbana con criterio de tienda",
+                bannerSub: "Tiendas físicas y e-commerce · maszapatillas.com",
+                postSrc: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=1400&q=85",
+                postAlt: "Zapatillas deportivas y estilismo urbano",
+                postMediaClass: "post-media post-media--retail",
+                postTag: "MAS ZAPATILLAS · RETAIL & E-COMMERCE",
+                postImgTitle: "Selección multimarca, tiendas físicas en Andalucía y tienda online.",
+                avatarClass: "company-avatar company-avatar--retail",
+                miniLogoClass: "post-mini-logo company-avatar--retail",
+                tagline: "Zapatillas, moda urbana y selección multimarca desde 1984. Tiendas físicas en Andalucía y e-commerce.",
+                industry: "Comercio al por menor de prendas de vestir y moda",
+                location: "Cádiz, Andalucía",
+                website: "https://maszapatillas.com",
+                liUrl: "https://www.linkedin.com/company/maszapatillas/",
+                liLabel: "linkedin.com/company/maszapatillas",
+                specialties: "Sneakers, Moda urbana, Retail omnicanal, E-commerce de calzado, Selección multimarca",
+                about: "Nacimos en 1984 con una idea sencilla: acercar las mejores zapatillas y colecciones de moda urbana con trato cercano, criterio de producto y disponibilidad real.\n\nHoy combinamos nuestras tiendas físicas en Andalucía con nuestra tienda online para ofrecer una selección cuidada de calzado deportivo, streetwear y básicos esenciales, manteniendo la atención personalizada de siempre.",
+                postCopy: "Más de cuatro décadas seleccionando zapatillas y moda urbana con el mismo criterio del primer día.\n\nRenovamos nuestra presencia digital para compartir novedades de colección, lanzamientos y el día a día de nuestro equipo en tienda y online.\n\nDescubre la selección completa en maszapatillas.com"
+            },
+            group: {
+                name: "Mas Zapatillas Group",
+                search: "Mas Zapatillas Group",
+                bannerClass: "company-banner company-banner--group",
+                bannerSrc: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85",
+                bannerAlt: "Equipo trabajando sobre estrategia digital y rendimiento en mesa",
+                bannerEyebrow: "MAS ZAPATILLAS GROUP · CÁDIZ",
+                bannerHeadline: "Paid Media, CRO y SEO para generar ventas reales",
+                bannerSub: "Estrategia directa y datos claros para marcas y e-commerce",
+                postSrc: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
+                postAlt: "Revisión de métricas y rendimiento de campañas en portátil",
+                postMediaClass: "post-media post-media--group",
+                postTag: "PAID MEDIA · CRO WEB · SEO",
+                postImgTitle: "Crecimiento medible y conversión real sin ruido ni intermediarios.",
+                avatarClass: "company-avatar company-avatar--group",
+                miniLogoClass: "post-mini-logo company-avatar--group",
+                tagline: "Marketing digital pensado para generar ventas reales. Paid Media, CRO y crecimiento para marcas y e-commerce.",
+                industry: "Servicios de publicidad y marketing digital",
+                location: "Cádiz, Andalucía",
+                website: "https://maszapatillas.com",
+                liUrl: "https://www.linkedin.com/company/maszapatillas-group/",
+                liLabel: "linkedin.com/company/maszapatillas-group",
+                specialties: "Paid Media (Meta & Google Ads), CRO y conversión web, SEO comercial, Estrategia e-commerce, Analítica",
+                about: "En Mas Zapatillas Group ayudamos a marcas y negocios a captar clientes de calidad, mejorar la conversión de su web y tomar decisiones con datos claros, sin ruido ni estructuras innecesarias.\n\nNuestro enfoque nace del retail real desde 1984: entendemos el margen, la rotación de producto y la rentabilidad por canal antes de escalar inversión.",
+                postCopy: "El marketing digital funciona cuando se mide por margen y ventas reales, no por métricas de vanidad.\n\nEstrenamos imagen y enfoque en Mas Zapatillas Group: trabajamos junto a marcas y tiendas online en Paid Media, CRO web y demanda orgánica con ejecución directa y sin intermediarios.\n\nSi quieres revisar dónde está hoy tu mayor palanca de mejora, hablamos."
+            }
+        };
+
+        let currentKey = "retail";
+
+        function renderProfile(key) {
+            currentKey = key;
+            const p = PROFILES[key];
+            document.getElementById("liSearchText").textContent = p.search;
+
+            const banner = document.getElementById("companyBanner");
+            banner.className = p.bannerClass;
+
+            const bannerImg = document.getElementById("bannerImg");
+            bannerImg.src = p.bannerSrc;
+            bannerImg.alt = p.bannerAlt;
+
+            document.getElementById("bannerEyebrow").textContent = p.bannerEyebrow;
+            document.getElementById("bannerHeadline").textContent = p.bannerHeadline;
+            document.getElementById("bannerSub").textContent = p.bannerSub;
+
+            const postMedia = document.getElementById("postMedia");
+            postMedia.className = p.postMediaClass;
+
+            const postImg = document.getElementById("postImg");
+            postImg.src = p.postSrc;
+            postImg.alt = p.postAlt;
+
+            document.getElementById("postTag").textContent = p.postTag;
+            document.getElementById("postImgTitle").textContent = p.postImgTitle;
+
+            document.getElementById("companyAvatar").className = p.avatarClass;
+            document.getElementById("postMiniLogo").className = p.miniLogoClass;
+            document.getElementById("companyName").textContent = p.name;
+            document.getElementById("postAuthorName").textContent = p.name;
+            document.getElementById("companyTagline").textContent = p.tagline;
+            document.getElementById("companyIndustry").textContent = p.industry;
+            document.getElementById("companyLocation").textContent = p.location;
+            document.getElementById("companyWebsiteBtn").href = p.website;
+
+            const urlLink = document.getElementById("companyUrlLink");
+            urlLink.href = p.website;
+            urlLink.textContent = p.website;
+
+            const liLink = document.getElementById("companyLiLink");
+            liLink.href = p.liUrl;
+            liLink.textContent = p.liLabel;
+
+            document.getElementById("companySpecialties").textContent = p.specialties;
+            document.getElementById("companyAbout").textContent = p.about;
+            document.getElementById("postCopy").textContent = p.postCopy;
+
+            document.querySelectorAll("[data-profile]").forEach((btn) => {
+                btn.classList.toggle("is-active", btn.dataset.profile === key);
+            });
+        }
+
+        document.querySelectorAll("[data-profile]").forEach((btn) => {
+            btn.addEventListener("click", () => renderProfile(btn.dataset.profile));
+        });
+
+        document.getElementById("toggleEditableBtn").addEventListener("click", (e) => {
+            const active = document.body.classList.toggle("show-editable");
+            e.currentTarget.classList.toggle("is-active", active);
+        });
+
+        document.querySelectorAll(".li-tab").forEach((tab) => {
+            tab.addEventListener("click", () => {
+                document.querySelectorAll(".li-tab").forEach((t) => t.classList.remove("is-active"));
+                tab.classList.add("is-active");
+                const mode = tab.dataset.tab;
+                document.getElementById("aboutSection").hidden = mode === "posts";
+                document.getElementById("postSection").hidden = mode === "about";
+            });
+        });
+
+        document.getElementById("followBtn").addEventListener("click", (e) => {
+            const following = e.currentTarget.classList.toggle("is-following");
+            e.currentTarget.textContent = following ? "Siguiendo" : "+ Seguir";
+        });
+
+        let likes = 28;
+        document.getElementById("likeBtn").addEventListener("click", (e) => {
+            const liked = e.currentTarget.classList.toggle("is-liked");
+            likes += liked ? 1 : -1;
+            document.getElementById("likeCount").textContent = `${likes} recomendaciones`;
+        });
+
+        document.getElementById("copyAboutBtn").addEventListener("click", async (e) => {
+            await navigator.clipboard.writeText(PROFILES[currentKey].about);
+            e.currentTarget.textContent = "Copiado";
+            setTimeout(() => { e.currentTarget.textContent = "Copiar «Acerca de»"; }, 1600);
+        });
+
+        document.getElementById("copyPostBtn").addEventListener("click", async (e) => {
+            await navigator.clipboard.writeText(PROFILES[currentKey].postCopy);
+            e.currentTarget.textContent = "Copiado";
+            setTimeout(() => { e.currentTarget.textContent = "Copiar texto de publicación"; }, 1600);
+        });
+
+        renderProfile("retail");
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1473 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070709">
+  <title>Infosol · Mas Zapatillas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070709;
+      --ink: #f6f6fa;
+      --muted: #b8b8cc;
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.25);
+      --glass: rgba(11, 11, 16, 0.50);
+      --glass-hover: rgba(18, 18, 26, 0.66);
+      --red: #c11718;
+      --red-bright: #df1e20;
+      --coral: #ff6964;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+      --max: 1220px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+      --spot-1: rgba(193, 23, 24, 0.30);
+      --spot-2: rgba(255, 90, 75, 0.14);
+      --photo-url: url("https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=85");
+      --photo-pos: 74% 54%;
+      --photo-op: 0.72;
+      --photo-scale: 1.04;
+    }
+
+    body[data-view="productos"] {
+      --spot-1: rgba(215, 36, 32, 0.26);
+      --spot-2: rgba(255, 255, 255, 0.08);
+      --photo-pos: 68% 44%;
+      --photo-op: 0.74;
+      --photo-scale: 1.06;
+    }
+
+    body[data-view="almacenes"] {
+      --spot-1: rgba(193, 23, 24, 0.24);
+      --spot-2: rgba(255, 110, 95, 0.12);
+      --photo-pos: 78% 58%;
+      --photo-op: 0.68;
+      --photo-scale: 1.07;
+    }
+
+    body[data-view="configuracion"] {
+      --spot-1: rgba(193, 23, 24, 0.20);
+      --spot-2: rgba(255, 255, 255, 0.06);
+      --photo-pos: 62% 66%;
+      --photo-op: 0.54;
+      --photo-scale: 1.03;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* FONDO FOTOGRÁFICO INTEGRADO */
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #070709;
+    }
+
+    .bg-stage__img {
+      position: absolute;
+      inset: -32px;
+      background-image: var(--photo-url);
+      background-size: cover;
+      background-position: var(--photo-pos);
+      opacity: var(--photo-op);
+      filter: saturate(1.18) contrast(1.06) brightness(0.94);
+      transform: scale(var(--photo-scale));
+      transition:
+        background-position 0.7s var(--ease),
+        opacity 0.5s var(--ease),
+        transform 0.85s var(--ease);
+    }
+
+    .bg-stage__veil {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 68% 58% at 76% 42%, var(--spot-1), transparent 72%),
+        radial-gradient(ellipse 52% 46% at 22% 20%, var(--spot-2), transparent 65%),
+        linear-gradient(90deg, rgba(7, 7, 10, 0.82) 0%, rgba(7, 7, 10, 0.50) 52%, rgba(7, 7, 10, 0.20) 100%),
+        linear-gradient(180deg, rgba(7, 7, 10, 0.42) 0%, rgba(7, 7, 10, 0.34) 55%, rgba(7, 7, 10, 0.78) 100%);
+      transition: background 0.5s var(--ease);
+    }
+
+    /* HEADER TRANSPARENTE INTEGRADO */
+    .header {
+      position: relative;
+      z-index: 30;
+      background: linear-gradient(180deg, rgba(7, 7, 10, 0.68) 0%, rgba(7, 7, 10, 0.08) 100%);
+    }
+
+    .header__inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 18px clamp(16px, 3vw, 32px) 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .header__left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(10, 10, 14, 0.38);
+      backdrop-filter: blur(10px);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        color 0.2s ease,
+        background 0.22s var(--ease),
+        border-color 0.22s var(--ease),
+        transform 0.25s var(--ease-spring);
+    }
+
+    .btn-back svg {
+      width: 13px;
+      height: 13px;
+      transition: transform 0.24s var(--ease-spring);
+    }
+
+    .btn-back:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.10);
+      border-color: var(--line-strong);
+      transform: translateX(-2px);
+    }
+
+    .btn-back:hover svg {
+      transform: translateX(-2px);
+    }
+
+    .btn-back:active {
+      transform: scale(0.97);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.25s var(--ease-spring);
+    }
+
+    .brand:hover {
+      transform: translateY(-1px);
+    }
+
+    .brand__mark {
+      height: 19px;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      transition: transform 0.3s var(--ease-spring);
+    }
+
+    .brand:hover .brand__mark {
+      transform: scale(1.06);
+    }
+
+    .brand__mark svg {
+      height: 100%;
+      width: auto;
+      display: block;
+    }
+
+    .brand__text strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .brand__text span {
+      display: block;
+      font-size: 9.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(10, 10, 14, 0.38);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+    }
+
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.22s var(--ease), color 0.2s var(--ease), transform 0.25s var(--ease-spring);
+    }
+
+    .tab svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      transition: transform 0.25s var(--ease-spring);
+    }
+
+    .tab:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .tab:hover svg {
+      transform: scale(1.12);
+    }
+
+    .tab:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .tab.is-active {
+      background: var(--red);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(193, 23, 24, 0.32);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      height: 33px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(10, 10, 14, 0.38);
+      backdrop-filter: blur(10px);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.25s var(--ease-spring);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      height: 33px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 105, 100, 0.4);
+      background: var(--red);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease-spring);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-bright);
+      box-shadow: 0 6px 18px rgba(223, 30, 32, 0.38);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* CONTENIDO */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(22px, 3.5vw, 38px) clamp(16px, 3vw, 32px) 64px;
+    }
+
+    .fade-swap {
+      animation: viewIn 0.32s var(--ease) both;
+    }
+
+    @keyframes viewIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 8px;
+    }
+
+    .eyebrow svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    .hero h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin: 10px 0 0;
+      max-width: 54ch;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .hero__meta {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .hero__meta strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    /* PANEL DE FILTROS + MODO INTEGRADO */
+    .filter-panel {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      margin-bottom: 18px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field select,
+    .field input {
+      height: 37px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(7, 7, 11, 0.56);
+      color: var(--ink);
+      font-size: 13px;
+      padding: 0 11px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field select:hover,
+    .field input:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--coral);
+      box-shadow: 0 0 0 3px rgba(255, 105, 100, 0.13);
+    }
+
+    .filters__btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .sub-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .sub-label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: rgba(7, 7, 11, 0.48);
+      color: var(--muted);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.24s var(--ease-spring);
+    }
+
+    .chip:hover {
+      color: var(--ink);
+      border-color: rgba(255, 255, 255, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .chip:active {
+      transform: scale(0.97);
+    }
+
+    .chip.is-active {
+      background: rgba(193, 23, 24, 0.24);
+      border-color: var(--coral);
+      color: var(--ink);
+    }
+
+    .sub-bar select {
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(7, 7, 11, 0.65);
+      color: var(--ink);
+      font-size: 11.5px;
+      padding: 0 8px;
+      outline: none;
+    }
+
+    /* KPIS */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      transition: transform 0.28s var(--ease-spring), background 0.24s var(--ease), border-color 0.24s var(--ease);
+    }
+
+    .kpi:hover {
+      transform: translateY(-2px);
+      background: var(--glass-hover);
+      border-color: var(--line-strong);
+    }
+
+    .kpi__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi__head svg {
+      width: 14px;
+      height: 14px;
+      color: var(--coral);
+      transition: transform 0.28s var(--ease-spring);
+    }
+
+    .kpi:hover .kpi__head svg {
+      transform: scale(1.15);
+    }
+
+    .kpi strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .kpi small {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--coral);
+    }
+
+    /* ANALÍTICA */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .box {
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+
+    .box__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .box__head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .box__head span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .bars {
+      height: 170px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .col {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .col__pair {
+      width: 100%;
+      max-width: 36px;
+      height: 140px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .bar {
+      flex: 1;
+      border-radius: 5px 5px 2px 2px;
+      min-height: 8px;
+      transition: height 0.4s var(--ease), transform 0.24s var(--ease-spring), filter 0.2s ease;
+    }
+
+    .col:hover .bar {
+      transform: translateY(-2px);
+      filter: brightness(1.16);
+    }
+
+    .bar--a {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .bar--b {
+      background: linear-gradient(180deg, var(--coral), var(--red));
+    }
+
+    .col small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .mix {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mix__row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13px;
+    }
+
+    .mix__meta {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .mix__track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .mix__fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--red), var(--coral));
+      transition: width 0.4s var(--ease);
+    }
+
+    /* TABLA */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 11px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.18s ease;
+    }
+
+    th {
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .badge-se {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 105, 100, 0.16);
+      color: var(--coral);
+    }
+
+    /* CONFIGURACIÓN */
+    .cfg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .cfg-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .cfg-field input {
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(7, 7, 11, 0.56);
+      color: var(--ink);
+      padding: 0 12px;
+      outline: none;
+    }
+
+    .cfg-field input:focus {
+      border-color: var(--coral);
+    }
+
+    .cfg-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 6px;
+      border-radius: 10px;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .cfg-check:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .cfg-check span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-note {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 60;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(16, 16, 22, 0.88);
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      font-size: 11.5px;
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .status-note.is-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .filters__btns {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+      }
+
+      .kpis,
+      .cfg-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero__meta {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 580px) {
+
+      .filters,
+      .kpis,
+      .cfg-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body data-view="rentabilidad">
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-stage__img"></div>
+    <div class="bg-stage__veil"></div>
+  </div>
+
+  <svg class="hidden" aria-hidden="true">
+    <symbol id="ic-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M19 12H5" />
+      <path d="m12 19-7-7 7-7" />
+    </symbol>
+    <symbol id="ic-rentabilidad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 3v18h18" />
+      <path d="m19 9-5 5-4-4-3 3" />
+    </symbol>
+    <symbol id="ic-productos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+      <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+      <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+      <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+      <path d="M7 8v8" />
+      <path d="M11 8v8" />
+      <path d="M14 8v8" />
+      <path d="M17 8v8" />
+    </symbol>
+    <symbol id="ic-almacenes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <path d="M9 22V12h6v10" />
+    </symbol>
+    <symbol id="ic-config" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3" />
+      <path
+        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+    </symbol>
+  </svg>
+
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__left">
+        <button class="btn-back" type="button" id="btnBack" aria-label="Volver">
+          <svg aria-hidden="true">
+            <use href="#ic-back"></use>
+          </svg>
+          <span>Volver</span>
+        </button>
+
+        <button class="brand" type="button" data-go="rentabilidad" aria-label="Mas Zapatillas · Infosol">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="12 65 182 70" role="presentation">
+              <path
+                d="M57 71h18l10 37 22-31V71l19 1 9 36 23-37h18l7 29-20-3-19 34h-21l2-8-5-2-7-25-20 35H74L62 96l-19 35H22l-7-29h17l4 6z"
+                fill="currentColor"></path>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <strong>Mas Zapatillas</strong>
+            <span>Infosol · Gestión</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="tabs" aria-label="Secciones de Infosol">
+        <button class="tab is-active" type="button" data-go="rentabilidad">
+          <svg aria-hidden="true">
+            <use href="#ic-rentabilidad"></use>
+          </svg>
+          <span>Rentabilidad</span>
+        </button>
+        <button class="tab" type="button" data-go="productos">
+          <svg aria-hidden="true">
+            <use href="#ic-productos"></use>
+          </svg>
+          <span>Productos</span>
+        </button>
+        <button class="tab" type="button" data-go="almacenes">
+          <svg aria-hidden="true">
+            <use href="#ic-almacenes"></use>
+          </svg>
+          <span>Almacenes</span>
+        </button>
+        <button class="tab" type="button" data-go="configuracion">
+          <svg aria-hidden="true">
+            <use href="#ic-config"></use>
+          </svg>
+          <span>Configuración</span>
+        </button>
+      </nav>
+
+      <div class="actions">
+        <button class="btn-ghost" type="button" id="btnPrint">Imprimir</button>
+        <button class="btn-primary" type="button" id="btnExport">Exportar ↓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContainer">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">
+          <svg id="heroIcon" aria-hidden="true">
+            <use href="#ic-rentabilidad"></use>
+          </svg>
+          <span id="heroEyebrow">INFOSOL · RENTABILIDAD</span>
+        </div>
+        <h1 id="heroTitle">Entradas y ventas<br><em>en cruce.</em></h1>
+        <p id="heroDesc">Cruce de compras (F_ENT/F_LEN) y ventas (F_FAC/F_LFA) por EAN o referencia.</p>
+      </div>
+      <div class="hero__meta">
+        <strong id="todayText"></strong>
+        <span>Mas Zapatillas · Cádiz</span>
+      </div>
+    </section>
+
+    <div id="viewData">
+      <section class="filter-panel" aria-label="Filtros y opciones">
+        <div class="filters">
+          <div class="field">
+            <label for="fFamilia">Familia</label>
+            <select id="fFamilia">
+              <option value="Todas">Todas</option>
+              <option value="Zapatillas">Zapatillas</option>
+              <option value="Chándals">Chándals</option>
+              <option value="Ropa">Ropa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fMarca">Marca</label>
+            <select id="fMarca">
+              <option value="Todas">Todas</option>
+              <option value="Nike">Nike</option>
+              <option value="Adidas">Adidas</option>
+              <option value="Puma">Puma</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fAlmacen">Almacén</label>
+            <select id="fAlmacen">
+              <option value="Todos">Todos</option>
+              <option value="Central Cádiz">Central Cádiz</option>
+              <option value="Tienda Jerez">Tienda Jerez</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fSearch">EAN / Referencia / Modelo</label>
+            <input id="fSearch" type="search" placeholder="Ej. MZ-104 o 8435123456789">
+          </div>
+          <div class="filters__btns">
+            <button class="btn-ghost" type="button" id="btnReset">Limpiar</button>
+            <button class="btn-primary" type="button" id="btnFilter">Filtrar</button>
+          </div>
+        </div>
+        <div class="sub-bar" id="subBar"></div>
+      </section>
+
+      <section class="kpis" aria-label="Indicadores"></section>
+
+      <section class="grid-2">
+        <article class="box">
+          <div class="box__head">
+            <h2 id="chartTitle">Ritmo de entradas y ventas</h2>
+            <span id="chartLegend">Entradas · Ventas</span>
+          </div>
+          <div class="bars" id="barsBox"></div>
+        </article>
+
+        <article class="box">
+          <div class="box__head">
+            <h2 id="mixTitle">Peso en cruce por familia</h2>
+            <span id="mixTotal">0 und</span>
+          </div>
+          <div class="mix" id="mixBox"></div>
+        </article>
+      </section>
+
+      <section class="box" aria-label="Tabla de resultados">
+        <div class="box__head">
+          <h2 id="tableTitle">Cruce por referencia</h2>
+          <span id="tableCount">0 registros</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="tHead"></thead>
+            <tbody id="tBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section id="viewConfig" class="hidden" aria-label="Configuración">
+      <div class="cfg-grid">
+        <article class="box">
+          <div class="box__head">
+            <h2>Base de datos y exportación</h2>
+            <span>Access · .xlsx</span>
+          </div>
+          <label class="cfg-field">
+            <span>Ruta de base de datos (.accdb / .mdb)</span>
+            <input id="cfgDb" value="C:\MasZapatillas\Datos\Infosol.accdb">
+          </label>
+          <label class="cfg-field">
+            <span>Carpeta de exportación</span>
+            <input id="cfgOut" value="C:\Users\Admin\Downloads">
+          </label>
+          <label class="cfg-field">
+            <span>Días por defecto en rango de fechas</span>
+            <input id="cfgDays" type="number" value="30">
+          </label>
+        </article>
+
+        <article class="box">
+          <div class="box__head">
+            <h2>Seguridad y cierre</h2>
+            <span>My.Settings</span>
+          </div>
+          <label class="cfg-field">
+            <span>Clave de seguridad para rutas predeterminadas</span>
+            <input id="cfgKey" type="password" placeholder="Introduce clave para desbloquear">
+          </label>
+          <label class="cfg-check">
+            <div><strong>Mantener en segundo plano al cerrar</strong><span>Equivale a rdbtnSegundoP</span></div>
+            <input id="cfgBg" type="checkbox" checked>
+          </label>
+          <label class="cfg-check">
+            <div><strong>Exportación OpenXML (.xlsx)</strong><span>Genera libro con fecha y hora</span></div>
+            <input id="cfgXlsx" type="checkbox" checked>
+          </label>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="status-note" id="statusNote"></div>
+
+  <script>
+    (function () {
+      const DATA = [
+        { ref: "MZ-104", ean: "8435104000112", modelo: "Air Runner Pro", familia: "Zapatillas", marca: "Nike", temporada: "PV-26", almacen: "Central Cádiz", costeE: 42000, ventaV: 74500, cantE: 640, cantV: 510, pvp: 116, stock: 360, costoUd: 65.62 },
+        { ref: "MZ-218", ean: "8435218000228", modelo: "Tracksuit Fleece", familia: "Chándals", marca: "Adidas", temporada: "OI-26", almacen: "Tienda Jerez", costeE: 28500, ventaV: 49200, cantE: 410, cantV: 335, pvp: 120, stock: 215, costoUd: 69.51 },
+        { ref: "MZ-089", ean: "8435089000334", modelo: "Heavy Tee Core", familia: "Ropa", marca: "Puma", temporada: "PV-26", almacen: "Central Cádiz", costeE: 14200, ventaV: 26800, cantE: 390, cantV: 310, pvp: 69, stock: 240, costoUd: 0 },
+        { ref: "MZ-312", ean: "8435312000441", modelo: "Court Low Retro", familia: "Zapatillas", marca: "Adidas", temporada: "OI-26", almacen: "Tienda Jerez", costeE: 36400, ventaV: 63900, cantE: 520, cantV: 445, pvp: 123, stock: 290, costoUd: 70.00 }
+      ];
+
+      const MONTHS = [
+        { m: "Jul", a: 52, b: 76 },
+        { m: "Ago", a: 47, b: 70 },
+        { m: "Sep", a: 60, b: 88 },
+        { m: "Oct", a: 55, b: 82 },
+        { m: "Nov", a: 64, b: 93 },
+        { m: "Dic", a: 58, b: 86 }
+      ];
+
+      let view = "rentabilidad";
+      let historyStack = ["rentabilidad"];
+      let rentMode = "cruzada";
+      let aggFunc = "Average";
+      let prodSeason = "Todas";
+
+      const VIEW_META = {
+        rentabilidad: {
+          icon: "#ic-rentabilidad",
+          eyebrow: "INFOSOL · RENTABILIDAD",
+          title: "Entradas y ventas<br><em>en cruce.</em>",
+          desc: "Cruce de compras (F_ENT/F_LEN) y ventas (F_FAC/F_LFA) por EAN o referencia.",
+          chartTitle: "Ritmo de entradas y ventas",
+          chartLegend: "Entradas · Ventas",
+          mixTitle: "Peso en cruce por familia",
+          tableTitle: "Cruce por referencia"
+        },
+        productos: {
+          icon: "#ic-productos",
+          eyebrow: "INFOSOL · PRODUCTOS",
+          title: "Catálogo y PVP<br><em>por temporada.</em>",
+          desc: "Consulta referencias, EAN, temporada y PVP en catálogo.",
+          chartTitle: "Rotación mensual de catálogo",
+          chartLegend: "Entradas · Salidas",
+          mixTitle: "Unidades por familia",
+          tableTitle: "Listado de artículos"
+        },
+        almacenes: {
+          icon: "#ic-almacenes",
+          eyebrow: "INFOSOL · ALMACENES",
+          title: "Stock y valoración<br><em>en almacén.</em>",
+          desc: "Existencias actuales (ACTSTO > 0), costo unitario medio y valoración en euros.",
+          chartTitle: "Movimiento de stock",
+          chartLegend: "Reposición · Consumo",
+          mixTitle: "Stock por familia",
+          tableTitle: "Existencias y valoración"
+        }
+      };
+
+      document.getElementById("todayText").textContent = new Date().toLocaleDateString("es-ES", {
+        day: "2-digit", month: "long", year: "numeric"
+      });
+
+      function triggerSwapAnim() {
+        const main = document.getElementById("mainContainer");
+        main.classList.remove("fade-swap");
+        void main.offsetWidth;
+        main.classList.add("fade-swap");
+      }
+
+      function briefStatus(msg) {
+        const el = document.getElementById("statusNote");
+        el.textContent = msg;
+        el.classList.add("is-show");
+        clearTimeout(briefStatus._t);
+        briefStatus._t = setTimeout(() => el.classList.remove("is-show"), 1100);
+      }
+
+      function eur(n) {
+        return `${Number(n).toLocaleString("es-ES", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
+      }
+
+      function getRows() {
+        const fam = document.getElementById("fFamilia").value;
+        const mar = document.getElementById("fMarca").value;
+        const alm = document.getElementById("fAlmacen").value;
+        const q = document.getElementById("fSearch").value.trim().toLowerCase();
+
+        return DATA.filter((r) => {
+          if (fam !== "Todas" && r.familia !== fam) return false;
+          if (mar !== "Todas" && r.marca !== mar) return false;
+          if (alm !== "Todos" && r.almacen !== alm) return false;
+          if (view === "productos" && prodSeason !== "Todas" && r.temporada !== prodSeason) return false;
+          if (q) {
+            const hay = `${r.ref} ${r.ean} ${r.modelo} ${r.familia} ${r.marca} ${r.almacen}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function aggFactor() {
+        if (rentMode !== "cruzada") return 1;
+        if (aggFunc === "Max") return 1.06;
+        if (aggFunc === "Min") return 0.94;
+        if (aggFunc === "First") return 0.98;
+        if (aggFunc === "Last") return 1.02;
+        return 1;
+      }
+
+      function renderSubBar() {
+        const bar = document.getElementById("subBar");
+        if (view === "rentabilidad") {
+          bar.innerHTML = `
+            <div class="sub-group">
+              <span class="sub-label">Vista:</span>
+              <button type="button" class="chip ${rentMode === "entradas" ? "is-active" : ""}" data-rmode="entradas">Entradas</button>
+              <button type="button" class="chip ${rentMode === "ventas" ? "is-active" : ""}" data-rmode="ventas">Ventas</button>
+              <button type="button" class="chip ${rentMode === "cruzada" ? "is-active" : ""}" data-rmode="cruzada">Cruzada</button>
+            </div>
+            <div class="sub-group ${rentMode === "cruzada" ? "" : "hidden"}">
+              <span class="sub-label">Buscar por:</span>
+              <select id="selAgg">
+                <option value="Average" ${aggFunc === "Average" ? "selected" : ""}>Average</option>
+                <option value="Max" ${aggFunc === "Max" ? "selected" : ""}>Max</option>
+                <option value="Min" ${aggFunc === "Min" ? "selected" : ""}>Min</option>
+                <option value="First" ${aggFunc === "First" ? "selected" : ""}>First</option>
+                <option value="Last" ${aggFunc === "Last" ? "selected" : ""}>Last</option>
+              </select>
+            </div>
+          `;
+          bar.querySelectorAll("[data-rmode]").forEach((btn) => {
+            btn.addEventListener("click", () => { rentMode = btn.getAttribute("data-rmode"); render(false); });
+          });
+          const sel = document.getElementById("selAgg");
+          if (sel) sel.addEventListener("change", (e) => { aggFunc = e.target.value; render(false); });
+        } else if (view === "productos") {
+          bar.innerHTML = `
+            <div class="sub-group">
+              <span class="sub-label">Temporada:</span>
+              <button type="button" class="chip ${prodSeason === "Todas" ? "is-active" : ""}" data-season="Todas">Todas</button>
+              <button type="button" class="chip ${prodSeason === "PV-26" ? "is-active" : ""}" data-season="PV-26">PV-26</button>
+              <button type="button" class="chip ${prodSeason === "OI-26" ? "is-active" : ""}" data-season="OI-26">OI-26</button>
+            </div>
+            <span class="sub-label">EAN · Referencia · PVP</span>
+          `;
+          bar.querySelectorAll("[data-season]").forEach((btn) => {
+            btn.addEventListener("click", () => { prodSeason = btn.getAttribute("data-season"); render(false); });
+          });
+        } else {
+          bar.innerHTML = `
+            <span class="sub-label">Existencias ACTSTO &gt; 0</span>
+            <span class="sub-label">Sin historial de compra = S/E</span>
+          `;
+        }
+      }
+
+      function renderKpis(rows) {
+        const f = aggFactor();
+        const coste = rows.reduce((a, b) => a + b.costeE * f, 0);
+        const venta = rows.reduce((a, b) => a + b.ventaV * f, 0);
+        const cantE = rows.reduce((a, b) => a + b.cantE, 0);
+        const cantV = rows.reduce((a, b) => a + b.cantV, 0);
+        const stock = rows.reduce((a, b) => a + b.stock, 0);
+        const stockEur = rows.reduce((a, b) => a + (b.costoUd > 0 ? b.stock * b.costoUd : 0), 0);
+        const seCount = rows.filter((r) => r.costoUd <= 0).length;
+        const pvpProm = rows.length ? Math.round(rows.reduce((a, b) => a + b.pvp, 0) / rows.length) : 0;
+
+        let kpis = [];
+        if (view === "rentabilidad") {
+          kpis = [
+            { l: "Costo entradas", v: eur(coste), s: `${cantE.toLocaleString("es-ES")} und`, ic: "#ic-rentabilidad" },
+            { l: "Total ventas", v: eur(venta), s: `${cantV.toLocaleString("es-ES")} und`, ic: "#ic-rentabilidad" },
+            { l: "Beneficio bruto", v: eur(venta - coste), s: rentMode === "cruzada" ? `Agregación ${aggFunc}` : rentMode, ic: "#ic-rentabilidad" },
+            { l: "Coincidencias", v: String(rows.length), s: "Registros en cruce", ic: "#ic-rentabilidad" }
+          ];
+        } else if (view === "productos") {
+          kpis = [
+            { l: "Referencias", v: String(rows.length), s: "Artículos filtrados", ic: "#ic-productos" },
+            { l: "PVP medio", v: eur(pvpProm), s: "Precio de catálogo", ic: "#ic-productos" },
+            { l: "Unidades vendidas", v: cantV.toLocaleString("es-ES"), s: "Salida acumulada", ic: "#ic-productos" },
+            { l: "Volumen PVP", v: eur(venta), s: "Estimación de venta", ic: "#ic-productos" }
+          ];
+        } else {
+          kpis = [
+            { l: "Stock total", v: `${stock.toLocaleString("es-ES")} und`, s: "ACTSTO > 0", ic: "#ic-almacenes" },
+            { l: "Valor stock €", v: eur(stockEur), s: "Sobre costo unitario", ic: "#ic-almacenes" },
+            { l: "Sin costo (S/E)", v: String(seCount), s: seCount ? "Revisar entradas" : "Todo con costo", ic: "#ic-almacenes" },
+            { l: "Sedes", v: "2 sedes", s: "Cádiz · Jerez", ic: "#ic-almacenes" }
+          ];
+        }
+
+        document.querySelector(".kpis").innerHTML = kpis.map((k) => `
+          <article class="kpi">
+            <div class="kpi__head"><span>${k.l}</span><svg aria-hidden="true"><use href="${k.ic}"></use></svg></div>
+            <strong>${k.v}</strong>
+            <small>${k.s}</small>
+          </article>
+        `).join("");
+      }
+
+      function renderChartsAndTable(rows) {
+        const scale = rows.length ? Math.max(0.4, rows.length / DATA.length) : 0.25;
+        const shift = view === "rentabilidad" ? -5 : view === "almacenes" ? 4 : 2;
+
+        document.getElementById("barsBox").innerHTML = MONTHS.map((m) => `
+          <div class="col">
+            <div class="col__pair">
+              <i class="bar bar--a" style="height:${Math.min(94, Math.max(12, Math.round((m.a + shift) * scale + 10)))}%"></i>
+              <i class="bar bar--b" style="height:${Math.min(98, Math.max(16, Math.round((m.b + shift) * scale + 14)))}%"></i>
+            </div>
+            <small>${m.m}</small>
+          </div>
+        `).join("");
+
+        const metricFn = view === "almacenes" ? (r) => r.stock : (r) => r.cantV;
+        const unit = view === "almacenes" ? "und stock" : "und venta";
+        const total = rows.reduce((a, b) => a + metricFn(b), 0);
+        document.getElementById("mixTotal").textContent = `${total.toLocaleString("es-ES")} ${unit}`;
+
+        const famSum = { Zapatillas: 0, Chándals: 0, Ropa: 0 };
+        rows.forEach((r) => { famSum[r.familia] = (famSum[r.familia] || 0) + metricFn(r); });
+        const denom = Object.values(famSum).reduce((a, b) => a + b, 0) || 1;
+
+        document.getElementById("mixBox").innerHTML = Object.entries(famSum).map(([name, val]) => {
+          const pct = Math.round((val / denom) * 100);
+          return `
+            <div class="mix__row">
+              <div class="mix__meta"><span>${name}</span><strong>${pct}%</strong></div>
+              <div class="mix__track"><div class="mix__fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join("");
+
+        const thead = document.getElementById("tHead");
+        const tbody = document.getElementById("tBody");
+        document.getElementById("tableCount").textContent = `${rows.length} ${rows.length === 1 ? "registro" : "registros"}`;
+
+        if (view === "rentabilidad") {
+          thead.innerHTML = `<tr><th>Ref.</th><th>Modelo</th><th>Cant. E</th><th>Cant. V</th><th>Costo Total</th><th>Venta Total</th><th>Ratio</th></tr>`;
+          tbody.innerHTML = rows.map((r) => {
+            const ratio = r.costeE > 0 ? (r.ventaV / r.costeE).toFixed(2).replace(".", ",") + " pts" : "—";
+            return `<tr><td>${r.ref}</td><td><strong>${r.modelo}</strong></td><td>${r.cantE} und</td><td>${r.cantV} und</td><td>${eur(r.costeE)}</td><td>${eur(r.ventaV)}</td><td>${ratio}</td></tr>`;
+          }).join("");
+        } else if (view === "productos") {
+          thead.innerHTML = `<tr><th>Ref.</th><th>EAN</th><th>Modelo</th><th>Temporada</th><th>Marca</th><th>PVP</th></tr>`;
+          tbody.innerHTML = rows.map((r) => (
+            `<tr><td>${r.ref}</td><td>${r.ean}</td><td><strong>${r.modelo}</strong></td><td>${r.temporada}</td><td>${r.marca}</td><td>${eur(r.pvp)}</td></tr>`
+          )).join("");
+        } else {
+          thead.innerHTML = `<tr><th>Almacén</th><th>Ref.</th><th>Modelo</th><th>Stock</th><th>Costo Unidad</th><th>Stock €</th></tr>`;
+          tbody.innerHTML = rows.map((r) => {
+            const hasCost = r.costoUd > 0;
+            const udTxt = hasCost ? eur(r.costoUd) : `<span class="badge-se">S/E</span>`;
+            const valTxt = hasCost ? eur(r.stock * r.costoUd) : `<span class="badge-se">S/E</span>`;
+            return `<tr><td><strong>${r.almacen}</strong></td><td>${r.ref}</td><td>${r.modelo}</td><td>${r.stock} und</td><td>${udTxt}</td><td>${valTxt}</td></tr>`;
+          }).join("");
+        }
+      }
+
+      function syncTabs() {
+        document.querySelectorAll(".tab").forEach((t) => {
+          t.classList.toggle("is-active", t.getAttribute("data-go") === view);
+        });
+      }
+
+      function render(animate = true) {
+        document.body.setAttribute("data-view", view);
+        syncTabs();
+        if (animate) triggerSwapAnim();
+
+        const dataSec = document.getElementById("viewData");
+        const cfgSec = document.getElementById("viewConfig");
+
+        if (view === "configuracion") {
+          dataSec.classList.add("hidden");
+          cfgSec.classList.remove("hidden");
+          document.querySelector("#heroIcon use").setAttribute("href", "#ic-config");
+          document.getElementById("heroEyebrow").textContent = "INFOSOL · CONFIGURACIÓN";
+          document.getElementById("heroTitle").innerHTML = "Rutas, clave y<br><em>comportamiento.</em>";
+          document.getElementById("heroDesc").textContent = "Ajustes de base de datos Access, carpeta de exportación y cierre.";
+          return;
+        }
+
+        dataSec.classList.remove("hidden");
+        cfgSec.classList.add("hidden");
+
+        const meta = VIEW_META[view];
+        document.querySelector("#heroIcon use").setAttribute("href", meta.icon);
+        document.getElementById("heroEyebrow").textContent = meta.eyebrow;
+        document.getElementById("heroTitle").innerHTML = meta.title;
+        document.getElementById("heroDesc").textContent = meta.desc;
+        document.getElementById("chartTitle").textContent = meta.chartTitle;
+        document.getElementById("chartLegend").textContent = meta.chartLegend;
+        document.getElementById("mixTitle").textContent = meta.mixTitle;
+        document.getElementById("tableTitle").textContent = meta.tableTitle;
+
+        renderSubBar();
+        const rows = getRows();
+        renderKpis(rows);
+        renderChartsAndTable(rows);
+      }
+
+      function goTo(nextView, label) {
+        if (nextView !== view) {
+          historyStack.push(nextView);
+          view = nextView;
+        }
+        render(true);
+        if (label) briefStatus(label);
+      }
+
+      document.getElementById("btnBack").addEventListener("click", () => {
+        if (historyStack.length > 1) {
+          historyStack.pop();
+          view = historyStack[historyStack.length - 1];
+          render(true);
+          briefStatus(`Volvió a ${view}`);
+        } else if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          goTo("rentabilidad", "Inicio Infosol");
+        }
+      });
+
+      document.querySelectorAll("[data-go]").forEach((el) => {
+        el.addEventListener("click", () => {
+          goTo(el.getAttribute("data-go"), el.innerText.trim());
+        });
+      });
+
+      document.getElementById("btnFilter").addEventListener("click", () => { render(false); briefStatus("Filtrado"); });
+      document.getElementById("btnReset").addEventListener("click", () => {
+        document.getElementById("fFamilia").value = "Todas";
+        document.getElementById("fMarca").value = "Todas";
+        document.getElementById("fAlmacen").value = "Todos";
+        document.getElementById("fSearch").value = "";
+        prodSeason = "Todas";
+        rentMode = "cruzada";
+        aggFunc = "Average";
+        render(false);
+        briefStatus("Restablecido");
+      });
+      document.getElementById("btnPrint").addEventListener("click", () => window.print());
+      document.getElementById("btnExport").addEventListener("click", () => briefStatus("Exportación lista"));
+
+      render(false);
+    })();
+  </script>
+</body>
+
+</html>

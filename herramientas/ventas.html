@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070709">
+  <title>Ventas · Mas Zapatillas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070709;
+      --ink: #f6f6fa;
+      --muted: #b8b8cc;
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.25);
+      --glass: rgba(11, 11, 16, 0.52);
+      --glass-hover: rgba(18, 18, 26, 0.68);
+      --red: #c11718;
+      --red-bright: #df1e20;
+      --coral: #ff6964;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+      --max: 1220px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+      --photo-url: url("https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=85");
+      --photo-pos: 74% 52%;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #070709;
+    }
+
+    .bg-stage__img {
+      position: absolute;
+      inset: -32px;
+      background-image: var(--photo-url);
+      background-size: cover;
+      background-position: var(--photo-pos);
+      opacity: 0.72;
+      filter: saturate(1.16) contrast(1.06) brightness(0.92);
+      transform: scale(1.03);
+    }
+
+    .bg-stage__veil {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 68% 58% at 76% 42%, rgba(193, 23, 24, 0.28), transparent 72%),
+        radial-gradient(ellipse 52% 46% at 22% 20%, rgba(255, 105, 100, 0.12), transparent 65%),
+        linear-gradient(90deg, rgba(7, 7, 10, 0.84) 0%, rgba(7, 7, 10, 0.52) 52%, rgba(7, 7, 10, 0.22) 100%),
+        linear-gradient(180deg, rgba(7, 7, 10, 0.44) 0%, rgba(7, 7, 10, 0.38) 55%, rgba(7, 7, 10, 0.82) 100%);
+    }
+
+    .header {
+      position: relative;
+      z-index: 30;
+      background: linear-gradient(180deg, rgba(7, 7, 10, 0.68) 0%, rgba(7, 7, 10, 0.08) 100%);
+    }
+
+    .header__inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 18px clamp(16px, 3vw, 32px) 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .header__left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(10, 10, 14, 0.42);
+      backdrop-filter: blur(10px);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.22s var(--ease), border-color 0.22s var(--ease), transform 0.25s var(--ease-spring);
+    }
+
+    .btn-back:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.10);
+      border-color: var(--line-strong);
+      transform: translateX(-2px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .brand__mark {
+      height: 19px;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .brand__mark svg {
+      height: 100%;
+      width: auto;
+      display: block;
+    }
+
+    .brand__text strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .brand__text span {
+      display: block;
+      font-size: 9.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      height: 33px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(10, 10, 14, 0.42);
+      backdrop-filter: blur(10px);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .btn-primary {
+      height: 33px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 105, 100, 0.4);
+      background: var(--red);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-bright);
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(22px, 3.5vw, 38px) clamp(16px, 3vw, 32px) 64px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    .hero h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin: 10px 0 0;
+      max-width: 56ch;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .hero__note {
+      font-size: 12px !important;
+      color: var(--coral) !important;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi,
+    .box {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      margin-bottom: 18px;
+    }
+
+    .kpi {
+      margin-bottom: 0;
+    }
+
+    .kpi span {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .toolbar h2,
+    .box h2,
+    .box h3 {
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .toolbar h2 {
+      font-size: 18px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .record-field input,
+    .record-field textarea {
+      height: 37px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(7, 7, 11, 0.58);
+      color: var(--ink);
+      font-size: 13px;
+      padding: 0 11px;
+      outline: none;
+    }
+
+    .record-field textarea {
+      height: auto;
+      padding: 9px 11px;
+    }
+
+    .error-msg {
+      color: var(--coral);
+      font-size: 12px;
+      margin: 0 0 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 54px 1fr 84px;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 9px;
+    }
+
+    .track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--red), var(--coral));
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 11px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .table-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    dialog.record-dialog {
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      background: #101016;
+      color: var(--ink);
+      max-width: 460px;
+      width: calc(100% - 32px);
+      padding: 22px;
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+    }
+
+    .record-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .record-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 60;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(16, 16, 22, 0.92);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: all 0.22s var(--ease);
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .kpis,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-stage__img"></div>
+    <div class="bg-stage__veil"></div>
+  </div>
+
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__left">
+        <button class="btn-back" type="button" id="btnBack">← Volver</button>
+        <a class="brand" href="/">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="12 65 182 70">
+              <path
+                d="M57 71h18l10 37 22-31V71l19 1 9 36 23-37h18l7 29-20-3-19 34h-21l2-8-5-2-7-25-20 35H74L62 96l-19 35H22l-7-29h17l4 6z"
+                fill="currentColor"></path>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <strong>Mas Zapatillas</strong>
+            <span>Ventas · Gestión</span>
+          </span>
+        </a>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" id="salesPrepareEmail" type="button">Preparar correo</button>
+        <button class="btn-ghost" id="salesExport" type="button">↓ CSV</button>
+        <button class="btn-primary" id="salesExportXlsx" type="button">↓ Excel</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">MÓDULO · VENTAS</span>
+        <h1>Ventas <em>al día.</em></h1>
+        <p>Consulta de facturación, importe por mes y desglose por fabricante en entorno local.</p>
+        <p class="hero__note">Datos simulados; no hay conexión a Access ni envío de correo configurado.</p>
+      </div>
+    </section>
+
+    <section class="kpis" aria-label="Resumen de ventas">
+      <article class="kpi"><span>VENTAS FILTRADAS</span><strong id="salesTotal">—</strong></article>
+      <article class="kpi"><span>IMPORTE TOTAL</span><strong id="salesAmount">—</strong></article>
+      <article class="kpi"><span>MEDIA POR VENTA</span><strong id="salesAverage">—</strong></article>
+    </section>
+
+    <section class="box">
+      <div class="toolbar">
+        <div><span class="eyebrow">CONSULTA</span>
+          <h2>Listado de ventas</h2>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="field"><label for="salesFrom">Desde</label><input id="salesFrom" type="date"></div>
+        <div class="field"><label for="salesTo">Hasta</label><input id="salesTo" type="date"></div>
+        <div class="field"><label for="salesManufacturer">Fabricante</label><select id="salesManufacturer">
+            <option value="">Todos</option>
+          </select></div>
+        <div class="field"><label for="salesSearch">Buscar</label><input id="salesSearch" type="search"
+            placeholder="Factura, cliente o artículo"></div>
+        <button class="btn-ghost" id="salesReset" type="button">Restablecer</button>
+      </div>
+
+      <p class="error-msg hidden" id="salesFilterError" role="alert">La fecha inicial no puede ser posterior a la fecha
+        final.</p>
+
+      <div class="grid-2">
+        <article class="box" style="margin-bottom:0">
+          <span class="eyebrow">EVOLUCIÓN</span>
+          <h3>Importe por mes</h3>
+          <div id="salesChart" style="margin-top:12px"></div>
+        </article>
+        <article class="box" style="margin-bottom:0">
+          <span class="eyebrow">DESGLOSE</span>
+          <h3>Por fabricante</h3>
+          <div id="salesBrandList" style="margin-top:12px"></div>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Factura</th>
+              <th>Cliente</th>
+              <th>Fabricante</th>
+              <th>Artículos</th>
+              <th>Unidades</th>
+              <th>Importe</th>
+            </tr>
+          </thead>
+          <tbody id="salesRows"></tbody>
+        </table>
+      </div>
+      <div class="table-foot"><span id="salesCount">0 resultados</span><span>Datos de demostración</span></div>
+    </section>
+
+    <section class="box">
+      <span class="eyebrow">ACTIVIDAD RECIENTE</span>
+      <h2>Correos de demostración</h2>
+      <div class="table-wrap" style="margin-top:12px">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Destinatario</th>
+              <th>Asunto</th>
+              <th>Ventas incluidas</th>
+              <th>Importe</th>
+            </tr>
+          </thead>
+          <tbody id="salesMailLog"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="record-dialog" id="salesEmailDialog">
+    <form method="dialog" id="salesEmailForm">
+      <span class="eyebrow">LISTADO DE VENTAS</span>
+      <h2 style="margin:0 0 6px">Preparar correo</h2>
+      <p class="hero__note" style="margin:0 0 14px">Simulación local: el correo no se enviará ni saldrá de esta página.
+      </p>
+      <label class="record-field"><span>Destinatario</span><input id="salesEmailTo" type="email"
+          placeholder="nombre@empresa.test" required></label>
+      <label class="record-field"><span>Asunto</span><input id="salesEmailSubject" required maxlength="120"></label>
+      <label class="record-field"><span>Mensaje</span><textarea id="salesEmailMessage" rows="3"
+          maxlength="500"></textarea></label>
+      <label class="record-field" style="flex-direction:row;align-items:center;gap:8px"><input id="salesEmailAttach"
+          type="checkbox" checked><span>Incluir resumen del filtro actual</span></label>
+      <div class="record-actions">
+        <button class="btn-ghost" value="cancel">Cancelar</button>
+        <button class="btn-primary" id="salesEmailSend" type="button">Registrar simulación</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="moduleToast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const SALES = [
+        { date: "2026-10-14", invoice: "F-2026-104", client: "Deportes Bahía Cádiz", brand: "Nike", items: "Air Runner Pro", units: 24, amount: 2784 },
+        { date: "2026-10-28", invoice: "F-2026-119", client: "Moda Sur Jerez", brand: "Adidas", items: "Court Low Retro", units: 18, amount: 2214 },
+        { date: "2026-11-09", invoice: "F-2026-132", client: "Urban Step Algeciras", brand: "Puma", items: "Heavy Tee Core", units: 30, amount: 2070 },
+        { date: "2026-11-24", invoice: "F-2026-151", client: "Deportes Bahía Cádiz", brand: "Adidas", items: "Tracksuit Fleece", units: 15, amount: 1800 },
+        { date: "2026-12-03", invoice: "F-2026-168", client: "Calzado Puerto", brand: "Nike", items: "Air Runner Pro", units: 20, amount: 2320 }
+      ];
+      const mailLog = [];
+
+      const toast = (msg) => {
+        const el = document.getElementById("moduleToast");
+        el.textContent = msg;
+        el.classList.add("is-show");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove("is-show"), 1300);
+      };
+      const eur = (n) => `${Number(n).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+
+      const brandSel = document.getElementById("salesManufacturer");
+      [...new Set(SALES.map((s) => s.brand))].forEach((b) => {
+        const opt = document.createElement("option");
+        opt.value = b; opt.textContent = b;
+        brandSel.appendChild(opt);
+      });
+
+      function filtered() {
+        const from = document.getElementById("salesFrom").value;
+        const to = document.getElementById("salesTo").value;
+        const brand = brandSel.value;
+        const q = document.getElementById("salesSearch").value.trim().toLowerCase();
+        const err = document.getElementById("salesFilterError");
+        if (from && to && from > to) { err.classList.remove("hidden"); return []; }
+        err.classList.add("hidden");
+        return SALES.filter((r) => {
+          if (from && r.date < from) return false;
+          if (to && r.date > to) return false;
+          if (brand && r.brand !== brand) return false;
+          if (q && !`${r.invoice} ${r.client} ${r.items} ${r.brand}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+
+      function render() {
+        const rows = filtered();
+        const totalAmt = rows.reduce((a, b) => a + b.amount, 0);
+        const avgAmt = rows.length ? totalAmt / rows.length : 0;
+        document.getElementById("salesTotal").textContent = String(rows.length);
+        document.getElementById("salesAmount").textContent = eur(totalAmt);
+        document.getElementById("salesAverage").textContent = eur(avgAmt);
+        document.getElementById("salesCount").textContent = `${rows.length} resultados`;
+
+        document.getElementById("salesRows").innerHTML = rows.map((r) => (
+          `<tr><td>${r.date}</td><td><strong>${r.invoice}</strong></td><td>${r.client}</td><td>${r.brand}</td><td>${r.items}</td><td>${r.units} und</td><td>${eur(r.amount)}</td></tr>`
+        )).join("") || `<tr><td colspan="7">Sin ventas con el filtro actual.</td></tr>`;
+
+        const byMonth = {};
+        rows.forEach((r) => { const m = r.date.slice(0, 7); byMonth[m] = (byMonth[m] || 0) + r.amount; });
+        const maxM = Math.max(1, ...Object.values(byMonth));
+        document.getElementById("salesChart").innerHTML = Object.entries(byMonth).map(([m, v]) => (
+          `<div class="bar-row"><span>${m}</span><div class="track"><div class="fill" style="width:${Math.round((v / maxM) * 100)}%"></div></div><strong>${eur(v)}</strong></div>`
+        )).join("") || `<span style="color:var(--muted);font-size:12px">Sin datos</span>`;
+
+        const byBrand = {};
+        rows.forEach((r) => { byBrand[r.brand] = (byBrand[r.brand] || 0) + r.amount; });
+        const maxB = Math.max(1, ...Object.values(byBrand));
+        document.getElementById("salesBrandList").innerHTML = Object.entries(byBrand).map(([b, v]) => (
+          `<div class="bar-row"><span>${b}</span><div class="track"><div class="fill" style="width:${Math.round((v / maxB) * 100)}%"></div></div><strong>${eur(v)}</strong></div>`
+        )).join("") || `<span style="color:var(--muted);font-size:12px">Sin datos</span>`;
+
+        document.getElementById("salesMailLog").innerHTML = mailLog.map((m) => (
+          `<tr><td>${m.date}</td><td>${m.to}</td><td>${m.subject}</td><td>${m.count}</td><td>${eur(m.amount)}</td></tr>`
+        )).join("") || `<tr><td colspan="5" style="color:var(--muted)">Aún no se han registrado correos simulados.</td></tr>`;
+      }
+
+      document.getElementById("btnBack").addEventListener("click", () => window.history.length > 1 ? window.history.back() : (window.location.href = "/"));
+      ["salesFrom", "salesTo", "salesManufacturer", "salesSearch"].forEach((id) => document.getElementById(id).addEventListener("input", render));
+      document.getElementById("salesReset").addEventListener("click", () => {
+        ["salesFrom", "salesTo", "salesSearch"].forEach((id) => (document.getElementById(id).value = ""));
+        brandSel.value = "";
+        render();
+        toast("Filtros restablecidos");
+      });
+      document.getElementById("salesExport").addEventListener("click", () => toast("CSV preparado en local"));
+      document.getElementById("salesExportXlsx").addEventListener("click", () => toast("Excel preparado en local"));
+
+      const dlg = document.getElementById("salesEmailDialog");
+      document.getElementById("salesPrepareEmail").addEventListener("click", () => {
+        document.getElementById("salesEmailSubject").value = "Resumen de ventas · Mas Zapatillas";
+        dlg.showModal();
+      });
+      document.getElementById("salesEmailSend").addEventListener("click", () => {
+        const to = document.getElementById("salesEmailTo").value.trim();
+        const subject = document.getElementById("salesEmailSubject").value.trim();
+        if (!to || !subject) return;
+        const rows = filtered();
+        mailLog.unshift({ date: new Date().toLocaleDateString("es-ES"), to, subject, count: rows.length, amount: rows.reduce((a, b) => a + b.amount, 0) });
+        dlg.close();
+        render();
+        toast("Simulación registrada");
+      });
+
+      render();
+    })();
+  </script>
+</body>
+
+</html>
